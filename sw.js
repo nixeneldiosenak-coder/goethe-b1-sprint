@@ -1,11 +1,11 @@
-const CACHE_NAME = "goethe-b1-sprint-v1";
+const CACHE_NAME = "goethe-b1-blossom-v3";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./data.js",
-  "./app.js",
-  "./manifest.json",
+  "./styles.css?v=2",
+  "./data.js?v=2",
+  "./app.js?v=2",
+  "./manifest.json?v=2",
   "./icon.svg"
 ];
 
@@ -25,9 +25,16 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+// Network-first so design updates arrive immediately, falling back to cache when offline
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(event.request)
+      .then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        return res;
+      })
+      .catch(() => caches.match(event.request))
   );
 });

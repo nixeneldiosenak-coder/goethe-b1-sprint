@@ -1,51 +1,72 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-theme="pink">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#fff6f9" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Goethe B1 Sprint — 12 Des</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Goethe B1 Blossom 🌸 — 12 Des</title>
   <style>
 :root {
-  --bg: #0f172a;
-  --bg-elevated: #1e293b;
-  --bg-card: #1e293b;
-  --bg-soft: #334155;
-  --border: rgba(148, 163, 184, 0.18);
-  --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --accent: #f59e0b;
-  --accent-soft: rgba(245, 158, 11, 0.15);
-  --red: #ef4444;
-  --red-soft: rgba(239, 68, 68, 0.15);
-  --green: #10b981;
-  --green-soft: rgba(16, 185, 129, 0.16);
-  --blue: #38bdf8;
-  --blue-soft: rgba(56, 189, 248, 0.15);
-  --radius: 16px;
-  --radius-sm: 10px;
-  --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+  --bg: #fff6f9;
+  --bg-gradient: radial-gradient(circle at 0% 0%, #ffe4ef 0%, transparent 45%),
+                 radial-gradient(circle at 100% 15%, #f3e8ff 0%, transparent 42%),
+                 radial-gradient(circle at 50% 100%, #ecfdf5 0%, transparent 50%),
+                 #fff6f9;
+  --bg-elevated: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-soft: #fceef4;
+  --bg-subtle: #fffafd;
+  --border: rgba(236, 72, 153, 0.15);
+  --border-strong: rgba(236, 72, 153, 0.28);
+  --text: #3f2230;
+  --text-muted: #7d5a6b;
+  --accent: #e86299;
+  --accent-strong: #db4683;
+  --accent-gradient: linear-gradient(135deg, #f472b6 0%, #fb7185 100%);
+  --accent-soft: #fde8f1;
+  --mint: #10b981;
+  --mint-text: #047857;
+  --mint-soft: #e6f9f1;
+  --peach: #ea580c;
+  --peach-soft: #fff1e6;
+  --lavender: #8b5cf6;
+  --lavender-soft: #f3e8ff;
+  --coral: #e11d48;
+  --coral-soft: #ffe4e9;
+  --radius: 20px;
+  --radius-sm: 14px;
+  --shadow: 0 10px 28px -8px rgba(219, 70, 131, 0.12), 0 2px 8px -2px rgba(63, 34, 48, 0.04);
 }
 
-[data-theme="light"] {
-  --bg: #f1f5f9;
-  --bg-elevated: #ffffff;
-  --bg-card: #ffffff;
-  --bg-soft: #e2e8f0;
-  --border: rgba(15, 23, 42, 0.1);
-  --text: #0f172a;
-  --text-muted: #475569;
-  --accent: #d97706;
-  --accent-soft: rgba(217, 119, 6, 0.12);
-  --red: #dc2626;
-  --red-soft: rgba(220, 38, 38, 0.1);
-  --green: #059669;
-  --green-soft: rgba(5, 150, 105, 0.12);
-  --blue: #0284c7;
-  --blue-soft: rgba(2, 132, 199, 0.12);
-  --shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.1);
+[data-theme="dark"] {
+  --bg: #231620;
+  --bg-gradient: radial-gradient(circle at 10% 0%, rgba(244, 114, 182, 0.16) 0%, transparent 48%),
+                 radial-gradient(circle at 90% 20%, rgba(167, 139, 250, 0.12) 0%, transparent 45%),
+                 #231620;
+  --bg-elevated: #2f1e2b;
+  --bg-card: rgba(47, 30, 43, 0.92);
+  --bg-soft: #3d2838;
+  --bg-subtle: #2a1b26;
+  --border: rgba(249, 168, 212, 0.16);
+  --border-strong: rgba(249, 168, 212, 0.32);
+  --text: #fdf2f7;
+  --text-muted: #d4b2c3;
+  --accent: #f48fb1;
+  --accent-strong: #f472b6;
+  --accent-gradient: linear-gradient(135deg, #f472b6 0%, #fb7185 100%);
+  --accent-soft: rgba(244, 114, 182, 0.18);
+  --mint: #34d399;
+  --mint-text: #6ee7b7;
+  --mint-soft: rgba(52, 211, 153, 0.16);
+  --peach: #fb923c;
+  --peach-soft: rgba(251, 146, 60, 0.16);
+  --lavender: #c4b5fd;
+  --lavender-soft: rgba(196, 181, 253, 0.16);
+  --coral: #fda4af;
+  --coral-soft: rgba(253, 164, 175, 0.16);
+  --shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.38);
 }
 
 * {
@@ -56,16 +77,18 @@
 html, body {
   margin: 0;
   padding: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: var(--bg-gradient);
+  background-attachment: fixed;
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 15px;
-  line-height: 1.5;
+  line-height: 1.55;
   overscroll-behavior-y: none;
 }
 
 body {
-  padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
 }
 
 .app-shell {
@@ -74,10 +97,10 @@ body {
   min-height: 100vh;
 }
 
-/* Flag stripe accent */
+/* Soft Blossom Top Accent Bar */
 .de-stripe {
-  height: 4px;
-  background: linear-gradient(90deg, #111827 0%, #111827 33.3%, #ef4444 33.3%, #ef4444 66.6%, #f59e0b 66.6%, #f59e0b 100%);
+  height: 5px;
+  background: linear-gradient(90deg, #f9a8d4 0%, #f472b6 38%, #c084fc 72%, #6ee7b7 100%);
   position: sticky;
   top: 0;
   z-index: 60;
@@ -85,10 +108,11 @@ body {
 
 .topbar {
   position: sticky;
-  top: 4px;
+  top: 5px;
   z-index: 50;
-  background: rgba(15, 23, 42, 0.88);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 246, 249, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
   padding: 12px 16px;
   display: flex;
@@ -97,34 +121,39 @@ body {
   gap: 10px;
 }
 
-[data-theme="light"] .topbar {
-  background: rgba(255, 255, 255, 0.9);
+[data-theme="dark"] .topbar {
+  background: rgba(35, 22, 32, 0.88);
 }
 
 .brand-title {
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: 1.06rem;
   letter-spacing: -0.02em;
   display: flex;
   align-items: center;
   gap: 8px;
+  color: var(--text);
 }
 
 .badge-countdown {
   background: var(--accent-soft);
-  color: var(--accent);
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  padding: 4px 10px;
+  color: var(--accent-strong);
+  border: 1px solid var(--border-strong);
+  padding: 5px 12px;
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 700;
   white-space: nowrap;
 }
 
+[data-theme="dark"] .badge-countdown {
+  color: var(--accent);
+}
+
 .badge-countdown.urgent {
-  background: var(--red-soft);
-  color: var(--red);
-  border-color: rgba(239, 68, 68, 0.35);
+  background: var(--coral-soft);
+  color: var(--coral);
+  border-color: rgba(225, 29, 72, 0.25);
 }
 
 .topbar-actions {
@@ -137,14 +166,19 @@ body {
   background: var(--bg-soft);
   color: var(--text);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  width: 36px;
-  height: 36px;
+  border-radius: 12px;
+  width: 38px;
+  height: 38px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   font-size: 1rem;
+  transition: transform 0.15s ease;
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
 }
 
 main {
@@ -153,7 +187,7 @@ main {
 
 .tab-panel {
   display: none;
-  animation: fadeIn 0.18s ease-out;
+  animation: fadeIn 0.22s ease-out;
 }
 
 .tab-panel.active {
@@ -161,27 +195,32 @@ main {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(4px); }
+  from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .card {
   background: var(--bg-card);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 18px;
   margin-bottom: 14px;
   box-shadow: var(--shadow);
 }
 
 .hero-card {
-  background: linear-gradient(145deg, rgba(245, 158, 11, 0.14), rgba(239, 68, 68, 0.08)), var(--bg-card);
-  border-color: rgba(245, 158, 11, 0.3);
+  background: linear-gradient(145deg, rgba(252, 231, 243, 0.78) 0%, rgba(255, 255, 255, 0.95) 58%, rgba(236, 253, 245, 0.72) 100%);
+  border-color: var(--border-strong);
+}
+
+[data-theme="dark"] .hero-card {
+  background: linear-gradient(145deg, rgba(244, 114, 182, 0.16) 0%, rgba(47, 30, 43, 0.95) 65%, rgba(52, 211, 153, 0.1) 100%);
 }
 
 .section-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 10px;
@@ -189,8 +228,9 @@ main {
 
 .section-title {
   margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
 .subtext {
@@ -204,62 +244,62 @@ main {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px;
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
 .kpi-box {
-  background: rgba(15, 23, 42, 0.35);
+  background: var(--bg-subtle);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 12px;
-}
-
-[data-theme="light"] .kpi-box {
-  background: #f8fafc;
+  padding: 13px;
+  transition: transform 0.15s ease;
 }
 
 .kpi-label {
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .kpi-value {
-  font-size: 1.4rem;
+  font-size: 1.42rem;
   font-weight: 800;
-  margin-top: 2px;
+  margin-top: 3px;
+  color: var(--text);
 }
 
 .kpi-status {
-  font-size: 0.75rem;
-  font-weight: 600;
-  margin-top: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-top: 5px;
   display: inline-block;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 999px;
 }
 
 .status-pass {
-  background: var(--green-soft);
-  color: var(--green);
+  background: var(--mint-soft);
+  color: var(--mint-text);
 }
 
 .status-warn {
   background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+[data-theme="dark"] .status-warn {
   color: var(--accent);
 }
 
 .status-fail {
-  background: var(--red-soft);
-  color: var(--red);
+  background: var(--peach-soft);
+  color: var(--peach);
 }
 
 /* Progress Bar */
 .progress-track {
   width: 100%;
-  height: 9px;
+  height: 10px;
   background: var(--bg-soft);
   border-radius: 999px;
   overflow: hidden;
@@ -268,9 +308,9 @@ main {
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--accent), var(--green));
+  background: linear-gradient(90deg, #f472b6 0%, #c084fc 55%, #34d399 100%);
   border-radius: 999px;
-  transition: width 0.3s ease;
+  transition: width 0.35s ease;
 }
 
 /* Buttons & Pills */
@@ -279,23 +319,24 @@ main {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 10px 14px;
-  border-radius: 10px;
+  padding: 11px 15px;
+  border-radius: 13px;
   border: 1px solid transparent;
   font-weight: 700;
   font-size: 0.88rem;
   cursor: pointer;
-  transition: transform 0.1s ease, opacity 0.15s ease;
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
   text-decoration: none;
 }
 
 .btn:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: #111827;
+  background: var(--accent-gradient);
+  color: #ffffff;
+  box-shadow: 0 6px 16px -4px rgba(236, 72, 153, 0.42);
 }
 
 .btn-secondary {
@@ -305,14 +346,9 @@ main {
 }
 
 .btn-success {
-  background: var(--green);
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
   color: #ffffff;
-}
-
-.btn-danger {
-  background: var(--red-soft);
-  color: var(--red);
-  border-color: rgba(239, 68, 68, 0.3);
+  box-shadow: 0 6px 16px -4px rgba(16, 185, 129, 0.35);
 }
 
 .btn-block {
@@ -323,7 +359,7 @@ main {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
 .pill-tabs {
@@ -338,49 +374,53 @@ main {
   color: var(--text-muted);
   border: 1px solid var(--border);
   padding: 8px 12px;
-  border-radius: 10px;
+  border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 700;
   flex: 1 1 auto;
   text-align: center;
   cursor: pointer;
+  transition: all 0.15s ease;
 }
 
 .pill-btn.active {
-  background: var(--accent);
-  color: #111827;
-  border-color: var(--accent);
+  background: var(--accent-gradient);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px -3px rgba(236, 72, 153, 0.38);
 }
 
 /* Checklist items */
 .task-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 10px;
+  gap: 9px;
+  margin-top: 12px;
 }
 
 .task-item {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: 11px;
+  padding: 12px 13px;
   border-radius: var(--radius-sm);
-  background: rgba(15, 23, 42, 0.28);
+  background: var(--bg-subtle);
   border: 1px solid var(--border);
   cursor: pointer;
-}
-
-[data-theme="light"] .task-item {
-  background: #f8fafc;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .task-item input[type="checkbox"] {
   width: 20px;
   height: 20px;
   margin-top: 2px;
-  accent-color: var(--green);
+  accent-color: #ec4899;
   flex-shrink: 0;
+}
+
+.task-item.done {
+  background: var(--mint-soft);
+  border-color: rgba(16, 185, 129, 0.25);
 }
 
 .task-item.done .task-text {
@@ -392,11 +432,11 @@ main {
   display: inline-block;
   font-size: 0.7rem;
   font-weight: 700;
-  padding: 1px 7px;
-  border-radius: 6px;
-  margin-bottom: 3px;
-  background: var(--blue-soft);
-  color: var(--blue);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+  background: var(--lavender-soft);
+  color: var(--lavender);
 }
 
 /* Day Roadmap Accordion */
@@ -406,11 +446,12 @@ main {
   background: var(--bg-card);
   margin-bottom: 10px;
   overflow: hidden;
+  box-shadow: var(--shadow);
 }
 
 .day-card.today-highlight {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
+  box-shadow: 0 0 0 2px rgba(244, 114, 182, 0.28), var(--shadow);
 }
 
 .day-header {
@@ -418,7 +459,7 @@ main {
   background: transparent;
   border: none;
   color: var(--text);
-  padding: 14px 16px;
+  padding: 15px 16px;
   text-align: left;
   display: flex;
   align-items: center;
@@ -431,6 +472,11 @@ main {
   font-size: 0.74rem;
   font-weight: 800;
   text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--accent-strong);
+}
+
+[data-theme="dark"] .day-num {
   color: var(--accent);
 }
 
@@ -452,11 +498,13 @@ main {
 
 .kpi-target-banner {
   margin-top: 12px;
-  padding: 10px 12px;
+  padding: 11px 13px;
   border-radius: var(--radius-sm);
-  background: var(--green-soft);
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  background: var(--mint-soft);
+  color: var(--mint-text);
+  border: 1px solid rgba(16, 185, 129, 0.25);
   font-size: 0.83rem;
+  font-weight: 600;
 }
 
 /* Timer Box */
@@ -464,15 +512,11 @@ main {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(15, 23, 42, 0.4);
+  background: var(--bg-soft);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 10px 14px;
+  padding: 11px 14px;
   margin: 12px 0;
-}
-
-[data-theme="light"] .timer-box {
-  background: #f8fafc;
 }
 
 .timer-digits {
@@ -480,14 +524,19 @@ main {
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
+  color: var(--accent-strong);
+}
+
+[data-theme="dark"] .timer-digits {
+  color: var(--accent);
 }
 
 /* Prompt & Slide Boxes */
 .prompt-box {
-  background: rgba(56, 189, 248, 0.08);
-  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 12px;
+  padding: 14px;
   margin: 10px 0;
 }
 
@@ -498,24 +547,24 @@ main {
 }
 
 .guide-points li {
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 
 .slide-step {
-  padding: 10px 12px;
-  border-left: 3px solid var(--accent);
-  background: rgba(15, 23, 42, 0.25);
-  border-radius: 0 8px 8px 0;
-  margin-bottom: 8px;
-}
-
-[data-theme="light"] .slide-step {
-  background: #f8fafc;
+  padding: 11px 13px;
+  border-left: 3.5px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 12px 12px 0;
+  margin-bottom: 9px;
 }
 
 .slide-step-title {
-  font-weight: 700;
+  font-weight: 800;
   font-size: 0.85rem;
+  color: var(--accent-strong);
+}
+
+[data-theme="dark"] .slide-step-title {
   color: var(--accent);
 }
 
@@ -527,25 +576,22 @@ main {
 /* Textarea & Inputs */
 textarea.editor {
   width: 100%;
-  min-height: 150px;
-  background: rgba(15, 23, 42, 0.45);
+  min-height: 155px;
+  background: var(--bg-elevated);
   color: var(--text);
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 12px;
+  padding: 13px;
   font-family: inherit;
   font-size: 0.95rem;
-  line-height: 1.5;
+  line-height: 1.55;
   resize: vertical;
 }
 
-[data-theme="light"] textarea.editor {
-  background: #ffffff;
-}
-
 textarea.editor:focus, input.num-input:focus {
-  outline: 2px solid var(--accent);
-  border-color: transparent;
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.22);
 }
 
 .word-bar {
@@ -553,14 +599,14 @@ textarea.editor:focus, input.num-input:focus {
   justify-content: space-between;
   align-items: center;
   font-size: 0.82rem;
-  margin-top: 6px;
+  margin-top: 7px;
 }
 
 .input-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 0;
+  padding: 9px 0;
   border-bottom: 1px solid var(--border);
   gap: 10px;
 }
@@ -571,12 +617,12 @@ textarea.editor:focus, input.num-input:focus {
 
 input.num-input {
   width: 72px;
-  padding: 7px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
   background: var(--bg-soft);
   color: var(--text);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 0.95rem;
   text-align: center;
 }
@@ -586,10 +632,11 @@ input.num-input {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 14px;
+  padding: 15px;
   margin-bottom: 10px;
   cursor: pointer;
-  transition: border-color 0.15s ease;
+  box-shadow: var(--shadow);
+  transition: transform 0.12s ease, border-color 0.15s ease;
 }
 
 .flashcard:hover {
@@ -597,22 +644,26 @@ input.num-input {
 }
 
 .fc-de {
-  font-weight: 700;
+  font-weight: 800;
   font-size: 0.98rem;
   color: var(--text);
 }
 
 .fc-id {
-  color: var(--accent);
+  color: var(--accent-strong);
   font-size: 0.86rem;
-  font-weight: 600;
-  margin-top: 4px;
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+[data-theme="dark"] .fc-id {
+  color: var(--accent);
 }
 
 .fc-example {
   margin-top: 8px;
   padding-top: 8px;
-  border-top: 1px dashed var(--border);
+  border-top: 1px dashed var(--border-strong);
   font-size: 0.84rem;
   color: var(--text-muted);
 }
@@ -629,38 +680,35 @@ input.num-input {
 
 /* Can-Do Selector */
 .cando-item {
-  padding: 12px;
+  padding: 13px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  margin-bottom: 8px;
-  background: rgba(15, 23, 42, 0.22);
-}
-
-[data-theme="light"] .cando-item {
-  background: #f8fafc;
+  margin-bottom: 9px;
+  background: var(--bg-subtle);
 }
 
 .cando-levels {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
-  margin-top: 8px;
+  margin-top: 9px;
 }
 
 .lvl-btn {
-  padding: 6px 4px;
+  padding: 7px 4px;
   font-size: 0.75rem;
   font-weight: 700;
-  border-radius: 8px;
+  border-radius: 999px;
   border: 1px solid var(--border);
-  background: var(--bg-card);
+  background: var(--bg-elevated);
   color: var(--text-muted);
   cursor: pointer;
+  transition: all 0.15s ease;
 }
 
-.lvl-btn.active-0 { background: var(--red-soft); color: var(--red); border-color: var(--red); }
-.lvl-btn.active-1 { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
-.lvl-btn.active-2 { background: var(--green-soft); color: var(--green); border-color: var(--green); }
+.lvl-btn.active-0 { background: var(--peach-soft); color: var(--peach); border-color: rgba(234, 88, 12, 0.3); }
+.lvl-btn.active-1 { background: var(--accent-soft); color: var(--accent-strong); border-color: var(--border-strong); }
+.lvl-btn.active-2 { background: var(--mint-soft); color: var(--mint-text); border-color: rgba(16, 185, 129, 0.3); }
 
 /* Bottom Navigation */
 .bottom-nav {
@@ -669,14 +717,16 @@ input.num-input {
   left: 0;
   right: 0;
   z-index: 55;
-  background: rgba(15, 23, 42, 0.94);
-  backdrop-filter: blur(14px);
+  background: rgba(255, 250, 253, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-top: 1px solid var(--border);
-  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -6px 20px -6px rgba(219, 70, 131, 0.1);
 }
 
-[data-theme="light"] .bottom-nav {
-  background: rgba(255, 255, 255, 0.95);
+[data-theme="dark"] .bottom-nav {
+  background: rgba(35, 22, 32, 0.95);
 }
 
 .bottom-nav-inner {
@@ -692,42 +742,48 @@ input.num-input {
   border: none;
   color: var(--text-muted);
   padding: 6px 2px;
-  border-radius: 10px;
+  border-radius: 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 3px;
-  font-size: 0.68rem;
+  font-size: 0.69rem;
   font-weight: 700;
   cursor: pointer;
+  transition: all 0.15s ease;
 }
 
 .nav-item .nav-icon {
-  font-size: 1.2rem;
+  font-size: 1.22rem;
   line-height: 1;
 }
 
 .nav-item.active {
-  color: var(--accent);
+  color: var(--accent-strong);
   background: var(--accent-soft);
+}
+
+[data-theme="dark"] .nav-item.active {
+  color: var(--accent);
 }
 
 .toast {
   position: fixed;
-  bottom: 88px;
+  bottom: 92px;
   left: 50%;
   transform: translateX(-50%);
-  background: #10b981;
+  background: var(--accent-gradient);
   color: #ffffff;
   font-weight: 700;
   font-size: 0.84rem;
-  padding: 9px 16px;
+  padding: 10px 18px;
   border-radius: 999px;
-  box-shadow: var(--shadow);
+  box-shadow: 0 8px 20px -4px rgba(236, 72, 153, 0.45);
   z-index: 100;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease;
+  white-space: nowrap;
 }
 
 .toast.show {
@@ -741,12 +797,12 @@ input.num-input {
   <div class="app-shell">
     <header class="topbar">
       <div class="brand-title">
-        <span>🇩🇪</span>
-        <span>Goethe B1 Sprint</span>
+        <span>🌸</span>
+        <span>Goethe B1 Blossom</span>
       </div>
       <div class="topbar-actions">
         <span id="countdownBadge" class="badge-countdown">H-10 • 12 Des</span>
-        <button id="themeToggleBtn" class="icon-btn" type="button" title="Ganti Tema" aria-label="Ganti Tema">☀️</button>
+        <button id="themeToggleBtn" class="icon-btn" type="button" title="Mode Malam / Siang" aria-label="Ganti Tema">🌙</button>
       </div>
     </header>
 
@@ -756,13 +812,18 @@ input.num-input {
         <div class="card hero-card">
           <div class="section-header">
             <div>
-              <h2 class="section-title" id="heroGreeting">Misi Sprint Ujian: 12 Desember</h2>
-              <p class="subtext" id="heroSubtext">Strategi re-aktivasi pasca-vakum 2 bulan (modal Hören podcast → aktif komunikatif).</p>
+              <h2 class="section-title" id="heroGreeting">✨ Menuju 12 Desember dengan Tenang</h2>
+              <p class="subtext" id="heroSubtext">Pelan-pelan tapi terukur. Telingamu sudah terbiasa dari podcast Jerman, sekarang kita aktifkan ngobrol & menulisnya dengan nyaman 💕</p>
             </div>
           </div>
-          <div style="margin-top: 12px;">
+
+          <div id="affirmationBox" style="margin-top:10px; padding:10px 12px; border-radius:12px; background:var(--bg-elevated); border:1px solid var(--border); font-size:0.82rem; color:var(--text);">
+            🌷 <em>„Schritt für Schritt zum Ziel“</em> — Di level B1, kamu tidak dituntut sempurna tanpa salah, yang penting pesanmu sampai dengan jelas dan hangat.
+          </div>
+
+          <div style="margin-top: 14px;">
             <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700;">
-              <span>Progres Sprint Keseluruhan</span>
+              <span>Langkah Kecil yang Sudah Selesai</span>
               <span id="overallProgressLabel">0%</span>
             </div>
             <div class="progress-track">
@@ -772,33 +833,33 @@ input.num-input {
 
           <div class="kpi-grid">
             <div class="kpi-box">
-              <div class="kpi-label">📖 Lesen (Target ≥60)</div>
+              <div class="kpi-label">📖 Lesen (Lulus ≥60)</div>
               <div class="kpi-value" id="kpiLesenVal">—</div>
-              <span class="kpi-status status-warn" id="kpiLesenStatus">Belum diuji</span>
+              <span class="kpi-status status-warn" id="kpiLesenStatus">Siap dicoba ✨</span>
             </div>
             <div class="kpi-box">
-              <div class="kpi-label">🎧 Hören (Target ≥60)</div>
+              <div class="kpi-label">🎧 Hören (Lulus ≥60)</div>
               <div class="kpi-value" id="kpiHoerenVal">—</div>
-              <span class="kpi-status status-warn" id="kpiHoerenStatus">Modal Podcast</span>
+              <span class="kpi-status status-pass" id="kpiHoerenStatus">Modal Podcast 🎧</span>
             </div>
             <div class="kpi-box">
-              <div class="kpi-label">✍️ Schreiben (Target ≥60)</div>
+              <div class="kpi-label">✍️ Schreiben (Lulus ≥60)</div>
               <div class="kpi-value" id="kpiSchreibenVal">—</div>
-              <span class="kpi-status status-warn" id="kpiSchreibenStatus">Belum diuji</span>
+              <span class="kpi-status status-warn" id="kpiSchreibenStatus">Siap dilatih ✨</span>
             </div>
             <div class="kpi-box">
-              <div class="kpi-label">🎙️ Sprechen (Target ≥60)</div>
+              <div class="kpi-label">🎙️ Sprechen (Lulus ≥60)</div>
               <div class="kpi-value" id="kpiSprechenVal">—</div>
-              <span class="kpi-status status-warn" id="kpiSprechenStatus">Prioritas Aktif!</span>
+              <span class="kpi-status status-warn" id="kpiSprechenStatus">Fokus Utama 🌸</span>
             </div>
           </div>
 
           <div class="btn-row">
             <a href="https://www.goethe.de/ins/id/id/sta/jak/prf/gzb1/ueb.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="flex:1;">
-              🔗 Buka Soal Resmi Goethe
+              🔗 Soal Resmi Goethe
             </a>
             <button type="button" class="btn btn-primary" style="flex:1;" data-goto-tab="sprechen">
-              🎙️ Latihan Ngomong
+              🎙️ Mulai Latihan Lisan
             </button>
           </div>
         </div>
@@ -806,8 +867,8 @@ input.num-input {
         <!-- Fokus Hari Ini -->
         <div class="card">
           <div class="section-header">
-            <h3 class="section-title" id="todayFocusTitle">🔥 Fokus Hari Ini</h3>
-            <button type="button" class="pill-btn" data-goto-tab="roadmap">Lihat Semua Hari →</button>
+            <h3 class="section-title" id="todayFocusTitle">🌸 Menu Belajar Hari Ini</h3>
+            <button type="button" class="pill-btn" style="flex:0 0 auto;" data-goto-tab="roadmap">Semua Hari →</button>
           </div>
           <p class="subtext" id="todayFocusGoal"></p>
           <div id="todayTasksContainer" class="task-list"></div>
@@ -818,8 +879,8 @@ input.num-input {
         <div class="card">
           <div class="section-header">
             <div>
-              <h3 class="section-title">🎯 Indikator Komunikatif B1 (Can-Do)</h3>
-              <p class="subtext">Ukur jujur tanpa lihat kamus/catatan. Target: minimal 80% hijau sebelum 12 Des.</p>
+              <h3 class="section-title">🎯 Indikator Kemajuan Kamu (Can-Do)</h3>
+              <p class="subtext">Tandai progresmu dengan jujur & santai. Lihat sendiri betapa banyak yang makin dikuasai tiap harinya!</p>
             </div>
             <span id="candoScoreBadge" class="badge-countdown">0% Siap</span>
           </div>
@@ -831,12 +892,12 @@ input.num-input {
 
         <!-- Backup / Sinkronisasi Antar Perangkat -->
         <div class="card">
-          <h3 class="section-title">💾 Cadangkan / Pindah Data Progress</h3>
-          <p class="subtext">Data tersimpan otomatis di browser HP ini. Gunakan tombol di bawah jika mau backup atau pindah perangkat.</p>
+          <h3 class="section-title">💾 Simpan Cadangan Progres</h3>
+          <p class="subtext">Catatan progresmu otomatis tersimpan di HP ini. Kalau mau pindah perangkat, gunakan tombol di bawah ya.</p>
           <div class="btn-row">
-            <button id="exportDataBtn" type="button" class="btn btn-secondary" style="flex:1;">⬇️ Simpan Backup</button>
+            <button id="exportDataBtn" type="button" class="btn btn-secondary" style="flex:1;">⬇️ Unduh Cadangan</button>
             <label class="btn btn-secondary" style="flex:1; margin:0;">
-              ⬆️ Muat Backup
+              ⬆️ Muat Cadangan
               <input id="importDataInput" type="file" accept="application/json" style="display:none;" />
             </label>
           </div>
@@ -845,9 +906,9 @@ input.num-input {
 
       <!-- TAB 2: ROADMAP SPRINT H-10 -->
       <section id="tab-roadmap" class="tab-panel">
-        <div class="card">
-          <h2 class="section-title">🗓️ Roadmap Sprint 2 – 12 Desember</h2>
-          <p class="subtext">Dirancang khusus karena telinga lo sudah terbiasa dengar podcast Jerman, jadi fokus kita adalah <strong>mengubah kosakata pasif jadi kalimat aktif (Sprechen & Schreiben)</strong> + taktik waktu ujian.</p>
+        <div class="card hero-card">
+          <h2 class="section-title">🗓️ Rencana Nyaman 2 – 12 Desember</h2>
+          <p class="subtext">Disusun ringan tapi fokus: mengubah kebiasaan mendengar podcast menjadi <strong>kalimat lisan & tulisan yang mengalir alami</strong> tanpa bikin kewalahan.</p>
         </div>
         <div id="roadmapListContainer"></div>
       </section>
@@ -855,22 +916,22 @@ input.num-input {
       <!-- TAB 3: SPRECHEN SIMULATOR -->
       <section id="tab-sprechen" class="tab-panel">
         <div class="pill-tabs">
-          <button type="button" class="pill-btn active" data-sprechen-mode="teil1">Teil 1: Merencanakan (28 Poin)</button>
-          <button type="button" class="pill-btn" data-sprechen-mode="teil2">Teil 2 & 3: Presentasi 5 Slide (72 Poin)</button>
+          <button type="button" class="pill-btn active" data-sprechen-mode="teil1">🤝 Teil 1: Diskusi (28p)</button>
+          <button type="button" class="pill-btn" data-sprechen-mode="teil2">📊 Teil 2 & 3: Presentasi (72p)</button>
         </div>
 
         <!-- Sprechen Teil 1 -->
         <div id="sprechenTeil1Panel" class="card">
           <div class="section-header">
             <div>
-              <h2 class="section-title">🤝 Teil 1: Gemeinsam etwas planen</h2>
-              <p class="subtext">Rekam suara lo di HP (Voice Memos/WA) sambil ngomong merespons 4 poin ini dalam 3,5 menit!</p>
+              <h2 class="section-title">🤝 Teil 1: Merencanakan Bersama</h2>
+              <p class="subtext">Coba rekam suaramu di HP sambil berbicara santai membahas 4 poin di bawah selama ~3,5 menit ✨</p>
             </div>
           </div>
 
           <div class="timer-box">
             <div>
-              <div class="kpi-label">Timer Simulasi</div>
+              <div class="kpi-label">Waktu Latihan Nyaman</div>
               <div id="spTimer1Display" class="timer-digits">03:30</div>
             </div>
             <div style="display:flex; gap:6px;">
@@ -882,31 +943,31 @@ input.num-input {
           <div class="prompt-box">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <strong id="sp1Title" style="font-size:0.95rem;"></strong>
-              <button id="sp1NextBtn" type="button" class="pill-btn">🎲 Ganti Soal</button>
+              <button id="sp1NextBtn" type="button" class="pill-btn" style="flex:0 0 auto;">🎲 Topik Lain</button>
             </div>
             <p id="sp1Situation" style="font-size:0.88rem; margin:8px 0;"></p>
-            <div style="font-size:0.8rem; font-weight:700; color:var(--accent);">4 Poin yang Wajib Dibahas & Disepakati:</div>
+            <div style="font-size:0.8rem; font-weight:800; color:var(--accent-strong);">4 Poin Diskusi:</div>
             <ul id="sp1Points" class="guide-points"></ul>
           </div>
 
           <details style="margin: 12px 0;">
-            <summary style="cursor:pointer; font-weight:700; font-size:0.88rem; color:var(--accent);">💡 Buka Contekan Kalimat (Redemittel Teil 1)</summary>
-            <div style="margin-top:8px; font-size:0.85rem;">
+            <summary style="cursor:pointer; font-weight:700; font-size:0.88rem; color:var(--accent-strong);">🌷 Lihat Bantuan Kalimat Manis (Redemittel Teil 1)</summary>
+            <div style="margin-top:10px; font-size:0.85rem;">
               <div class="slide-step">
-                <div class="slide-step-title">1. Membuka Percakapan</div>
-                <div class="slide-step-phrase">„Hallo! Weißt du schon, dass ...? Wir sollten zusammen planen, wie wir das organisieren.“</div>
+                <div class="slide-step-title">1. Menyapa & Membuka Obrolan</div>
+                <div class="slide-step-phrase">„Hallo! Weißt du schon, dass ...? Wollen wir zusammen überlegen, wie wir das planen?“</div>
               </div>
               <div class="slide-step">
-                <div class="slide-step-title">2. Mengajukan Usul (Konjunktiv II = Nilai Plus B1!)</div>
+                <div class="slide-step-title">2. Mengajukan Ide Sopan (Nilai Plus B1!)</div>
                 <div class="slide-step-phrase">„Ich schlage vor, dass wir ...“ / „Wie wäre es, wenn wir am Samstag ... würden?“ / „Könnten wir vielleicht ...?“</div>
               </div>
               <div class="slide-step">
-                <div class="slide-step-title">3. Setuju / Menolak Sopan + Alasan</div>
-                <div class="slide-step-phrase">„Das ist eine super Idee!“ / „Das klingt gut, aber am Samstag habe ich leider keine Zeit, weil ... Passt es dir am Sonntag?“</div>
+                <div class="slide-step-title">3. Menyetujui atau Menawar Waktu Lain</div>
+                <div class="slide-step-phrase">„Das ist eine tolle Idee!“ / „Das klingt super, aber am Samstag habe ich leider schon etwas vor, weil ... Passt es dir am Sonntag?“</div>
               </div>
               <div class="slide-step">
-                <div class="slide-step-title">4. Menyimpulkan Kesepakatan</div>
-                <div class="slide-step-phrase">„Super, dann machen wir das so! Ich kümmere mich um ..., und du machst ... Bis dann!“</div>
+                <div class="slide-step-title">4. Menutup Kesepakatan dengan Hangat</div>
+                <div class="slide-step-phrase">„Perfekt, dann machen wir das genau so! Ich kümmere mich um ..., und du machst ... Ich freue mich schon!“</div>
               </div>
             </div>
           </details>
@@ -916,14 +977,14 @@ input.num-input {
         <div id="sprechenTeil2Panel" class="card" style="display:none;">
           <div class="section-header">
             <div>
-              <h2 class="section-title">📊 Teil 2: Ein Thema präsentieren</h2>
-              <p class="subtext">Wajib ikuti urutan 5 Slide resmi Goethe selama 3–4 menit tanpa baca teks penuh.</p>
+              <h2 class="section-title">📊 Teil 2: Presentasi 5 Slide</h2>
+              <p class="subtext">Ikuti alur 5 bagian di bawah ini, maka 3–4 menit akan terasa mengalir cepat dan terstruktur 💕</p>
             </div>
           </div>
 
           <div class="timer-box">
             <div>
-              <div class="kpi-label">Timer Presentasi</div>
+              <div class="kpi-label">Waktu Presentasi</div>
               <div id="spTimer2Display" class="timer-digits">03:30</div>
             </div>
             <div style="display:flex; gap:6px;">
@@ -935,28 +996,28 @@ input.num-input {
           <div class="prompt-box">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <strong id="sp2Title" style="font-size:0.96rem;"></strong>
-              <button id="sp2NextBtn" type="button" class="pill-btn">🎲 Ganti Topik</button>
+              <button id="sp2NextBtn" type="button" class="pill-btn" style="flex:0 0 auto;">🎲 Ganti Topik</button>
             </div>
             <p id="sp2Prompt" style="font-size:0.86rem; margin:8px 0;"></p>
             <div id="sp2Hints" style="font-size:0.82rem; color:var(--text-muted);"></div>
           </div>
 
           <div style="margin-top:12px;">
-            <div style="font-weight:700; font-size:0.88rem; margin-bottom:8px;">Kerangka Wajib 5 Slide Goethe B1:</div>
+            <div style="font-weight:800; font-size:0.88rem; margin-bottom:8px;">🌸 Panduan Alur 5 Slide Goethe B1:</div>
             <div class="slide-step">
               <div class="slide-step-title">Folie 1: Einleitung (Pembuka)</div>
-              <div class="slide-step-phrase">„Heute möchte ich über das Thema ‚...‘ sprechen. Meine Präsentation besteht aus vier Teilen: Zuerst erzähle ich von meinen persönlichen Erfahrungen, dann beschreibe ich die Situation in Indonesien, danach nenne ich Vor- und Nachteile und zum Schluss sage ich meine Meinung.“</div>
+              <div class="slide-step-phrase">„Heute möchte ich über das Thema ‚...‘ sprechen. Zuerst erzähle ich von meinen persönlichen Erfahrungen, dann beschreibe ich die Situation in Indonesien, danach nenne ich Vor- und Nachteile und zum Schluss sage ich meine Meinung.“</div>
             </div>
             <div class="slide-step">
-              <div class="slide-step-title">Folie 2: Persönliche Erfahrung (Pengalaman Lo)</div>
+              <div class="slide-step-title">Folie 2: Persönliche Erfahrung (Pengalamanmu)</div>
               <div class="slide-step-phrase">„Aus meiner eigenen Erfahrung kann ich sagen, dass ich ... Als ich ..., habe ich oft ...“</div>
             </div>
             <div class="slide-step">
               <div class="slide-step-title">Folie 3: Situation im Heimatland (Di Indonesia)</div>
-              <div class="slide-step-phrase">„In meinem Heimatland Indonesien spielt dieses Thema eine große Rolle. Die meisten Menschen bei uns ..., weil ...“</div>
+              <div class="slide-step-phrase">„In meinem Heimatland Indonesien spielt dieses Thema eine wichtige Rolle. Viele Menschen bei uns ..., weil ...“</div>
             </div>
             <div class="slide-step">
-              <div class="slide-step-title">Folie 4: Vor- und Nachteile + Meinung (Pro-Kontra & Opini)</div>
+              <div class="slide-step-title">Folie 4: Vor- und Nachteile + Meinung (Pro-Kontra & Pendapat)</div>
               <div class="slide-step-phrase">„Ein großer Vorteil ist, dass ... Einerseits ..., andererseits gibt es auch Nachteile, zum Beispiel ... Meiner Meinung nach überwiegen aber die Vorteile, deshalb finde ich ...“</div>
             </div>
             <div class="slide-step">
@@ -968,16 +1029,16 @@ input.num-input {
 
         <!-- Self-Evaluation Rubric Sprechen -->
         <div class="card">
-          <h3 class="section-title">📏 Cek Indikator Sprechen Habis Latihan</h3>
-          <p class="subtext">Centang jujur dari hasil rekaman suara barusan untuk mengupdate skor indikator Sprechen lo:</p>
+          <h3 class="section-title">✨ Refleksi Latihan Sprechen Barusan</h3>
+          <p class="subtext">Centang bagian yang sudah berhasil kamu lakukan di rekaman suara tadi:</p>
           <div class="task-list" id="sprechenRubricList">
-            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Semua poin panduan / 5 slide terjawab lengkap tanpa terlewat (Erfüllung)</span></label>
-            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Bicara cukup mengalir, tidak diam beku &gt; 5 detik, pakai kata sambung weil/obwohl/deshalb (Kohärenz)</span></label>
-            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Pakai minimal 3 Redemittel B1 & Konjunktiv II seperti könnten/würden/sollten (Wortschatz & Struktur)</span></label>
-            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Intonasi & pelafalan jelas dimengerti meski masih ada salah artikel der/die/das sedikit (Aussprache)</span></label>
+            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Semua poin diskusi / 5 slide sudah terbahas lengkap (Erfüllung)</span></label>
+            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Kalimat cukup mengalir & tersambung pakai weil / obwohl / deshalb (Kohärenz)</span></label>
+            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Sudah menyelipkan minimal 3 Redemittel B1 & kata sopan könnten / würden / sollten</span></label>
+            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Suara & pelafalan terdengar jelas meski masih ada sedikit salah artikel (Aussprache)</span></label>
           </div>
           <div class="btn-row">
-            <button id="saveSprechenScoreBtn" type="button" class="btn btn-success btn-block">✅ Simpan ke Indikator Sprechen</button>
+            <button id="saveSprechenScoreBtn" type="button" class="btn btn-success btn-block">💕 Simpan ke Indikator Sprechen</button>
           </div>
         </div>
       </section>
@@ -985,20 +1046,20 @@ input.num-input {
       <!-- TAB 4: SCHREIBEN WORKBENCH -->
       <section id="tab-schreiben" class="tab-panel">
         <div class="pill-tabs">
-          <button type="button" class="pill-btn active" data-schreiben-part="aufgabe1">Aufgabe 1: Email Teman (40p)</button>
-          <button type="button" class="pill-btn" data-schreiben-part="aufgabe2">Aufgabe 2: Opini Forum (40p)</button>
-          <button type="button" class="pill-btn" data-schreiben-part="aufgabe3">Aufgabe 3: Pesan Formal (20p)</button>
+          <button type="button" class="pill-btn active" data-schreiben-part="aufgabe1">💌 Email Teman (40p)</button>
+          <button type="button" class="pill-btn" data-schreiben-part="aufgabe2">💬 Opini Forum (40p)</button>
+          <button type="button" class="pill-btn" data-schreiben-part="aufgabe3">📝 Pesan Formal (20p)</button>
         </div>
 
         <div class="card">
           <div class="section-header">
             <h2 class="section-title" id="schTitle">✍️ Aufgabe 1: Informelle E-Mail</h2>
-            <button id="schNextBtn" type="button" class="pill-btn">🎲 Soal Lain</button>
+            <button id="schNextBtn" type="button" class="pill-btn" style="flex:0 0 auto;">🎲 Soal Lain</button>
           </div>
 
           <div class="timer-box">
             <div>
-              <div class="kpi-label" id="schTimerLabel">Target Waktu: 20 Menit</div>
+              <div class="kpi-label" id="schTimerLabel">Waktu Nyaman: 20 Menit</div>
               <div id="schTimerDisplay" class="timer-digits">20:00</div>
             </div>
             <div style="display:flex; gap:6px;">
@@ -1012,30 +1073,30 @@ input.num-input {
             <ul id="schPoints" class="guide-points"></ul>
           </div>
 
-          <textarea id="schEditor" class="editor" placeholder="Ketik jawaban bahasa Jerman lo di sini tanpa bantuan translator..."></textarea>
+          <textarea id="schEditor" class="editor" placeholder="Tulis rangkaian kalimat Jermanmu di sini dengan santai... 🌸"></textarea>
           <div class="word-bar">
             <span id="schWordCount" style="font-weight:700;">0 kata</span>
-            <span id="schWordTarget" class="kpi-status status-warn">Target: 80–95 kata</span>
+            <span id="schWordTarget" class="kpi-status status-warn">Target ideal: 75–95 kata</span>
           </div>
 
           <div class="btn-row">
-            <button id="copyForAiBtn" type="button" class="btn btn-primary" style="flex:1;">📋 Salin buat Dinilai AI</button>
-            <button id="clearEditorBtn" type="button" class="btn btn-secondary">🗑️ Bersihkan</button>
+            <button id="copyForAiBtn" type="button" class="btn btn-primary" style="flex:1;">📋 Salin untuk Dikoreksi AI</button>
+            <button id="clearEditorBtn" type="button" class="btn btn-secondary">🗑️ Hapus</button>
           </div>
-          <p class="subtext" style="margin-top:8px;">Tips: Klik <strong>Salin buat Dinilai AI</strong> lalu paste langsung ke chat Antigravity biar tulisan lo dikoreksi pakai rubrik skor resmi 0–100!</p>
+          <p class="subtext" style="margin-top:8px;">💡 Ketuk <strong>Salin untuk Dikoreksi AI</strong> kalau mau minta bantuan koreksi lembut + saran kalimat B1 yang lebih cantik.</p>
         </div>
 
         <div class="card">
-          <h3 class="section-title">📏 Rubrik Mandiri Schreiben Goethe B1</h3>
-          <p class="subtext">Cek sendiri kualitas tulisan lo sebelum dikirim:</p>
+          <h3 class="section-title">🌷 Ceklis Mandiri Tulisanmu</h3>
+          <p class="subtext">Periksa sebentar sebelum selesai:</p>
           <div class="task-list">
-            <label class="task-item"><input type="checkbox" class="sch-rubric-cb" value="25" /> <span class="task-text">Semua poin soal (3 poin) terjawab jelas + sapaan & salam penutup sesuai (du vs Sie)</span></label>
-            <label class="task-item"><input type="checkbox" class="sch-rubric-cb" value="25" /> <span class="task-text">Jumlah kata pas di zona aman (tidak kurang dari 70 kata untuk T1/T2, atau 35 kata untuk T3)</span></label>
-            <label class="task-item"><input type="checkbox" class="sch-rubric-cb" value="25" /> <span class="task-text">Pakai minimal 3 konektor B1 (weil, obwohl, deshalb, damit, trotzdem) dengan posisi kata kerja benar di ujung</span></label>
-            <label class="task-item"><input type="checkbox" class="sch-rubric-cb" value="25" /> <span class="task-text">Sudah cek huruf kapital kata benda (Nomen) & konjugasi kata kerja</span></label>
+            <label class="task-item"><input type="checkbox" class="sch-rubric-cb" value="25" /> <span class="task-text">Ketiga poin pada soal sudah terjawab + sapaan pembuka/penutup sesuai (du vs Sie)</span></label>
+            <label class="task-item"><input type="checkbox" class="sch-rubric-cb" value="25" /> <span class="task-text">Panjang tulisan sudah pas di zona aman target kata</span></label>
+            <label class="task-item"><input type="checkbox" class="sch-rubric-cb" value="25" /> <span class="task-text">Sudah memakai minimal 3 kata hubung B1 (weil, obwohl, deshalb, damit, trotzdem)</span></label>
+            <label class="task-item"><input type="checkbox" class="sch-rubric-cb" value="25" /> <span class="task-text">Huruf besar untuk kata benda (Nomen) & akhiran kata kerja sudah dicek ulang</span></label>
           </div>
           <div class="btn-row">
-            <button id="saveSchreibenScoreBtn" type="button" class="btn btn-success btn-block">✅ Update Skor Indikator Schreiben</button>
+            <button id="saveSchreibenScoreBtn" type="button" class="btn btn-success btn-block">💕 Simpan ke Indikator Schreiben</button>
           </div>
         </div>
       </section>
@@ -1043,28 +1104,28 @@ input.num-input {
       <!-- TAB 5: TOOLKIT (REDEMITTEL + TRYOUT KALKULATOR) -->
       <section id="tab-toolkit" class="tab-panel">
         <div class="pill-tabs">
-          <button type="button" class="pill-btn active" data-toolkit-sub="redemittel">🧠 Flashcard Redemittel B1</button>
-          <button type="button" class="pill-btn" data-toolkit-sub="tryout">🧮 Kalkulator Skor Tryout</button>
+          <button type="button" class="pill-btn active" data-toolkit-sub="redemittel">🌷 Kartu Redemittel</button>
+          <button type="button" class="pill-btn" data-toolkit-sub="tryout">🧮 Hitung Skor Tryout</button>
         </div>
 
         <!-- Sub-panel Redemittel -->
         <div id="toolkitRedemittelPanel">
-          <div class="card">
+          <div class="card hero-card">
             <div class="section-header">
               <div>
-                <h2 class="section-title">⚡ Bank Kalimat Aktif (Redemittel)</h2>
-                <p class="subtext">Senjata tercepat buat ngubah kosakata pasif podcast jadi omongan B1 luwes.</p>
+                <h2 class="section-title">✨ Kartu Frasa Manis (Redemittel B1)</h2>
+                <p class="subtext">Kumpulan kalimat siap pakai supaya obrolan & tulisanmu terdengar luwes standar Goethe B1.</p>
               </div>
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
-              <select id="fcCategorySelect" style="flex:1; padding:9px; border-radius:8px; background:var(--bg-soft); color:var(--text); border:1px solid var(--border); font-weight:600;">
-                <option value="all">Semua Kategori</option>
-                <option value="konnektoren">Konektor Wajib B1 (Pendongkrak Nilai)</option>
-                <option value="sprechen1">Sprechen Teil 1 (Diskusi & Kompromi)</option>
-                <option value="sprechen2">Sprechen Teil 2 (Presentasi & Opini)</option>
-                <option value="schreiben">Schreiben (Email Santai & Surat Formal)</option>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-top:10px;">
+              <select id="fcCategorySelect" style="flex:1 1 180px; padding:10px 12px; border-radius:12px; background:var(--bg-elevated); color:var(--text); border:1px solid var(--border-strong); font-weight:700;">
+                <option value="all">🌸 Semua Kategori</option>
+                <option value="konnektoren">🔗 Kata Hubung B1 (Konnektoren)</option>
+                <option value="sprechen1">🤝 Sprechen Teil 1 (Diskusi)</option>
+                <option value="sprechen2">📊 Sprechen Teil 2 (Presentasi)</option>
+                <option value="schreiben">💌 Schreiben (Email & Surat)</option>
               </select>
-              <button id="quizModeToggle" type="button" class="btn btn-secondary">🙈 Mode Hafalan</button>
+              <button id="quizModeToggle" type="button" class="btn btn-secondary">🙈 Mode Tebak Arti</button>
             </div>
           </div>
           <div id="flashcardContainer"></div>
@@ -1073,20 +1134,20 @@ input.num-input {
         <!-- Sub-panel Tryout Calculator -->
         <div id="toolkitTryoutPanel" style="display:none;">
           <div class="card">
-            <h2 class="section-title">🧮 Kalkulator Skor Soal Resmi Goethe</h2>
-            <p class="subtext">Masukkan jumlah jawaban benar dari paket latihan di <a href="https://www.goethe.de/ins/id/id/sta/jak/prf/gzb1/ueb.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">link resmi Goethe B1 Dewasa</a> untuk melihat konversi skor (lulus ≥ 60/100) & bagian mana yang bocor.</p>
+            <h2 class="section-title">🧮 Kalkulator Skor Latihan Goethe</h2>
+            <p class="subtext">Masukkan jumlah jawaban benar dari latihan di <a href="https://www.goethe.de/ins/id/id/sta/jak/prf/gzb1/ueb.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent-strong); font-weight:700;">halaman resmi Goethe B1</a> untuk melihat skor 0–100 kamu.</p>
 
-            <h3 class="section-title" style="margin-top:16px; color:var(--accent);">📖 Modul Lesen (Total 30 Soal)</h3>
+            <h3 class="section-title" style="margin-top:16px; color:var(--accent-strong);">📖 Modul Lesen (Total 30 Soal)</h3>
             <div class="input-row">
               <span>Teil 1 — Blog/Email (Richtig/Falsch, maks 6)</span>
               <input type="number" id="trLesen1" class="num-input" min="0" max="6" value="0" />
             </div>
             <div class="input-row">
-              <span>Teil 2 — Artikel Koran (a/b/c, maks 6)</span>
+              <span>Teil 2 — Artikel Pendek (a/b/c, maks 6)</span>
               <input type="number" id="trLesen2" class="num-input" min="0" max="6" value="0" />
             </div>
             <div class="input-row">
-              <span>Teil 3 — Iklan Anzeigen (maks 7)</span>
+              <span>Teil 3 — Mencocokkan Iklan (maks 7)</span>
               <input type="number" id="trLesen3" class="num-input" min="0" max="7" value="0" />
             </div>
             <div class="input-row">
@@ -1094,22 +1155,22 @@ input.num-input {
               <input type="number" id="trLesen4" class="num-input" min="0" max="7" value="0" />
             </div>
             <div class="input-row">
-              <span>Teil 5 — Aturan / Hausordnung (maks 4)</span>
+              <span>Teil 5 — Aturan / Informasi (maks 4)</span>
               <input type="number" id="trLesen5" class="num-input" min="0" max="4" value="0" />
             </div>
             <div id="trLesenSummary" class="kpi-target-banner" style="margin-top:10px;">Skor Lesen: 0 / 100 (0/30 benar)</div>
 
-            <h3 class="section-title" style="margin-top:20px; color:var(--accent);">🎧 Modul Hören (Total 30 Soal)</h3>
+            <h3 class="section-title" style="margin-top:20px; color:var(--accent-strong);">🎧 Modul Hören (Total 30 Soal)</h3>
             <div class="input-row">
               <span>Teil 1 — 5 Pesan Pendek 2x putar (maks 10)</span>
               <input type="number" id="trHoeren1" class="num-input" min="0" max="10" value="0" />
             </div>
             <div class="input-row">
-              <span>Teil 2 — Monolog Tur 1x putar! (maks 5)</span>
+              <span>Teil 2 — Monolog Tur 1x putar (maks 5)</span>
               <input type="number" id="trHoeren2" class="num-input" min="0" max="5" value="0" />
             </div>
             <div class="input-row">
-              <span>Teil 3 — Dialog Santai 1x putar! (maks 7)</span>
+              <span>Teil 3 — Obrolan Santai 1x putar (maks 7)</span>
               <input type="number" id="trHoeren3" class="num-input" min="0" max="7" value="0" />
             </div>
             <div class="input-row">
@@ -1119,7 +1180,7 @@ input.num-input {
             <div id="trHoerenSummary" class="kpi-target-banner" style="margin-top:10px;">Skor Hören: 0 / 100 (0/30 benar)</div>
 
             <div class="btn-row">
-              <button id="saveTryoutBtn" type="button" class="btn btn-primary btn-block">💾 Simpan Skor Lesen & Hören ke Dashboard</button>
+              <button id="saveTryoutBtn" type="button" class="btn btn-primary btn-block">💕 Simpan Skor ke Dashboard</button>
             </div>
           </div>
         </div>
@@ -1130,49 +1191,57 @@ input.num-input {
     <nav class="bottom-nav" aria-label="Navigasi Utama">
       <div class="bottom-nav-inner">
         <button type="button" class="nav-item active" data-tab="dashboard">
-          <span class="nav-icon">📊</span>
-          <span>Indikator</span>
+          <span class="nav-icon">🌸</span>
+          <span>Beranda</span>
         </button>
         <button type="button" class="nav-item" data-tab="roadmap">
           <span class="nav-icon">🗓️</span>
-          <span>H-10 Plan</span>
+          <span>Rencana</span>
         </button>
         <button type="button" class="nav-item" data-tab="sprechen">
           <span class="nav-icon">🎙️</span>
           <span>Sprechen</span>
         </button>
         <button type="button" class="nav-item" data-tab="schreiben">
-          <span class="nav-icon">✍️</span>
+          <span class="nav-icon">💌</span>
           <span>Schreiben</span>
         </button>
         <button type="button" class="nav-item" data-tab="toolkit">
-          <span class="nav-icon">🧠</span>
-          <span>Toolkit</span>
+          <span class="nav-icon">✨</span>
+          <span>Kartu & Skor</span>
         </button>
       </div>
     </nav>
   </div>
 
-  <div id="toastMsg" class="toast" role="status" aria-live="polite">Tersimpan!</div>
+  <div id="toastMsg" class="toast" role="status" aria-live="polite">Tersimpan ✨</div>
 
   <script>
 window.GOETHE_B1_DATA = {
   examDateISO: "2026-12-12",
   officialLink: "https://www.goethe.de/ins/id/id/sta/jak/prf/gzb1/ueb.html",
 
+  affirmations: [
+    "🌷 „Schritt für Schritt zum Ziel“ — Di level B1, kamu tidak dituntut sempurna tanpa salah; yang penting pesanmu sampai dengan jelas dan hangat.",
+    "✨ Telingamu yang sering mendengar podcast Jerman menyimpan banyak kosakata bagus—hari ini kita tinggal memanggilnya keluar pelan-pelan!",
+    "🌸 Tarik napas dulu sebelum mulai. Belajar 45 menit dengan hati tenang jauh lebih nempel daripada berjam-jam tapi tegang.",
+    "💕 Kalau lupa satu kata saat bicara Jerman, tersenyum saja lalu jelaskan dengan kata sederhana lain. Penguji Goethe justru suka itu!",
+    "🌱 Setiap centang kecil di aplikasi ini adalah bukti nyata kalau kamu makin siap menghadapi 12 Desember!"
+  ],
+
   candoIndicators: [
-    { id: "cd1", skill: "Sprechen 1", text: "Bisa merencanakan acara bareng lawan bicara (usul waktu/tempat, nolak sopan pakai alasan, sepakat) selama 3 menit nonstop." },
-    { id: "cd2", skill: "Sprechen 2", text: "Bisa membuka & menutup presentasi 5 slide dengan Redemittel standar tanpa baca teks penuh." },
-    { id: "cd3", skill: "Sprechen 2", text: "Bisa menjelaskan minimal 2 Vorteil (kelebihan) & 2 Nachteil (kekurangan) dari topik harian secara spontan." },
-    { id: "cd4", skill: "Sprechen 3", text: "Bisa memberi komentar singkat & bertanya 1 kalimat spontan setelah mendengar presentasi orang lain." },
-    { id: "cd5", skill: "Schreiben 1", text: "Bisa menulis email santai ke teman (~80 kata) mencakup cerita kejadian + alasan + ajakan dalam ≤ 20 menit." },
-    { id: "cd6", skill: "Schreiben 2", text: "Bisa menulis komentar opini di forum (~80 kata) pakai weil, obwohl, deshalb, meiner Meinung nach dalam ≤ 25 menit." },
-    { id: "cd7", skill: "Schreiben 3", text: "Bisa menulis pesan formal singkat (~40 kata) pakai Sie & Konjunktiv II (minta maaf/batal janji) dalam ≤ 12 menit." },
-    { id: "cd8", skill: "Grammatik Aktif", text: "Otomatis menaruh kata kerja di paling belakang setelah weil, dass, obwohl, wenn, damit tanpa kebalik." },
-    { id: "cd9", skill: "Grammatik Aktif", text: "Lancar pakai Konjunktiv II sopan: Könnten Sie..., Ich würde vorschlagen..., Es wäre besser, wenn..." },
-    { id: "cd10", skill: "Hören (1x Putar)", text: "Tetap tenang & menangkap poin utama di Hören Teil 2 (tur) & Teil 3 (dialog) yang cuma diputar 1 kali." },
-    { id: "cd11", skill: "Lesen Taktis", text: "Bisa menyelesaikan Lesen Teil 3 (iklan Anzeigen, termasuk jebakan 0) & Teil 4 (Ja/Nein opini) tepat waktu." },
-    { id: "cd12", skill: "Simulasi Penuh", text: "Skor keempat modul di paket resmi Goethe (Modellsatz / Übungssatz 02) semuanya tembus ≥ 65/100." }
+    { id: "cd1", skill: "Sprechen 1", text: "Bisa mengobrol merencanakan acara bersama (mengusulkan ide, menawar waktu dengan sopan, lalu sepakat) selama ~3 menit." },
+    { id: "cd2", skill: "Sprechen 2", text: "Bisa membuka & menutup presentasi 5 slide menggunakan Redemittel dengan lancar tanpa membaca teks penuh." },
+    { id: "cd3", skill: "Sprechen 2", text: "Bisa menyebutkan minimal 2 kelebihan (Vorteile) & 2 kekurangan (Nachteile) dari topik sehari-hari." },
+    { id: "cd4", skill: "Sprechen 3", text: "Bisa memberi tanggapan hangat & 1 pertanyaan singkat setelah mendengarkan presentasi partner." },
+    { id: "cd5", skill: "Schreiben 1", text: "Bisa menulis email akrab ke teman (~80 kata) berisi cerita pengalaman, alasan, dan ajakan bertemu dalam ≤ 20 menit." },
+    { id: "cd6", skill: "Schreiben 2", text: "Bisa menulis pendapat pribadi di forum (~80 kata) memakai weil, obwohl, deshalb, meiner Meinung nach dalam ≤ 25 menit." },
+    { id: "cd7", skill: "Schreiben 3", text: "Bisa menulis pesan sopan singkat (~40 kata) memakai Sie & Konjunktiv II untuk izin atau menggeser janji." },
+    { id: "cd8", skill: "Kalimat B1", text: "Nyaman meletakkan kata kerja di ujung kalimat sesudah kata hubung weil, dass, obwohl, wenn, damit." },
+    { id: "cd9", skill: "Kalimat Sopan", text: "Terbiasa memakai bentuk sopan Konjunktiv II: Könnten Sie..., Ich würde vorschlagen..., Wäre es möglich..." },
+    { id: "cd10", skill: "Hören (1x Putar)", text: "Tetap rileks & menangkap inti pembicaraan pada Hören Teil 2 & Teil 3 yang diputar satu kali." },
+    { id: "cd11", skill: "Lesen Taktis", text: "Nyaman mengerjakan Lesen Teil 3 (mencocokkan iklan) & Teil 4 (opini Ja/Nein) sesuai waktu." },
+    { id: "cd12", skill: "Siap Ujian", text: "Skor latihan paket resmi Goethe untuk keempat modul sudah berada di zona nyaman ≥ 65/100." }
   ],
 
   roadmap: [
@@ -1180,146 +1249,146 @@ window.GOETHE_B1_DATA = {
       day: 1,
       date: "2026-12-02",
       label: "Hari 1 • 2 Des",
-      title: "Re-Aktivasi Otak Jerman & Konektor B1",
-      goal: "Bangunkan memori aktif pasca-vakum 2 bulan: ubah kosakata pasif dari podcast jadi kalimat sambung B1.",
-      kpi: "Indikator Lulus Hari Ini: Hafal 8 konektor wajib B1 & tuntas nulis 1 Email Teman (80 kata) ≤ 20 menit.",
+      title: "Pemanasan Manis & Kata Hubung B1",
+      goal: "Membangunkan kembali memori bahasa Jermanmu dengan santai: merangkai kosakata dari podcast menjadi kalimat utuh.",
+      kpi: "Target Nyaman Hari Ini: Kenal akrab dengan 8 kata hubung B1 & menyelesaikan 1 email santai ke teman (~80 kata).",
       tasks: [
-        { id: "d1t1", tag: "Toolkit • 15 mnt", text: "Buka tab Toolkit → Hafalkan kategori 'Konektor Wajib B1' (weil, obwohl, trotzdem, deshalb, damit, um...zu)." },
-        { id: "d1t2", tag: "Schreiben • 20 mnt", text: "Buka tab Schreiben → Kerjakan 1 soal Aufgabe 1 (Email Teman ~80 kata) pakai timer, tanpa kamus!" },
-        { id: "d1t3", tag: "Sprechen • 15 mnt", text: "Pemanasan mulut: Ceritakan dengan suara keras selama 2 menit tentang podcast Jerman terakhir yang lo dengar (pakai Perfekt & weil)." },
-        { id: "d1t4", tag: "Evaluasi • 5 mnt", text: "Klik 'Salin buat Dinilai AI' di hasil Schreiben tadi, cek skor awal posisi lo." }
+        { id: "d1t1", tag: "Kartu • 15 mnt", text: "Buka menu Kartu & Skor → Baca santai kategori 'Kata Hubung B1' (weil, obwohl, trotzdem, deshalb, damit, um...zu)." },
+        { id: "d1t2", tag: "Schreiben • 20 mnt", text: "Buka menu Schreiben → Coba tulis 1 soal Email Teman (~80 kata) pakai timer tanpa buka kamus ya." },
+        { id: "d1t3", tag: "Sprechen • 10 mnt", text: "Pemanasan suara: Ceritakan dengan suara pelan selama 2 menit tentang topik podcast Jerman yang pernah kamu dengar." },
+        { id: "d1t4", tag: "Cek Progres • 5 mnt", text: "Centang refleksi mandiri di bawah kotak Schreiben untuk melihat skor pertamamu!" }
       ]
     },
     {
       day: 2,
       date: "2026-12-03",
       label: "Hari 2 • 3 Des",
-      title: "Kuasai Sprechen Teil 1 (Merencanakan Bareng)",
-      goal: "Menguasai pola diskusi interaktif (28 poin dari nilai Sprechen) biar nggak kaku waktu ngobrol berdua.",
-      kpi: "Indikator Lulus Hari Ini: Bisa ngomong sendiri/roleplay menjawab 4 poin panduan dalam 3,5 menit pakai minimal 3 kalimat Konjunktiv II.",
+      title: "Mengobrol Luwes di Sprechen Teil 1",
+      goal: "Membiasakan lidah mengusulkan ide, menyetujui, atau menawar jadwal dengan kalimat sopan.",
+      kpi: "Target Nyaman Hari Ini: Lancar berbicara 3,5 menit membahas 4 poin rencana pakai kalimat Könnten wir / Wie wäre es.",
       tasks: [
-        { id: "d2t1", tag: "Toolkit • 15 mnt", text: "Pelajari Flashcard 'Sprechen Teil 1' (cara usul, nolak sopan, tanya balik, dan sepakat)." },
-        { id: "d2t2", tag: "Video Goethe • 15 mnt", text: "Tonton contoh video ujian Sprechen di link resmi Goethe Jakarta supaya kebayang ritme aslinya." },
-        { id: "d2t3", tag: "Sprechen • 20 mnt", text: "Tab Sprechen Teil 1 → Rekam suara HP untuk 2 skenario berbeda (3:30 menit/soal), lalu ceklis rubrik indikatornya." },
-        { id: "d2t4", tag: "Schreiben • 15 mnt", text: "Latihan cepat 1 soal Schreiben Aufgabe 3 (Pesan Formal ~40 kata pakai Sie)." }
+        { id: "d2t1", tag: "Kartu • 15 mnt", text: "Baca kartu frasa 'Sprechen Teil 1' sampai terasa enak diucapkan." },
+        { id: "d2t2", tag: "Video Goethe • 15 mnt", text: "Tonton sebentar contoh video ujian Sprechen di halaman resmi Goethe supaya terbayang suasananya yang ramah." },
+        { id: "d2t3", tag: "Sprechen • 20 mnt", text: "Menu Sprechen Teil 1 → Rekam suaramu di HP untuk 2 skenario (masing-masing 3,5 menit), lalu dengarkan kembali." },
+        { id: "d2t4", tag: "Schreiben • 15 mnt", text: "Latihan ringan menulis 1 Pesan Formal singkat (~40 kata) memakai sapaan sopan Sie." }
       ]
     },
     {
       day: 3,
       date: "2026-12-04",
       label: "Hari 3 • 4 Des",
-      title: "Kunci Kerangka 5 Slide Sprechen Teil 2",
-      goal: "Menghafal template kerangka 5 Slide Goethe supaya topik apa pun yang keluar tetap bisa ngomong 3,5 menit lancar.",
-      kpi: "Indikator Lulus Hari Ini: Lancar membawakan 2 topik Presentasi 5 Slide dari pembuka sampai penutup tanpa macet > 5 detik.",
+      title: "Menguasai Alur 5 Slide Presentasi",
+      goal: "Menyimpan pola kalimat 5 Slide Goethe di kepala, supaya topik apa pun yang muncul tetap terasa mudah.",
+      kpi: "Target Nyaman Hari Ini: Bisa membawakan 2 topik presentasi dari pembuka sampai penutup dengan alur rapi.",
       tasks: [
-        { id: "d3t1", tag: "Sprechen • 15 mnt", text: "Baca keras-keras kalimat pembuka & jembatan antar-slide di tab Sprechen Teil 2 sampai nempel di lidah." },
-        { id: "d3t2", tag: "Simulasi • 25 mnt", text: "Pilih 2 topik di Sprechen Teil 2 (tulis catatan poin 5 menit di kertas, lalu presentasi rekam suara 3:30 menit)." },
-        { id: "d3t3", tag: "Schreiben • 25 mnt", text: "Kerjakan 1 soal Schreiben Aufgabe 2 (Opini Forum ~80 kata) dengan struktur Pro-Kontra yang sama kayak Slide 4!" }
+        { id: "d3t1", tag: "Sprechen • 15 mnt", text: "Ucapkan kalimat pembuka, penghubung antar-slide, dan penutup di menu Sprechen Teil 2 beberapa kali." },
+        { id: "d3t2", tag: "Presentasi • 25 mnt", text: "Pilih 2 topik di Sprechen Teil 2 (buat coretan kata kunci 5 menit, lalu bicara 3,5 menit sambil direkam)." },
+        { id: "d3t3", tag: "Schreiben • 25 mnt", text: "Tulis 1 soal Opini Forum (~80 kata) di menu Schreiben—polanya mirip sekali dengan Slide ke-4 presentasimu!" }
       ]
     },
     {
       day: 4,
       date: "2026-12-05",
       label: "Hari 4 • 5 Des",
-      title: "Tryout Indikator 1: Lesen & Hören (Modellsatz 01)",
-      goal: "Ukur skor objektif pertama pakai Paket 1 (Modellsatz Erwachsene) dari link resmi Goethe.",
-      kpi: "Indikator Lulus Hari Ini: Tahu skor asli Lesen & Hören skala 0–100 (target awal minimal ≥ 60 / 18 benar dari 30).",
+      title: "Cek Posisi Awal: Lesen & Hören (Modellsatz 01)",
+      goal: "Mencoba paket latihan resmi pertama dari Goethe untuk melihat bagian mana yang sudah kuat.",
+      kpi: "Target Nyaman Hari Ini: Mendapatkan gambaran skor Lesen & Hören pertamamu di Dashboard.",
       tasks: [
-        { id: "d4t1", tag: "Tryout Lesen • 65 mnt", text: "Buka Modellsatz Erwachsene di link Goethe → Kerjakan Lesen Teil 1–5 pakai timer ketat 65 menit." },
-        { id: "d4t2", tag: "Tryout Hören • 40 mnt", text: "Putar audio Modellsatz Hören Teil 1–4 sesuai aturan (ingat Teil 2 & 3 cuma boleh 1x putar!)." },
-        { id: "d4t3", tag: "Input Skor • 15 mnt", text: "Cocokkan kunci jawaban, lalu masukkan angkanya ke tab Toolkit → Kalkulator Skor Tryout." },
-        { id: "d4t4", tag: "Bedah Salah • 20 mnt", text: "Catat 10 kosakata/sinonim pengecoh yang bikin salah di Lesen & transkrip Hören." }
+        { id: "d4t1", tag: "Lesen • 65 mnt", text: "Buka Modellsatz Erwachsene di link resmi Goethe → Kerjakan bagian Lesen Teil 1–5 dengan tenang." },
+        { id: "d4t2", tag: "Hören • 40 mnt", text: "Dengarkan audio Modellsatz Hören Teil 1–4 (ingat Teil 2 & 3 diputar 1x ya, tetap rileks!)." },
+        { id: "d4t3", tag: "Hitung Skor • 10 mnt", text: "Masukkan jumlah jawaban benarmu ke menu Kartu & Skor → Hitung Skor Tryout." },
+        { id: "d4t4", tag: "Catatan Manis • 15 mnt", text: "Catat 8–10 kosakata baru yang menarik dari teks tadi." }
       ]
     },
     {
       day: 5,
       date: "2026-12-06",
       label: "Hari 5 • 6 Des",
-      title: "Tryout Indikator 1: Schreiben & Sprechen (Modellsatz 01)",
-      goal: "Menyelesaikan setengah sisa Modellsatz 01 untuk mendapatkan potret utuh ke-4 modul di titik tengah sprint.",
-      kpi: "Indikator Lulus Hari Ini: Ke-4 kotak indikator di Dashboard sudah terisi angka semua!",
+      title: "Melengkapi Modellsatz 01: Schreiben & Sprechen",
+      goal: "Menyelesaikan latihan menulis & berbicara dari paket pertama agar keempat indikator Dashboard terisi lengkap.",
+      kpi: "Target Nyaman Hari Ini: Keempat kotak indikator di Beranda sudah punya skor semua ✨",
       tasks: [
-        { id: "d5t1", tag: "Tryout Schreiben • 60 mnt", text: "Kerjakan ketiganya sekaligus (Aufgabe 1 + 2 + 3 dari Modellsatz 01) dalam 60 menit penuh." },
-        { id: "d5t2", tag: "Tryout Sprechen • 30 mnt", text: "Siapkan catatan 15 menit untuk soal Sprechen Modellsatz 01, lalu rekam simulasi Teil 1 & Teil 2." },
-        { id: "d5t3", tag: "Evaluasi AI • 15 mnt", text: "Paste hasil tulisan Modellsatz 01 ke chat Antigravity buat dibedah skor 0–100 & revisi kalimat B1." }
+        { id: "d5t1", tag: "Schreiben • 60 mnt", text: "Coba tulis lengkap Tugas 1, 2, dan 3 dari Modellsatz 01 dalam 60 menit." },
+        { id: "d5t2", tag: "Sprechen • 30 mnt", text: "Siapkan poin kata kunci 15 menit dari soal Sprechen Modellsatz 01, lalu latih lisan Teil 1 & Teil 2." },
+        { id: "d5t3", tag: "Apresiasi Diri", text: "Perbarui juga Indikator Can-Do di Beranda—lihat kemajuannya sejauh ini!" }
       ]
     },
     {
       day: 6,
       date: "2026-12-07",
       label: "Hari 6 • 7 Des",
-      title: "Taktik Anti-Jebakan Lesen (Teil 3–4) & Hören (1x Putar)",
-      goal: "Menambal bagian yang paling sering bikin peserta kehilangan poin konyol.",
-      kpi: "Indikator Lulus Hari Ini: Akurasi latihan fokus di bagian terlemah naik ke ≥ 70%.",
+      title: "Trik Cerdas Lesen (Iklan & Opini) + Hören",
+      goal: "Memperkuat ketelitian pada soal yang suka mengecoh supaya poinmu makin aman.",
+      kpi: "Target Nyaman Hari Ini: Makin jeli menangkap sinonim di soal iklan (Teil 3) & kata pembalik di audio Hören.",
       tasks: [
-        { id: "d6t1", tag: "Strategi Lesen • 25 mnt", text: "Latih teknik garis bawahi 2 syarat mutlak di Lesen Teil 3 (Anzeigen) & kata sinyal penolakan di Teil 4 (Ja/Nein)." },
-        { id: "d6t2", tag: "Strategi Hören • 25 mnt", text: "Dengarkan ulang transkrip Hören Teil 2 & 3 sambil baca teksnya: perhatikan kata pembalik arah ('eigentlich...', 'doch nicht...')." },
-        { id: "d6t3", tag: "Sprechen Cepat • 15 mnt", text: "Ambil 1 topik acak Sprechen Teil 2 (tema Umwelt atau Gesundheit), latihan ngomong 3,5 menit." }
+        { id: "d6t1", tag: "Trik Lesen • 25 mnt", text: "Latih menandai 2 syarat utama tiap orang di Lesen Teil 3 (ingat ada kemungkinan jawaban 0 jika tak ada iklan yang pas)." },
+        { id: "d6t2", tag: "Trik Hören • 25 mnt", text: "Putar ulang audio Hören Teil 2 & 3 sambil menyimak transkripnya: perhatikan kata seperti 'eigentlich' atau 'doch lieber'." },
+        { id: "d6t3", tag: "Sprechen • 15 mnt", text: "Pilih 1 topik baru di Sprechen Teil 2 (misal lingkungan atau kesehatan), latih berbicara 3,5 menit." }
       ]
     },
     {
       day: 7,
       date: "2026-12-08",
       label: "Hari 7 • 8 Des",
-      title: "Drill Komunikatif: Argumen Pro-Kontra & Surat Formal",
-      goal: "Memperkuat struktur kalimat tingkat B1 (zwar...aber, einerseits...andererseits, obwohl) biar nilai Schreiben & Sprechen terdongkrak ke 75+.",
-      kpi: "Indikator Lulus Hari Ini: Bisa nulis Aufgabe 2 + Aufgabe 3 berurutan dalam 35 menit dengan nol salah posisi kata kerja.",
+      title: "Mempercantik Opini & Pesan Formal",
+      goal: "Membiasakan pemakaian zwar...aber & einerseits...andererseits supaya tulisan dan ucapan terdengar makin elegan.",
+      kpi: "Target Nyaman Hari Ini: Merangkai Opini Forum + Pesan Formal dalam 35 menit dengan lancar.",
       tasks: [
-        { id: "d7t1", tag: "Toolkit • 15 mnt", text: "Aktifkan '🙈 Mode Hafalan' di tab Toolkit → Uji ingatan Redemittel Schreiben & Sprechen 2." },
-        { id: "d7t2", tag: "Schreiben • 35 mnt", text: "Kerjakan 1 paket gabungan Aufgabe 2 (Opini Forum) + Aufgabe 3 (Pesan Formal Sie) di tab Schreiben." },
-        { id: "d7t3", tag: "Roleplay • 15 mnt", text: "Latihan Roleplay interaktif Sprechen Teil 1 bareng AI di chat Antigravity (bolak-balik bahasa Jerman)." }
+        { id: "d7t1", tag: "Kartu • 15 mnt", text: "Nyalakan '🙈 Mode Tebak Arti' di menu Kartu Redemittel untuk menguji ingatanmu dengan seru." },
+        { id: "d7t2", tag: "Schreiben • 35 mnt", text: "Latihan berurutan: 1 soal Opini Forum + 1 soal Pesan Formal di menu Schreiben." },
+        { id: "d7t3", tag: "Sprechen • 15 mnt", text: "Latih 1 skenario diskusi Sprechen Teil 1 sambil membayangkan ngobrol akrab dengan teman kursus." }
       ]
     },
     {
       day: 8,
       date: "2026-12-09",
       label: "Hari 8 • 9 Des",
-      title: "Maraton Kelancaran Sprechen (4 Tema Populer)",
-      goal: "Menghilangkan grogi & jeda 'eeeh...' panjang saat diuji lisan.",
-      kpi: "Indikator Lulus Hari Ini: Mengantongi poin ide siap pakai untuk tema Kerja, Media/HP, Lingkungan, dan Tempat Tinggal.",
+      title: "Melancarkan Ide Spontan 4 Tema Populer",
+      goal: "Menyiapkan tabungan ide sederhana supaya tidak bingung mencari alasan saat presentasi.",
+      kpi: "Target Nyaman Hari Ini: Punya minimal 2 ide pro & 2 kontra untuk tema Kerja, Media Sosial, Lingkungan, dan Tempat Tinggal.",
       tasks: [
-        { id: "d8t1", tag: "Brainstorm • 20 mnt", text: "Tulis masing-masing 2 Vorteil & 2 Nachteil pendek untuk 4 tema: Homeoffice, Soziale Medien, Plastikverbot, Stadtleben." },
-        { id: "d8t2", tag: "Sprechen • 25 mnt", text: "Simulasi penuh 2 topik di tab Sprechen Teil 2 + latihan bikin 2 pertanyaan spontan untuk Teil 3." },
-        { id: "d8t3", tag: "Can-Do Check • 10 mnt", text: "Update 12 Indikator Komunikatif (Can-Do) di tab Dashboard—cek mana yang masih kuning/merah." }
+        { id: "d8t1", tag: "Ide Ringan • 20 mnt", text: "Tulis poin singkat kelebihan & kekurangan untuk 4 tema: Homeoffice, Belanja Online, Kurangi Plastik, Tinggal Bersama Orang Tua." },
+        { id: "d8t2", tag: "Sprechen • 25 mnt", text: "Bawakan 2 topik di Sprechen Teil 2 + coba buat 2 kalimat pertanyaan singkat untuk Teil 3." },
+        { id: "d8t3", tag: "Can-Do • 10 mnt", text: "Cek kembali 12 Indikator Kemajuan di Beranda, tandai yang sudah naik jadi 'Lancar B1 ✓'!" }
       ]
     },
     {
       day: 9,
       date: "2026-12-10",
       label: "Hari 9 • 10 Des",
-      title: "Gladi Bersih Final (Übungssatz 02 Erwachsene)",
-      goal: "Simulasi ujian penuh pakai paket resmi ke-2 dari link Goethe Jakarta sesuai durasi asli.",
-      kpi: "Indikator Lulus Hari Ini: Keempat modul di Übungssatz 02 tembus zona aman ≥ 65–75 poin!",
+      title: "Simulasi Nyaman Paket Ke-2 (Übungssatz 02)",
+      goal: "Mencoba paket latihan resmi ke-2 dari halaman Goethe sebagai pemantapan akhir.",
+      kpi: "Target Nyaman Hari Ini: Keempat modul berada di kisaran aman ≥ 65–75 poin 🌸",
       tasks: [
-        { id: "d9t1", tag: "Gladi Lesen & Hören • 105 mnt", text: "Kerjakan Übungssatz 02 Lesen (65 mnt) + Hören (40 mnt) tanpa jeda HP, lalu input skor ke Kalkulator." },
-        { id: "d9t2", tag: "Gladi Schreiben • 60 mnt", text: "Kerjakan Übungssatz 02 Schreiben 3 tugas penuh (sisakan 5 menit terakhir khusus koreksi grammar)." },
-        { id: "d9t3", tag: "Gladi Sprechen • 30 mnt", text: "Persiapan 15 menit di kertas coretan (cuma poin kata kunci, bukan kalimat utuh!) + rekam Sprechen 15 menit." }
+        { id: "d9t1", tag: "Lesen & Hören • 105 mnt", text: "Kerjakan Übungssatz 02 Lesen (65 mnt) & Hören (40 mnt), lalu catat skornya di Kalkulator." },
+        { id: "d9t2", tag: "Schreiben • 60 mnt", text: "Tulis ketiga bagian Schreiben Übungssatz 02 (sisakan 5 menit terakhir untuk mengecek huruf kapital & kata kerja)." },
+        { id: "d9t3", tag: "Sprechen • 30 mnt", text: "Buat catatan poin 15 menit (kata kunci saja, bukan kalimat panjang) lalu rekam latihan lisan 15 menit." }
       ]
     },
     {
       day: 10,
       date: "2026-12-11",
       label: "Hari 10 • 11 Des (H-1)",
-      title: "Review Ringan, Redemittel Emas & Ketenangan Mental",
-      goal: "Jaga otak tetap segar buat besok. Dilarang keras belajar rumus baru yang bikin panik!",
-      kpi: "Indikator Lulus Hari Ini: Dokumen ujian beres 100%, Redemittel pembuka/penutup hafal di luar kepala, tidur cukup.",
+      title: "Hari Tenang, Review Ringan & Istirahat Cukup",
+      goal: "Menjaga pikiran tetap segar, bahagia, dan rileks menjelang hari esok. Tidak perlu belajar berat lagi ya!",
+      kpi: "Target Nyaman Hari Ini: Perlengkapan ujian siap di tas, hati tenang, dan tidur lebih awal 💕",
       tasks: [
-        { id: "d10t1", tag: "Review Ringan • 20 mnt", text: "Baca santai 15 kartu Redemittel favorit lo di tab Toolkit + template sapaan surat formal/informal." },
-        { id: "d10t2", tag: "Telinga Pemanasan • 15 mnt", text: "Dengar 1 episode pendek podcast Jerman santai sambil jalan/rileks (tanpa beban menghafal)." },
-        { id: "d10t3", tag: "Logistik Besok • 10 mnt", text: "Siapkan KTP/Paspor asli yang masih berlaku, bukti pendaftaran ujian Goethe, pulpen hitam/biru cadangan, air minum." }
+        { id: "d10t1", tag: "Baca Santai • 15 mnt", text: "Baca sekilas kartu Redemittel favoritmu & sapaan pembuka/penutup surat." },
+        { id: "d10t2", tag: "Podcast Rileks • 15 mnt", text: "Dengarkan 1 podcast Jerman ringan kesukaanmu sambil minum teh/kopi hangat tanpa beban." },
+        { id: "d10t3", tag: "Siapkan Tas • 10 mnt", text: "Masukkan KTP/Paspor asli, bukti pendaftaran ujian Goethe, pulpen cadangan, jaket nyaman, dan air minum." }
       ]
     },
     {
       day: 11,
       date: "2026-12-12",
-      label: "HARI-H • 12 Des 🎯",
-      title: "Eksekusi Ujian Goethe-Zertifikat B1!",
-      goal: "Tampil tenang, komunikatif, dan jaga manajemen waktu tiap modul.",
-      kpi: "Target Utama: Selesaikan semua soal tepat waktu, pindahkan jawaban ke Antwortbogen sebelum waktu habis!",
+      label: "HARI UJIAN • 12 Des 🌸",
+      title: "Waktunya Bersinar dengan Tenang! ✨",
+      goal: "Kamu sudah menyiapkan semuanya dengan baik. Nikmati prosesnya satu per satu.",
+      kpi: "Viel Erfolg! Percaya diri, senyum hangat, dan pastikan semua jawaban sudah disalin ke lembar jawaban.",
       tasks: [
-        { id: "d11t1", tag: "Pemanasan Pagi", text: "15 menit sebelum masuk gedung, gumamkan perkenalan diri & pembuka 5 Slide dalam bahasa Jerman biar lidah langsung panas." },
-        { id: "d11t2", tag: "Disiplin Antwortbogen", text: "Di Lesen & Hören, sisakan 5 menit khusus menyalin jawaban ke lembar Antwortbogen dengan teliti." },
-        { id: "d11t3", tag: "Kunci Sprechen", text: "Senyum, tatap mata partner & penguji. Kalau lupa 1 kata Jerman, jelaskan pakai kalimat lain (umschreiben)—jangan diam!" }
+        { id: "d11t1", tag: "Pemanasan Pagi", text: "Sebelum masuk ruangan, gumamkan pelan kalimat perkenalan & pembuka 5 Slide supaya lidah terasa luwes." },
+        { id: "d11t2", tag: "Lembar Jawaban", text: "Di modul Lesen & Hören, sisakan 5 menit khusus menyalin jawaban ke Antwortbogen dengan rapi." },
+        { id: "d11t3", tag: "Saat Sprechen", text: "Tersenyum ramah ke partner & penguji. Kalau ada 1 kata terlupa, jelaskan dengan kata sederhana lain—terus mengalir saja!" }
       ]
     }
   ],
@@ -1336,13 +1405,13 @@ window.GOETHE_B1_DATA = {
       ]
     },
     {
-      title: "Kranken Freund im Krankenhaus besuchen",
-      situation: "Ihr gemeinsamer Freund Lukas hatte einen kleinen Sportunfall und liegt für ein paar Tage im Krankenhaus. Sie möchten ihn zusammen besuchen.",
+      title: "Kranke Freundin im Krankenhaus besuchen",
+      situation: "Ihre gemeinsame Freundin Lena liegt für ein paar Tage im Krankenhaus. Sie möchten sie zusammen besuchen und ihr eine Freude machen.",
       points: [
         "An welchem Tag und um wie viel Uhr gehen Sie hin?",
         "Wie fahren Sie zum Krankenhaus (Bus, Bahn, Auto)?",
-        "Was bringen Sie ihm mit, damit ihm nicht langweilig wird?",
-        "Wie können Sie ihm helfen, wenn er wieder zu Hause ist (z. B. Einkaufen)?"
+        "Was bringen Sie ihr Schönes mit (Blumen, Zeitschrift, Obst)?",
+        "Wie können Sie ihr helfen, wenn sie wieder zu Hause ist?"
       ]
     },
     {
@@ -1351,38 +1420,38 @@ window.GOETHE_B1_DATA = {
       points: [
         "Wohin soll der Ausflug gehen (Berge, See, Nachbarstadt)?",
         "Wann treffen Sie sich und welches Verkehrsmittel nehmen Sie?",
-        "Was machen Sie dort bei schlechtem Wetter (Plan B)?",
-        "Was soll jeder Teilnehmer zum Essen/Trinken mitbringen?"
+        "Was machen Sie dort bei Regenwetter (Plan B)?",
+        "Was soll jeder Teilnehmer zum Picknick mitbringen?"
       ]
     },
     {
-      title: "Wohnung nach dem Umzug renovieren",
-      situation: "Ein gemeinsamer Bekannter zieht am Samstag in eine neue Wohnung und braucht Hilfe beim Streichen und Einrichten. Sie planen die Hilfe.",
+      title: "Wohnung nach dem Umzug gemütlich einrichten",
+      situation: "Eine gute Bekannte zieht am Samstag in eine neue Wohnung und braucht Hilfe beim Dekorieren und Einrichten. Sie planen die Hilfe.",
       points: [
         "Wann fangen Sie am Samstag an?",
-        "Welche Werkzeuge oder Materialien müssen Sie noch besorgen?",
-        "Wer übernimmt welche Aufgabe (Streichen, Möbel aufbauen, Putzen)?",
-        "Was organisieren Sie zum Mittagessen für alle Helfer?"
+        "Welche Sachen müssen Sie vorher noch besorgen?",
+        "Wer übernimmt welche Aufgabe (Möbel aufbauen, Dekorieren, Kochen)?",
+        "Was organisieren Sie zum gemeinsamen Mittagessen?"
       ]
     },
     {
       title: "Deutsch-Lerngruppe vor der Prüfung gründen",
-      situation: "In zwei Wochen haben Sie Ihre Deutschprüfung B1. Sie möchten sich regelmäßig mit Ihrem Partner treffen, um zusammen zu üben.",
+      situation: "Bald haben Sie Ihre Deutschprüfung B1. Sie möchten sich regelmäßig mit Ihrem Partner treffen, um entspannt zusammen zu üben.",
       points: [
         "Wie oft und an welchen Tagen treffen Sie sich?",
-        "Wo wollen Sie lernen (Bibliothek, Café, zu Hause, online)?",
+        "Wo wollen Sie lernen (gemütliches Café, Bibliothek, online)?",
         "Welche Module (Lesen, Hören, Schreiben, Sprechen) üben Sie wie?",
         "Welche Lernmaterialien bringen Sie mit?"
       ]
     },
     {
       title: "Flohmarkt-Stand zusammen planen",
-      situation: "Sie haben beide viele alte Bücher, Kleidung und Elektronik zu Hause. Sie möchten am Sonntag zusammen Sachen auf dem Flohmarkt verkaufen.",
+      situation: "Sie haben beide viele schöne Bücher, Kleidung und Taschen zu Hause, die Sie nicht mehr brauchen, und möchten am Sonntag auf den Flohmarkt gehen.",
       points: [
-        "Wie kommen Sie mit den vielen Kisten zum Flohmarkt?",
-        "Wann müssen Sie dort sein, um den Tisch aufzubauen?",
+        "Wie kommen Sie mit den Sachen zum Flohmarkt?",
+        "Um wie viel Uhr treffen Sie sich dort zum Aufbauen?",
         "Was brauchen Sie für den Stand (Tisch, Wechselgeld, Preisschilder)?",
-        "Was machen Sie abends mit den Sachen, die nicht verkauft wurden?"
+        "Was machen Sie danach mit den Sachen, die übrig bleiben?"
       ]
     }
   ],
@@ -1390,195 +1459,195 @@ window.GOETHE_B1_DATA = {
   sprechenTeil2: [
     {
       title: "Einkaufen im Internet vs. im Geschäft",
-      prompt: "Immer mehr Menschen bestellen Kleidung, Bücher und sogar Lebensmittel online.",
-      hints: "Vorteile: rund um die Uhr geöffnet, bequem, Preisvergleich leicht. | Nachteile: viel Verpackungsmüll, man kann Kleidung nicht sofort anprobieren, kleine Läden schließen."
+      prompt: "Immer mehr Menschen bestellen Kleidung, Kosmetik, Bücher und Lebensmittel online.",
+      hints: "Vorteile: rund um die Uhr bequem von zu Hause, große Auswahl, leichter Preisvergleich. | Nachteile: viel Verpackungsmüll, Kleidung passt manchmal nicht sofort."
     },
     {
       title: "Homeoffice: Von zu Hause aus arbeiten",
-      prompt: "Sollen Arbeitnehmer lieber im Büro oder von zu Hause aus arbeiten?",
-      hints: "Vorteile: kein Stau/Arbeitsweg, flexible Zeiteinteilung, mehr Ruhe. | Nachteile: weniger Kontakt zu Kollegen, Trennung von Arbeit und Freizeit schwer."
+      prompt: "Sollen Arbeitnehmer lieber im Büro oder flexibel von zu Hause aus arbeiten?",
+      hints: "Vorteile: kein Stress im Stau, ruhige Atmosphäre, mehr Zeit für Familie. | Nachteile: persönlicher Austausch mit netten Kollegen fehlt manchmal."
     },
     {
       title: "Soziale Netzwerke im Alltag",
-      prompt: "Welche Rolle spielen Instagram, TikTok & WhatsApp heute für Kontakte und Informationen?",
-      hints: "Vorteile: schneller Kontakt weltweit, schnelle Nachrichten, Inspiration. | Nachteile: Zeitverschwendung, Suchtgefahr, Fake News und wenig Datenschutz."
+      prompt: "Welche Rolle spielen Instagram, TikTok & WhatsApp heute für Freundschaften und Inspiration?",
+      hints: "Vorteile: Kontakt mit Freunden überall halten, kreative Ideen (Kochen, Reisen). | Nachteile: kostet manchmal zu viel Zeit, man vergleicht sich zu oft."
     },
     {
-      title: "Mit dem Hotel Mama: Lange bei den Eltern wohnen?",
-      prompt: "Sollen junge Erwachsene mit 20 ausziehen oder bis zur Hochzeit/Arbeit bei den Eltern bleiben?",
-      hints: "Vorteile (bei Eltern): spart viel Miete, Familienunterstützung. | Vorteile (allein/WG): man wird selbstständig, lernt kochen und mit Geld umgehen."
+      title: "Lange bei den Eltern wohnen oder früh ausziehen?",
+      prompt: "Wann ist der richtige Zeitpunkt für junge Erwachsene, eine eigene Wohnung zu suchen?",
+      hints: "Bei Eltern: spart Miete, schönes Familienleben. | Eigene Wohnung: man wird selbstständig und lernt Verantwortung."
     },
     {
-      title: "Fertigessen und Fast Food vs. Selbst kochen",
-      prompt: "Viele Berufstätige haben unter der Woche kaum Zeit zum Kochen.",
-      hints: "Vorteile Fertigessen: spart Zeit, praktisch im Büroalltag. | Nachteile: oft ungesund (viel Zucker/Salz), teurer auf Dauer, viel Plastikmüll."
+      title: "Selbst kochen vs. Essen bestellen / Fertigessen",
+      prompt: "Viele Menschen haben nach der Arbeit wenig Energie zum Kochen.",
+      hints: "Selbst kochen: frische Zutaten, gesünder und günstiger. | Bestellen/Fertigessen: spart Zeit an stressigen Tagen, aber oft viel Plastik und Salz."
     },
     {
-      title: "Autofreie Innenstadt / Öffentliche Verkehrsmittel",
-      prompt: "Sollten private Autos in großen Stadtzentren verboten werden?",
-      hints: "Vorteile: saubere Luft, weniger Stau und Lärm, mehr Platz für Fußgänger. | Nachteile: unpraktisch für ältere Menschen oder große Einkäufe, wenn Bus/Bahn unpünktlich sind."
+      title: "Autofreie Innenstadt & Öffentliche Verkehrsmittel",
+      prompt: "Sollten in großen Stadtzentren weniger Privatautos fahren?",
+      hints: "Vorteile: saubere Luft, gemütlicher zum Spazieren, weniger Lärm. | Nachteile: Bus und Bahn müssen dafür pünktlich und bequem sein."
     },
     {
-      title: "Fremdsprachen schon im Kindergarten lernen?",
-      prompt: "Ist es sinnvoll, dass kleine Kinder schon sehr früh Englisch oder eine andere Sprache lernen?",
-      hints: "Vorteile: Kinder lernen spielerisch und mit guter Aussprache, gut für die Zukunft. | Nachteile: Überforderung, Kinder sollten zuerst ihre Muttersprache richtig beherrschen."
+      title: "Fremdsprachen schon im Kindesalter lernen?",
+      prompt: "Ist es gut, wenn Kinder schon sehr früh eine zweite Fremdsprache spielerisch lernen?",
+      hints: "Vorteile: Kinder lernen ohne Angst und mit natürlicher Aussprache. | Nachteile: es sollte spielerisch bleiben, ohne Leistungsdruck."
     },
     {
       title: "Urlaub im eigenen Land vs. Fernreisen ins Ausland",
-      prompt: "Muss man für einen schönen Urlaub weit wegfliegen?",
-      hints: "Vorteile Inland: günstiger, umweltfreundlicher (kein Flug), kein Visum nötig. | Vorteile Ausland: neue Kulturen, fremde Sprachen und anderes Essen kennenlernen."
+      prompt: "Muss man für eine schöne Erholung weit wegfliegen?",
+      hints: "Im eigenen Land: wunderschöne Natur direkt in der Nähe, günstiger, umweltfreundlich. | Ausland: spannende neue Kulturen und anderes Essen entdecken."
     }
   ],
 
   schreibenTasks: {
     aufgabe1: [
       {
-        title: "Aufgabe 1 • Neuer Job angefangen",
+        title: "Aufgabe 1 • Neue Arbeitsstelle begonnen",
         timeMinutes: 20,
         minWords: 75,
         maxWords: 95,
-        situation: "Sie haben letzten Monat eine neue Arbeitsstelle angefangen und schreiben einer guten Freundin / einem guten Freund davon.",
+        situation: "Sie haben letzten Monat eine neue Arbeitsstelle angefangen und schreiben einer guten Freundin davon.",
         points: [
-          "Beschreiben Sie: Was genau machen Sie in der neuen Firma und wie sind die Kollegen?",
-          "Begründen Sie: Was gefällt Ihnen besonders gut (oder was ist noch ungewohnt)?",
-          "Schlagen Sie ein Treffen am nächsten Wochenende vor, um mehr zu erzählen."
+          "Beschreiben Sie: Was genau machen Sie dort und wie ist das Team?",
+          "Begründen Sie: Was gefällt Ihnen besonders gut an der neuen Arbeit?",
+          "Schlagen Sie ein gemütliches Treffen am Wochenende vor, um mehr zu erzählen."
         ]
       },
       {
-        title: "Aufgabe 1 • Umzug in eine neue Wohnung",
+        title: "Aufgabe 1 • Umzug in eine schöne neue Wohnung",
         timeMinutes: 20,
         minWords: 75,
         maxWords: 95,
-        situation: "Sie sind vor kurzem in eine neue Wohnung umgezogen. Ein Freund / Eine Freundin konnte beim Umzug leider nicht helfen.",
+        situation: "Sie sind vor kurzem umgezogen. Ihre gute Freundin konnte am Umzugstag leider nicht dabei sein.",
         points: [
-          "Erzählen Sie, wie der Umzug gelaufen ist und wie die neue Wohnung aussieht.",
-          "Erklären Sie, warum Sie sich für dieses Stadtviertel entschieden haben.",
-          "Laden Sie ihn/sie herzlich zur Einweihungsparty nächsten Samstag ein."
+          "Erzählen Sie, wie der Umzug gelaufen ist und wie Ihre neue Wohnung aussieht.",
+          "Erklären Sie, warum Ihnen die Lage der Wohnung so gut gefällt.",
+          "Laden Sie sie herzlich zum Kaffeetrinken oder Essen nächsten Samstag ein."
         ]
       },
       {
-        title: "Aufgabe 1 • Sprachkurs-Erfahrung teilen",
+        title: "Aufgabe 1 • Vorbereitung auf die Deutschprüfung",
         timeMinutes: 20,
         minWords: 75,
         maxWords: 95,
-        situation: "Sie bereiten sich gerade intensiv auf eine Deutschprüfung vor. Schreiben Sie einem deutschen Bekannten eine E-Mail.",
+        situation: "Sie bereiten sich gerade auf Ihre B1-Prüfung im Dezember vor. Schreiben Sie einer deutschen Bekannten eine nette E-Mail.",
         points: [
-          "Berichten Sie, wie Sie aktuell Deutsch lernen (z. B. Podcasts, Übungen).",
-          "Erklären Sie, warum Sie die Prüfung im Dezember unbedingt bestehen möchten.",
-          "Fragen Sie, ob Sie einmal pro Woche zusammen per Video-Anruf sprechen könnten."
+          "Berichten Sie, wie Sie aktuell lernen (z. B. deutsche Podcasts hören, sprechen üben).",
+          "Erklären Sie, warum Ihnen das Zertifikat für Ihre Zukunft wichtig ist.",
+          "Fragen Sie lieb, ob Sie einmal zusammen per Video-Anruf auf Deutsch plaudern könnten."
         ]
       }
     ],
     aufgabe2: [
       {
-        title: "Aufgabe 2 • Forum: Bargeld abschaffen?",
+        title: "Aufgabe 2 • Forum: Bargeldlos bezahlen?",
         timeMinutes: 25,
         minWords: 75,
         maxWords: 100,
-        situation: "Im Internet lesen Sie einen Diskussionsbeitrag zum Thema ‚Nur noch mit Karte oder Handy bezahlen?‘. Markus (29) schreibt: „Ich habe nie Bargeld dabei. Kartenzahlung ist viel schneller und hygienischer!“",
+        situation: "Im Internet lesen Sie eine Diskussion zum Thema ‚Nur noch mit Karte oder Handy bezahlen?‘. Markus (29) schreibt: „Ich habe nie Bargeld dabei. Digitales Bezahlen ist viel praktischer!“",
         points: [
-          "Äußern Sie Ihre Meinung zu Markus' Aussage.",
-          "Nennen Sie Vor- und Nachteile von digitalem Bezahlen ohne Bargeld.",
-          "Beschreiben Sie, wie Sie selbst und die Menschen in Indonesien im Alltag bezahlen."
+          "Äußern Sie freundlich Ihre Meinung zu Markus' Beitrag.",
+          "Nennen Sie Vor- und Nachteile vom Bezahlen ohne Bargeld.",
+          "Erzählen Sie, wie Sie persönlich und die Menschen in Indonesien im Alltag bezahlen."
         ]
       },
       {
-        title: "Aufgabe 2 • Forum: Extremsport & Fitnessstudio",
+        title: "Aufgabe 2 • Forum: Fitnessstudio oder Sport im Freien?",
         timeMinutes: 25,
         minWords: 75,
         maxWords: 100,
-        situation: "In einem Online-Forum diskutiert man über teure Fitnessstudios. Julia (24) schreibt: „Ein Abo im Fitnessstudio ist rausgeworfenes Geld. Man kann genauso gut kostenlos im Park joggen!“",
+        situation: "In einem Online-Forum geht es um Sport im Alltag. Julia (24) schreibt: „Ein teures Fitnessstudio braucht man nicht. Im Park spazieren oder joggen tut genauso gut!“",
         points: [
-          "Reagieren Sie auf Julias Kommentar (stimmen Sie zu oder nicht?).",
-          "Begründen Sie, wann ein Fitnessstudio sinnvoll ist und wann Sport im Freien besser ist.",
-          "Erzählen Sie von Ihren eigenen Gewohnheiten beim Thema Sport und Gesundheit."
+          "Reagieren Sie auf Julias Kommentar (wie sehen Sie das?).",
+          "Begründen Sie, wann ein Kurs/Studio schön ist und wann Bewegung draußen besser passt.",
+          "Erzählen Sie kurz, was Sie selbst gern tun, um fit und entspannt zu bleiben."
         ]
       },
       {
-        title: "Aufgabe 2 • Forum: Plastikverbot im Supermarkt",
+        title: "Aufgabe 2 • Forum: Weniger Plastik beim Einkaufen",
         timeMinutes: 25,
         minWords: 75,
         maxWords: 100,
-        situation: "Sie lesen im Blog ‚Umwelt heute‘ einen Beitrag von Herrn Weber: „Plastiktüten und Plastikverpackungen für Obst sollten sofort komplett verboten werden!“",
+        situation: "Sie lesen im Blog ‚Bewusst leben‘ einen Beitrag von Frau Weber: „Einweg-Plastiktüten im Supermarkt sollten komplett abgeschafft werden!“",
         points: [
-          "Sagen Sie klar Ihre Meinung zu diesem Vorschlag.",
-          "Erklären Sie, welche Folgen das für Kunden und Geschäfte hätte.",
-          "Berichten Sie, was Sie persönlich im Alltag tun, um Müll zu vermeiden."
+          "Sagen Sie Ihre Meinung zu diesem Vorschlag.",
+          "Erklären Sie, welche Vorteile und Schwierigkeiten das im Alltag bringt.",
+          "Berichten Sie, was Sie selbst beim Einkaufen schon für die Umwelt tun."
         ]
       }
     ],
     aufgabe3: [
       {
-        title: "Aufgabe 3 • Termin beim Vermieter absagen",
+        title: "Aufgabe 3 • Termin beim Vermieter verschieben",
         timeMinutes: 15,
         minWords: 35,
         maxWords: 55,
-        situation: "Ihr Vermieter, Herr Schneider, wollte am Freitag um 10:00 Uhr die Heizung in Ihrer Wohnung kontrollieren. Sie haben aber einen wichtigen Geschäftstermin bekommen.",
+        situation: "Ihr Vermieter, Herr Schneider, wollte am Freitag um 10:00 Uhr kurz etwas in Ihrer Wohnung reparieren. Sie haben zu dieser Zeit aber einen wichtigen Termin.",
         points: [
-          "Schreiben Sie Herrn Schneider höflich (Sie-Form) und entschuldigen Sie sich.",
-          "Erklären Sie kurz, warum Sie am Freitagvormittag nicht zu Hause sein können.",
-          "Schlagen Sie einen neuen Termin vor (oder bieten Sie an, den Schlüssel beim Nachbarn zu lassen)."
+          "Schreiben Sie Herrn Schneider höflich (Sie-Form) und bitten Sie um Verständnis.",
+          "Erklären Sie kurz, warum Sie am Freitagvormittag nicht zu Hause sind.",
+          "Schlagen Sie höflich einen neuen Termin vor."
         ]
       },
       {
-        title: "Aufgabe 3 • Elternabend / Kursleiter informieren",
+        title: "Aufgabe 3 • Kursleiterin wegen Erkältung informieren",
         timeMinutes: 15,
         minWords: 35,
         maxWords: 55,
-        situation: "Sie können morgen Abend nicht zum Vorbereitungskurs bei Ihrer Lehrerin Frau Müller kommen, weil Sie stark erkältet sind.",
+        situation: "Sie können morgen leider nicht zum Deutschkurs bei Ihrer Lehrerin Frau Müller kommen, weil Sie sich etwas erkältet haben.",
         points: [
           "Entschuldigen Sie sich höflich für Ihr Fehlen.",
-          "Nennen Sie den Grund.",
-          "Bitten Sie Frau Müller, Ihnen die Hausaufgaben per E-Mail zu schicken."
+          "Nennen Sie kurz den Grund.",
+          "Bitten Sie Frau Müller freundlich, Ihnen die Übungsblätter per E-Mail zu schicken."
         ]
       },
       {
-        title: "Aufgabe 3 • Einladung zum Vorstellungsgespräch verschieben",
+        title: "Aufgabe 3 • Gesprächseinladung höflich verlegen",
         timeMinutes: 15,
         minWords: 35,
         maxWords: 55,
-        situation: "Die Firma Berger GmbH hat Sie für Dienstag um 14:00 Uhr zu einem Bewerbungsgespräch eingeladen. Genau zu dieser Zeit haben Sie Ihre B1-Prüfung.",
+        situation: "Frau Berger hat Sie für Dienstag um 14:00 Uhr zu einem persönlichen Gespräch eingeladen. Genau dann findet Ihre Deutschprüfung statt.",
         points: [
-          "Bedanken Sie sich höflich für die Einladung.",
-          "Erklären Sie, warum Sie am Dienstag um 14:00 Uhr verhindert sind.",
-          "Bitten Sie höflich um einen Ersatztermin am Mittwoch oder Donnerstag."
+          "Bedanken Sie sich herzlich für die Einladung.",
+          "Erklären Sie höflich, warum Sie am Dienstag um 14:00 Uhr nicht kommen können.",
+          "Bitten Sie um einen Ersatztermin am Mittwoch oder Donnerstag."
         ]
       }
     ]
   },
 
   flashcards: [
-    { cat: "konnektoren", de: "obwohl (+ kata kerja di ujung)", id: "meskipun / walaupun", ex: "Obwohl ich zwei Monate Pause gemacht habe, verstehe ich Podcasts immer noch gut." },
-    { cat: "konnektoren", de: "trotzdem (+ kata kerja di posisi 2)", id: "meskipun begitu / namun tetap", ex: "Die Prüfung ist schon bald, trotzdem bleibe ich ruhig und lerne systematisch." },
-    { cat: "konnektoren", de: "deshalb / deswegen (+ Verb posisi 2)", id: "oleh karena itu / makanya", ex: "Ich möchte in Deutschland arbeiten, deshalb brauche ich das B1-Zertifikat." },
-    { cat: "konnektoren", de: "damit (subjek beda, Verb di ujung)", id: "supaya / agar", ex: "Ich spreche langsam, damit mein Partner mich problemlos versteht." },
-    { cat: "konnektoren", de: "um ... zu + Infinitiv (subjek sama)", id: "untuk / demi ...", ex: "Ich nutze diese App jeden Tag, um meinen Fortschritt genau zu messen." },
-    { cat: "konnektoren", de: "zwar ..., aber ...", id: "memang ..., tetapi ...", ex: "Online-Shopping ist zwar sehr bequem, aber es produziert leider viel Müll." },
-    { cat: "konnektoren", de: "einerseits ..., andererseits ...", id: "di satu sisi ..., di sisi lain ...", ex: "Einerseits spart man im Homeoffice Zeit, andererseits fehlen die Kollegen." },
-    { cat: "konnektoren", de: "nicht nur ..., sondern auch ...", id: "tidak hanya ..., melainkan juga ...", ex: "Sport ist nicht nur gesund für den Körper, sondern baut auch Stress ab." },
+    { cat: "konnektoren", de: "obwohl (+ kata kerja di paling belakang)", id: "meskipun / walaupun", ex: "Obwohl ich eine kleine Lernpause hatte, verstehe ich deutsche Podcasts immer noch sehr gut." },
+    { cat: "konnektoren", de: "trotzdem (+ kata kerja di posisi ke-2)", id: "meskipun begitu / namun tetap", ex: "Das Thema ist neu für mich, trotzdem probiere ich es ruhig aus." },
+    { cat: "konnektoren", de: "deshalb / deswegen (+ kata kerja posisi ke-2)", id: "oleh karena itu / makanya", ex: "Ich höre gern deutsche Podcasts, deshalb fällt mir das Hören leichter." },
+    { cat: "konnektoren", de: "damit (subjek berbeda, kata kerja di ujung)", id: "supaya / agar", ex: "Ich spreche deutlich, damit meine Gesprächspartnerin mich gut versteht." },
+    { cat: "konnektoren", de: "um ... zu + Infinitiv (subjek sama)", id: "untuk / demi ...", ex: "Ich übe jeden Tag ein bisschen, um mich sicherer zu fühlen." },
+    { cat: "konnektoren", de: "zwar ..., aber ...", id: "memang ..., tetapi ...", ex: "Online-Shopping ist zwar super bequem, aber es entsteht leider viel Verpackungsmüll." },
+    { cat: "konnektoren", de: "einerseits ..., andererseits ...", id: "di satu sisi ..., di sisi lain ...", ex: "Einerseits spart man im Homeoffice viel Zeit, andererseits vermisst man die Kollegen." },
+    { cat: "konnektoren", de: "nicht nur ..., sondern auch ...", id: "tidak hanya ..., melainkan juga ...", ex: "Ein Spaziergang ist nicht nur gesund, sondern macht auch gute Laune." },
 
-    { cat: "sprechen1", de: "Wie wäre es, wenn wir ... würden?", id: "Bagaimana kalau kita ...? (Sangat B1!)", ex: "Wie wäre es, wenn wir uns am Samstag um 10 Uhr am Bahnhof treffen würden?" },
-    { cat: "sprechen1", de: "Ich schlage vor, dass wir ...", id: "Saya mengusulkan agar kita ...", ex: "Ich schlage vor, dass wir für Sarah einen Gutschein kaufen." },
-    { cat: "sprechen1", de: "Damit bin ich völlig einverstanden!", id: "Saya sangat setuju dengan itu!", ex: "Damit bin ich völlig einverstanden! Das ist eine tolle Idee." },
-    { cat: "sprechen1", de: "Das klingt gut, aber an dem Tag passt es mir leider nicht.", id: "Kedengarannya bagus, tapi sayangnya hari itu saya tidak bisa.", ex: "Das klingt gut, aber am Freitag passt es mir leider nicht, weil ich arbeiten muss." },
-    { cat: "sprechen1", de: "Könntest du dich vielleicht um ... kümmern?", id: "Bisa nggak kira-kira kamu yang mengurus ...?", ex: "Könntest du dich vielleicht um die Getränke kümmern? Dann mache ich den Salat." },
-    { cat: "sprechen1", de: "Abgemacht! Dann halten wir das so fest.", id: "Deal / Sepakat! Kalau gitu kita kunci rencananya begitu.", ex: "Abgemacht! Dann sehen wir uns am Sonntag um 14 Uhr." },
+    { cat: "sprechen1", de: "Wie wäre es, wenn wir ... würden?", id: "Bagaimana kalau kita ...? (Terdengar sangat luwes B1!)", ex: "Wie wäre es, wenn wir uns am Samstag gemütlich in einem Café treffen würden?" },
+    { cat: "sprechen1", de: "Ich schlage vor, dass wir ...", id: "Saya mengusulkan agar kita ...", ex: "Ich schlage vor, dass wir für Sarah zusammen schöne Blumen und einen Gutschein kaufen." },
+    { cat: "sprechen1", de: "Damit bin ich total einverstanden!", id: "Saya setuju banget dengan ide itu!", ex: "Damit bin ich total einverstanden! Das wird bestimmt schön." },
+    { cat: "sprechen1", de: "Das klingt schön, aber an dem Tag passt es mir leider nicht.", id: "Kedengarannya bagus, tapi sayangnya hari itu saya belum bisa.", ex: "Das klingt schön, aber am Freitag passt es mir leider nicht. Hättest du am Sonntag Zeit?" },
+    { cat: "sprechen1", de: "Könntest du dich vielleicht um ... kümmern?", id: "Boleh nggak kira-kira kamu yang mengurus bagian ...?", ex: "Könntest du dich vielleicht um die Getränke kümmern? Dann backe ich einen Kuchen." },
+    { cat: "sprechen1", de: "Perfekt, dann machen wir das genau so!", id: "Sempurna, kalau begitu kita jalankan rencananya seperti itu ya!", ex: "Perfekt, dann machen wir das genau so! Ich freue mich schon auf Samstag." },
 
     { cat: "sprechen2", de: "Heute möchte ich über das Thema ‚...‘ sprechen.", id: "Hari ini saya ingin berbicara tentang topik '...'.", ex: "Heute möchte ich über das Thema ‚Einkaufen im Internet‘ sprechen." },
-    { cat: "sprechen2", de: "Was meine persönliche Erfahrung betrifft, ...", id: "Mengenai pengalaman pribadi saya, ...", ex: "Was meine persönliche Erfahrung betrifft, kaufe ich Bücher fast immer online." },
-    { cat: "sprechen2", de: "In meinem Heimatland Indonesien ist es üblich, dass ...", id: "Di negara asal saya Indonesia, sudah umum bahwa ...", ex: "In meinem Heimatland Indonesien ist es üblich, dass junge Leute lange bei den Eltern wohnen." },
-    { cat: "sprechen2", de: "Ein entscheidender Vorteil / Nachteil besteht darin, dass ...", id: "Satu kelebihan / kekurangan utama terletak pada fakta bahwa ...", ex: "Ein entscheidender Vorteil besteht darin, dass man viel Zeit im Verkehr spart." },
-    { cat: "sprechen2", de: "Meiner Ansicht nach überwiegen die Vorteile.", id: "Menurut pandangan saya, kelebihannya lebih besar/dominan.", ex: "Meiner Ansicht nach überwiegen die Vorteile, solange man vorsichtig bleibt." },
-    { cat: "sprechen2", de: "Vielen Dank für Ihre Aufmerksamkeit! Haben Sie Fragen dazu?", id: "Terima kasih banyak atas perhatian Anda! Apakah ada pertanyaan?", ex: "Damit bin ich am Ende meiner Präsentation. Vielen Dank für Ihre Aufmerksamkeit!" },
+    { cat: "sprechen2", de: "Aus meiner persönlichen Erfahrung kann ich sagen, dass ...", id: "Dari pengalaman pribadi saya, saya bisa katakan bahwa ...", ex: "Aus meiner persönlichen Erfahrung kann ich sagen, dass ich Bücher fast immer online bestelle." },
+    { cat: "sprechen2", de: "In meinem Heimatland Indonesien ist es ganz üblich, dass ...", id: "Di negara asal saya Indonesia, sudah sangat umum bahwa ...", ex: "In meinem Heimatland Indonesien ist es ganz üblich, mit dem Handy bargeldlos zu bezahlen." },
+    { cat: "sprechen2", de: "Ein großer Vorteil / Nachteil besteht darin, dass ...", id: "Satu kelebihan / kekurangan besarnya adalah bahwa ...", ex: "Ein großer Vorteil besteht darin, dass man im Alltag viel Zeit spart." },
+    { cat: "sprechen2", de: "Meiner Meinung nach überwiegen die Vorteile.", id: "Menurut pendapat saya, sisi positifnya lebih banyak.", ex: "Meiner Meinung nach überwiegen die Vorteile, solange man bewusst damit umgeht." },
+    { cat: "sprechen2", de: "Vielen Dank für Ihre Aufmerksamkeit! Haben Sie noch Fragen?", id: "Terima kasih banyak atas perhatian Anda! Apakah masih ada pertanyaan?", ex: "Damit komme ich zum Schluss. Vielen Dank für Ihre Aufmerksamkeit!" },
 
-    { cat: "schreiben", de: "Wie geht es dir? Ich hoffe, bei dir ist alles bestens!", id: "Apa kabar? Semoga semuanya baik-baik saja di tempatmu! (Pembuka Aufgabe 1)", ex: "Liebe Anna, wie geht es dir? Entschuldige, dass ich mich erst jetzt melde." },
-    { cat: "schreiben", de: "Hast du nächsten Samstag schon etwas vor?", id: "Apakah Sabtu depan kamu sudah punya acara? (Ajakan Aufgabe 1)", ex: "Hast du nächsten Samstag schon etwas vor? Lass uns doch zusammen Kaffee trinken!" },
-    { cat: "schreiben", de: "Ich habe Ihren Beitrag mit großem Interesse gelesen.", id: "Saya membaca postingan Anda dengan sangat tertarik. (Pembuka Aufgabe 2 Forum)", ex: "Ich habe den Beitrag von Markus gelesen und möchte auch meine Meinung dazu äußern." },
-    { cat: "schreiben", de: "Da bin ich ganz anderer Meinung als ...", id: "Dalam hal itu saya sangat berbeda pendapat dengan ...", ex: "Da bin ich ganz anderer Meinung als Julia, denn im Winter ist es draußen zu kalt." },
-    { cat: "schreiben", de: "Sehr geehrte Frau ... / Sehr geehrter Herr ...,", id: "Yang terhormat Ibu ... / Bapak ..., (Pembuka wajib Aufgabe 3)", ex: "Sehr geehrter Herr Schneider, ich schreibe Ihnen wegen unseres Termins am Freitag." },
-    { cat: "schreiben", de: "Ich muss Sie leider um Verständnis bitten, da ...", id: "Saya mohon pengertian Anda, karena ... (Aufgabe 3 sopan)", ex: "Ich muss Sie leider um Verständnis bitten, da ich plötzlich zum Arzt muss." },
-    { cat: "schreiben", de: "Wäre es möglich, den Termin auf ... zu verschieben?", id: "Apakah memungkinkan menggeser janjinya ke ...? (Aufgabe 3)", ex: "Wäre es möglich, den Termin auf nächsten Mittwoch um 16 Uhr zu verschieben?" },
-    { cat: "schreiben", de: "Mit freundlichen Grüßen (tanpa koma setelahnya!)", id: "Salam hormat (Penutup wajib Aufgabe 3)", ex: "Vielen Dank im Voraus für Ihre Rückmeldung.\nMit freundlichen Grüßen\n[Nama Lengkap]" }
+    { cat: "schreiben", de: "Liebe ... / Lieber ..., wie geht es dir?", id: "Halo ... sayang/akrab, apa kabarmu? (Pembuka Email Teman)", ex: "Liebe Mia, wie geht es dir? Ich hoffe, du hattest eine schöne Woche!" },
+    { cat: "schreiben", de: "Hast du am nächsten Wochenende schon etwas vor?", id: "Apakah akhir pekan depan kamu sudah ada acara? (Ajakan Email Teman)", ex: "Hast du am nächsten Wochenende schon etwas vor? Lass uns doch zusammen essen gehen!" },
+    { cat: "schreiben", de: "Ich habe Ihren Beitrag mit großem Interesse gelesen.", id: "Saya membaca tulisan Anda dengan sangat tertarik. (Pembuka Forum)", ex: "Ich habe den Beitrag von Julia gelesen und möchte gern meine Sicht dazu teilen." },
+    { cat: "schreiben", de: "In diesem Punkt sehe ich das ein bisschen anders.", id: "Dalam poin ini pandangan saya sedikit berbeda. (Menyanggah dengan halus)", ex: "In diesem Punkt sehe ich das ein bisschen anders, weil nicht jeder einen Park in der Nähe hat." },
+    { cat: "schreiben", de: "Sehr geehrte Frau ... / Sehr geehrter Herr ...,", id: "Yang terhormat Ibu ... / Bapak ..., (Pembuka wajib Pesan Formal)", ex: "Sehr geehrte Frau Müller, ich schreibe Ihnen wegen des Deutschkurses morgen Abend." },
+    { cat: "schreiben", de: "Ich bitte Sie herzlich um Ihr Verständnis, da ...", id: "Saya mohon sekali pengertian Anda, karena ...", ex: "Ich bitte Sie herzlich um Ihr Verständnis, da ich leider stark erkältet bin." },
+    { cat: "schreiben", de: "Wäre es möglich, unseren Termin auf ... zu verschieben?", id: "Apakah memungkinkan menggeser jadwal kita ke ...?", ex: "Wäre es möglich, unseren Termin auf nächsten Mittwochvormittag zu verschieben?" },
+    { cat: "schreiben", de: "Mit freundlichen Grüßen (tanpa tanda koma setelahnya)", id: "Salam hormat (Penutup wajib Pesan Formal)", ex: "Vielen Dank im Voraus für Ihre Mühe.\nMit freundlichen Grüßen\n[Nama Lengkap]" }
   ]
 };
 
@@ -1589,7 +1658,8 @@ window.GOETHE_B1_DATA = {
   const DATA = window.GOETHE_B1_DATA;
 
   const defaultState = {
-    theme: "dark",
+    theme: "pink",
+    themeVersion: 2,
     completedTasks: {},
     candoLevels: {},
     scores: {
@@ -1626,8 +1696,10 @@ window.GOETHE_B1_DATA = {
     const clean = structuredClone(defaultState);
     if (!obj || typeof obj !== "object") return clean;
 
-    if (obj.theme === "light" || obj.theme === "dark") {
+    if (obj.themeVersion === 2 && (obj.theme === "pink" || obj.theme === "dark")) {
       clean.theme = obj.theme;
+    } else {
+      clean.theme = "pink";
     }
 
     if (obj.completedTasks && typeof obj.completedTasks === "object") {
@@ -1700,21 +1772,36 @@ window.GOETHE_B1_DATA = {
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(showToast._tid);
-    showToast._tid = setTimeout(() => el.classList.remove("show"), 2200);
+    showToast._tid = setTimeout(() => el.classList.remove("show"), 2300);
   }
 
-  // Theme Setup
+  // Theme Setup (Soft Pink Blossom Default + Cozy Dark Rose Mode)
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.theme);
     const btn = document.getElementById("themeToggleBtn");
-    if (btn) btn.textContent = state.theme === "dark" ? "☀️" : "🌙";
+    if (btn) btn.textContent = state.theme === "pink" ? "🌙" : "🌸";
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", state.theme === "pink" ? "#fff6f9" : "#231620");
   }
 
   document.getElementById("themeToggleBtn").addEventListener("click", () => {
-    state.theme = state.theme === "dark" ? "light" : "dark";
+    state.theme = state.theme === "pink" ? "dark" : "pink";
+    state.themeVersion = 2;
     applyTheme();
     saveState();
   });
+
+  // Affirmation Tap-to-Rotate
+  let affIndex = 0;
+  const affBox = document.getElementById("affirmationBox");
+  if (affBox && Array.isArray(DATA.affirmations)) {
+    affBox.style.cursor = "pointer";
+    affBox.title = "Ketuk untuk pesan semangat lainnya";
+    affBox.addEventListener("click", () => {
+      affIndex = (affIndex + 1) % DATA.affirmations.length;
+      affBox.textContent = DATA.affirmations[affIndex];
+    });
+  }
 
   // Navigation
   function switchTab(tabName) {
@@ -1753,12 +1840,12 @@ window.GOETHE_B1_DATA = {
     const badge = document.getElementById("countdownBadge");
     if (diffDays > 0) {
       badge.textContent = `H-${diffDays} • 12 Des`;
-      badge.classList.toggle("urgent", diffDays <= 4);
+      badge.classList.toggle("urgent", diffDays <= 3);
     } else if (diffDays === 0) {
-      badge.textContent = "HARI UJIAN! 🔥";
+      badge.textContent = "Hari Ini! Viel Erfolg 🌸";
       badge.classList.add("urgent");
     } else {
-      badge.textContent = "Pasca 12 Des";
+      badge.textContent = "Selesai 12 Des ✨";
     }
   }
 
@@ -1771,35 +1858,34 @@ window.GOETHE_B1_DATA = {
   }
 
   // Render Dashboard KPIs & Progress
-  function setKpiCard(valId, statusId, score, defaultLabel) {
+  function setKpiCard(valId, statusId, score, defaultLabel, defaultClass) {
     const valEl = document.getElementById(valId);
     const stEl = document.getElementById(statusId);
     if (score === null || score === undefined) {
       valEl.textContent = "—";
       stEl.textContent = defaultLabel;
-      stEl.className = "kpi-status status-warn";
+      stEl.className = "kpi-status " + (defaultClass || "status-warn");
       return;
     }
     valEl.textContent = `${score}/100`;
     if (score >= 75) {
-      stEl.textContent = "Zona Aman B1 ✓";
+      stEl.textContent = "Nyaman & Aman ✨";
       stEl.className = "kpi-status status-pass";
     } else if (score >= 60) {
-      stEl.textContent = "Lulus Tipis (≥60)";
-      stEl.className = "kpi-status status-warn";
+      stEl.textContent = "Sudah Lulus (≥60) 🌱";
+      stEl.className = "kpi-status status-pass";
     } else {
-      stEl.textContent = "Di Bawah 60! ⚠️";
+      stEl.textContent = "Yuk Latih Lagi 🌸";
       stEl.className = "kpi-status status-fail";
     }
   }
 
   function renderDashboard() {
-    setKpiCard("kpiLesenVal", "kpiLesenStatus", state.scores.lesen, "Belum Tryout");
-    setKpiCard("kpiHoerenVal", "kpiHoerenStatus", state.scores.hoeren, "Modal Podcast");
-    setKpiCard("kpiSchreibenVal", "kpiSchreibenStatus", state.scores.schreiben, "Belum Latihan");
-    setKpiCard("kpiSprechenVal", "kpiSprechenStatus", state.scores.sprechen, "Prioritas Aktif!");
+    setKpiCard("kpiLesenVal", "kpiLesenStatus", state.scores.lesen, "Siap dicoba ✨", "status-warn");
+    setKpiCard("kpiHoerenVal", "kpiHoerenStatus", state.scores.hoeren, "Modal Podcast 🎧", "status-pass");
+    setKpiCard("kpiSchreibenVal", "kpiSchreibenStatus", state.scores.schreiben, "Siap dilatih ✨", "status-warn");
+    setKpiCard("kpiSprechenVal", "kpiSprechenStatus", state.scores.sprechen, "Fokus Utama 🌸", "status-warn");
 
-    // Overall roadmap task completion
     let totalTasks = 0;
     let doneTasks = 0;
     DATA.roadmap.forEach((d) => {
@@ -1809,14 +1895,13 @@ window.GOETHE_B1_DATA = {
       });
     });
     const pct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
-    document.getElementById("overallProgressLabel").textContent = `${pct}% (${doneTasks}/${totalTasks} misi)`;
+    document.getElementById("overallProgressLabel").textContent = `${pct}% (${doneTasks}/${totalTasks} selesai)`;
     document.getElementById("overallProgressBar").style.width = `${pct}%`;
 
-    // Today's Focus
     const activeDay = getActiveRoadmapDay();
-    document.getElementById("todayFocusTitle").textContent = `🔥 ${activeDay.label}: ${activeDay.title}`;
+    document.getElementById("todayFocusTitle").textContent = `🌸 ${activeDay.label}: ${activeDay.title}`;
     document.getElementById("todayFocusGoal").textContent = activeDay.goal;
-    document.getElementById("todayKpiBanner").textContent = `🎯 ${activeDay.kpi}`;
+    document.getElementById("todayKpiBanner").textContent = `🌷 ${activeDay.kpi}`;
 
     const todayContainer = document.getElementById("todayTasksContainer");
     todayContainer.textContent = "";
@@ -1838,6 +1923,7 @@ window.GOETHE_B1_DATA = {
     cb.addEventListener("change", () => {
       if (cb.checked) {
         state.completedTasks[task.id] = true;
+        showToast("Satu langkah selesai! Keren 💕");
       } else {
         delete state.completedTasks[task.id];
       }
@@ -1888,7 +1974,7 @@ window.GOETHE_B1_DATA = {
       const btnGroup = document.createElement("div");
       btnGroup.className = "cando-levels";
 
-      const labels = ["Belum Bisa", "Masih Mikir", "Lancar B1 ✓"];
+      const labels = ["Belum Dicoba", "Mulai Bisa 🌱", "Sudah Lancar ✨"];
       labels.forEach((lbl, idx) => {
         const b = document.createElement("button");
         b.type = "button";
@@ -1940,7 +2026,7 @@ window.GOETHE_B1_DATA = {
       const num = document.createElement("div");
       num.className = "day-num";
       num.textContent =
-        dayObj.label + (dayObj.day === activeDayNum ? " • HARI INI" : "");
+        dayObj.label + (dayObj.day === activeDayNum ? " • HARI INI 🌸" : "");
 
       const title = document.createElement("div");
       title.className = "day-title";
@@ -1952,7 +2038,7 @@ window.GOETHE_B1_DATA = {
       const right = document.createElement("span");
       right.className =
         "kpi-status " + (doneCount === totalCount ? "status-pass" : "status-warn");
-      right.textContent = `${doneCount}/${totalCount}`;
+      right.textContent = doneCount === totalCount ? `${doneCount}/${totalCount} ✓` : `${doneCount}/${totalCount}`;
 
       header.appendChild(left);
       header.appendChild(right);
@@ -1977,7 +2063,7 @@ window.GOETHE_B1_DATA = {
 
       const kpiBanner = document.createElement("div");
       kpiBanner.className = "kpi-target-banner";
-      kpiBanner.textContent = `🎯 ${dayObj.kpi}`;
+      kpiBanner.textContent = `🌷 ${dayObj.kpi}`;
 
       body.appendChild(goalP);
       body.appendChild(list);
@@ -2007,7 +2093,7 @@ window.GOETHE_B1_DATA = {
 
     function render() {
       disp.textContent = formatTime(remaining);
-      disp.style.color = remaining <= 30 ? "var(--red)" : "";
+      disp.style.color = remaining <= 30 ? "var(--coral)" : "";
     }
 
     function stop() {
@@ -2030,8 +2116,8 @@ window.GOETHE_B1_DATA = {
         render();
         if (remaining <= 0) {
           stop();
-          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
-          showToast("⏰ Waktu habis! Cek hasil latihan lo.");
+          if (navigator.vibrate) navigator.vibrate([180, 90, 180]);
+          showToast("⏰ Waktunya selesai! Kerja bagus 🌸");
         }
       }, 1000);
     });
@@ -2076,7 +2162,7 @@ window.GOETHE_B1_DATA = {
     const item = DATA.sprechenTeil2[sp2Index];
     document.getElementById("sp2Title").textContent = item.title;
     document.getElementById("sp2Prompt").textContent = item.prompt;
-    document.getElementById("sp2Hints").textContent = "💡 Ide Pancingan: " + item.hints;
+    document.getElementById("sp2Hints").textContent = "💡 Ide Bantuan: " + item.hints;
   }
 
   document.getElementById("sp1NextBtn").addEventListener("click", () => {
@@ -2110,7 +2196,7 @@ window.GOETHE_B1_DATA = {
     state.scores.sprechen = clamp(total, 0, 100);
     saveState();
     renderDashboard();
-    showToast(`🎙️ Indikator Sprechen diupdate: ${state.scores.sprechen}/100`);
+    showToast(`🌸 Indikator Sprechen tersimpan: ${state.scores.sprechen}/100`);
   });
 
   // SCHREIBEN MODULE
@@ -2136,14 +2222,13 @@ window.GOETHE_B1_DATA = {
     document.getElementById("schWordCount").textContent = `${words} kata`;
 
     const badge = document.getElementById("schWordTarget");
-    badge.textContent = `Target: ${task.minWords}–${task.maxWords} kata`;
+    badge.textContent = `Target ideal: ${task.minWords}–${task.maxWords} kata`;
     if (words >= task.minWords && words <= task.maxWords + 15) {
       badge.className = "kpi-status status-pass";
-    } else if (words > 0 && words < task.minWords) {
-      badge.className = "kpi-status status-warn";
+      badge.textContent = `Pas di zona ideal (${words} kata) ✨`;
     } else if (words > task.maxWords + 15) {
       badge.className = "kpi-status status-warn";
-      badge.textContent = `Agak kepanjangan (${words} kata, rawan salah grammar)`;
+      badge.textContent = `Cukup panjang (${words} kata), cek grammar ya 🌸`;
     } else {
       badge.className = "kpi-status status-warn";
     }
@@ -2151,8 +2236,8 @@ window.GOETHE_B1_DATA = {
 
   function renderSchreiben() {
     const task = getCurrentSchTask();
-    document.getElementById("schTitle").textContent = "✍️ " + task.title;
-    document.getElementById("schTimerLabel").textContent = `Target Waktu: ${task.timeMinutes} Menit`;
+    document.getElementById("schTitle").textContent = "💌 " + task.title;
+    document.getElementById("schTimerLabel").textContent = `Waktu Nyaman: ${task.timeMinutes} Menit`;
     schTimer.setDuration(task.timeMinutes * 60);
 
     document.getElementById("schSituation").textContent = task.situation;
@@ -2202,24 +2287,24 @@ window.GOETHE_B1_DATA = {
     const task = getCurrentSchTask();
     const answer = document.getElementById("schEditor").value.trim();
     if (!answer) {
-      showToast("Ketik dulu jawaban Jerman lo sebelum disalin!");
+      showToast("Tulis dulu beberapa kalimat Jermanmu ya 🌸");
       return;
     }
     const promptText = [
-      `Tolong nilai latihan Goethe-Zertifikat B1 Schreiben gw ini pakai rubrik resmi Goethe (skor 0-100: Erfüllung, Kohärenz, Wortschatz, Strukturen) dan tunjukkan versi perbaikan kalimat B1-nya:`,
+      `Tolong bantu nilai latihan Goethe-Zertifikat B1 Schreiben ini dengan ramah pakai rubrik resmi Goethe (skor 0-100: Erfüllung, Kohärenz, Wortschatz, Strukturen) dan berikan saran perbaikan kalimat B1 yang alami:`,
       ``,
       `Soal (${task.title}): ${task.situation}`,
-      `Poin wajib: ${task.points.join(" | ")}`,
+      `Poin panduan: ${task.points.join(" | ")}`,
       ``,
-      `Jawaban gw (${countWords(answer)} kata):`,
+      `Tulisan saya (${countWords(answer)} kata):`,
       answer
     ].join("\n");
 
     try {
       await navigator.clipboard.writeText(promptText);
-      showToast("📋 Tersalin! Tinggal paste ke chat Antigravity.");
+      showToast("📋 Berhasil disalin! Tinggal tempel ke chat AI 💕");
     } catch (_) {
-      showToast("Gagal salin otomatis, silakan blok manual teksnya.");
+      showToast("Silakan salin teks secara manual ya.");
     }
   });
 
@@ -2231,7 +2316,7 @@ window.GOETHE_B1_DATA = {
     state.scores.schreiben = clamp(total, 0, 100);
     saveState();
     renderDashboard();
-    showToast(`✍️ Indikator Schreiben diupdate: ${state.scores.schreiben}/100`);
+    showToast(`💌 Indikator Schreiben tersimpan: ${state.scores.schreiben}/100`);
   });
 
   // TOOLKIT: FLASHCARDS & TRYOUT CALCULATOR
@@ -2253,7 +2338,7 @@ window.GOETHE_B1_DATA = {
 
       const id = document.createElement("div");
       id.className = "fc-id";
-      id.textContent = "🇮🇩 " + fc.id;
+      id.textContent = "🌸 " + fc.id;
 
       const ex = document.createElement("div");
       ex.className = "fc-example";
@@ -2267,7 +2352,7 @@ window.GOETHE_B1_DATA = {
         const hint = document.createElement("div");
         hint.className = "subtext";
         hint.style.fontSize = "0.75rem";
-        hint.textContent = "👆 Ketuk kartu untuk lihat arti & contoh kalimat";
+        hint.textContent = "👆 Ketuk kartu untuk melihat arti & contoh kalimat";
         card.appendChild(hint);
         card.addEventListener("click", () => {
           card.classList.toggle("revealed");
@@ -2282,7 +2367,7 @@ window.GOETHE_B1_DATA = {
 
   document.getElementById("quizModeToggle").addEventListener("click", (e) => {
     quizMode = !quizMode;
-    e.currentTarget.textContent = quizMode ? "👀 Tampilkan Semua" : "🙈 Mode Hafalan";
+    e.currentTarget.textContent = quizMode ? "👀 Tampilkan Semua" : "🙈 Mode Tebak Arti";
     renderFlashcards();
   });
 
@@ -2330,14 +2415,14 @@ window.GOETHE_B1_DATA = {
 
     const lBanner = document.getElementById("trLesenSummary");
     lBanner.textContent = `Skor Lesen: ${lScore}/100 (${lSum}/30 benar) — ${
-      lScore >= 60 ? "LULUS ✅" : "BELUM LULUS (Butuh min. 18 benar) ⚠️"
+      lScore >= 60 ? "Sudah Lulus ✨" : "Target lulus minimal 18 benar 🌱"
     }`;
 
     const onePlayCorrect = hVals[1] + hVals[2];
     const hBanner = document.getElementById("trHoerenSummary");
     hBanner.textContent = `Skor Hören: ${hScore}/100 (${hSum}/30 benar) — ${
-      hScore >= 60 ? "LULUS ✅" : "BELUM LULUS (Butuh min. 18 benar) ⚠️"
-    } | Audio 1x Putar (Teil 2+3): ${onePlayCorrect}/12`;
+      hScore >= 60 ? "Sudah Lulus ✨" : "Target lulus minimal 18 benar 🌱"
+    } • Audio 1x Putar: ${onePlayCorrect}/12`;
 
     return { lVals, hVals, lScore, hScore };
   }
@@ -2354,7 +2439,7 @@ window.GOETHE_B1_DATA = {
     state.scores.hoeren = res.hScore;
     saveState();
     renderDashboard();
-    showToast(`✅ Tersimpan! Lesen ${res.lScore}/100 • Hören ${res.hScore}/100`);
+    showToast(`💕 Skor tersimpan! Lesen ${res.lScore} • Hören ${res.hScore}`);
   });
 
   // Export & Import Backup
@@ -2363,10 +2448,10 @@ window.GOETHE_B1_DATA = {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `goethe-b1-progress-${getTodayLocalISO()}.json`;
+    a.download = `goethe-b1-blossom-${getTodayLocalISO()}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast("⬇️ File backup berhasil diunduh!");
+    showToast("⬇️ Cadangan progres berhasil diunduh 🌸");
   });
 
   document.getElementById("importDataInput").addEventListener("change", (e) => {
@@ -2383,18 +2468,27 @@ window.GOETHE_B1_DATA = {
         renderDashboard();
         renderRoadmap();
         renderSchreiben();
-        showToast("⬆️ Data backup berhasil dimuat!");
+        showToast("⬆️ Cadangan progres berhasil dimuat 💕");
       } catch (_) {
-        showToast("File backup tidak valid.");
+        showToast("File cadangan belum sesuai format.");
       }
     };
     reader.readAsText(file);
     e.target.value = "";
   });
 
-  // Register Service Worker if supported over HTTP/HTTPS
+  // Register Service Worker & auto-reload smoothly when new version activates
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!refreshing) {
+        refreshing = true;
+        window.location.reload();
+      }
+    });
+    navigator.serviceWorker.register("sw.js").then((reg) => {
+      reg.update().catch(() => {});
+    }).catch(() => {});
   }
 
   // Initial Boot

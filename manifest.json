@@ -1,11 +1,11 @@
 {
-  "name": "Goethe B1 Sprint — 12 Desember",
-  "short_name": "Goethe B1",
-  "description": "WebApp Roadmap H-10, Indikator Komunikatif & Simulator Ujian Goethe-Zertifikat B1 Dewasa",
+  "name": "Goethe B1 Blossom — 12 Desember",
+  "short_name": "Deutsch B1 🌸",
+  "description": "Teman Belajar Goethe-Zertifikat B1 yang Nyaman, Komunikatif & Terukur",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#fff6f9",
+  "theme_color": "#fff6f9",
   "orientation": "portrait",
   "icons": [
     {

@@ -5,7 +5,8 @@
   const DATA = window.GOETHE_B1_DATA;
 
   const defaultState = {
-    theme: "dark",
+    theme: "pink",
+    themeVersion: 2,
     completedTasks: {},
     candoLevels: {},
     scores: {
@@ -42,8 +43,10 @@
     const clean = structuredClone(defaultState);
     if (!obj || typeof obj !== "object") return clean;
 
-    if (obj.theme === "light" || obj.theme === "dark") {
+    if (obj.themeVersion === 2 && (obj.theme === "pink" || obj.theme === "dark")) {
       clean.theme = obj.theme;
+    } else {
+      clean.theme = "pink";
     }
 
     if (obj.completedTasks && typeof obj.completedTasks === "object") {
@@ -116,21 +119,36 @@
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(showToast._tid);
-    showToast._tid = setTimeout(() => el.classList.remove("show"), 2200);
+    showToast._tid = setTimeout(() => el.classList.remove("show"), 2300);
   }
 
-  // Theme Setup
+  // Theme Setup (Soft Pink Blossom Default + Cozy Dark Rose Mode)
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.theme);
     const btn = document.getElementById("themeToggleBtn");
-    if (btn) btn.textContent = state.theme === "dark" ? "☀️" : "🌙";
+    if (btn) btn.textContent = state.theme === "pink" ? "🌙" : "🌸";
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", state.theme === "pink" ? "#fff6f9" : "#231620");
   }
 
   document.getElementById("themeToggleBtn").addEventListener("click", () => {
-    state.theme = state.theme === "dark" ? "light" : "dark";
+    state.theme = state.theme === "pink" ? "dark" : "pink";
+    state.themeVersion = 2;
     applyTheme();
     saveState();
   });
+
+  // Affirmation Tap-to-Rotate
+  let affIndex = 0;
+  const affBox = document.getElementById("affirmationBox");
+  if (affBox && Array.isArray(DATA.affirmations)) {
+    affBox.style.cursor = "pointer";
+    affBox.title = "Ketuk untuk pesan semangat lainnya";
+    affBox.addEventListener("click", () => {
+      affIndex = (affIndex + 1) % DATA.affirmations.length;
+      affBox.textContent = DATA.affirmations[affIndex];
+    });
+  }
 
   // Navigation
   function switchTab(tabName) {
@@ -169,12 +187,12 @@
     const badge = document.getElementById("countdownBadge");
     if (diffDays > 0) {
       badge.textContent = `H-${diffDays} • 12 Des`;
-      badge.classList.toggle("urgent", diffDays <= 4);
+      badge.classList.toggle("urgent", diffDays <= 3);
     } else if (diffDays === 0) {
-      badge.textContent = "HARI UJIAN! 🔥";
+      badge.textContent = "Hari Ini! Viel Erfolg 🌸";
       badge.classList.add("urgent");
     } else {
-      badge.textContent = "Pasca 12 Des";
+      badge.textContent = "Selesai 12 Des ✨";
     }
   }
 
@@ -187,35 +205,34 @@
   }
 
   // Render Dashboard KPIs & Progress
-  function setKpiCard(valId, statusId, score, defaultLabel) {
+  function setKpiCard(valId, statusId, score, defaultLabel, defaultClass) {
     const valEl = document.getElementById(valId);
     const stEl = document.getElementById(statusId);
     if (score === null || score === undefined) {
       valEl.textContent = "—";
       stEl.textContent = defaultLabel;
-      stEl.className = "kpi-status status-warn";
+      stEl.className = "kpi-status " + (defaultClass || "status-warn");
       return;
     }
     valEl.textContent = `${score}/100`;
     if (score >= 75) {
-      stEl.textContent = "Zona Aman B1 ✓";
+      stEl.textContent = "Nyaman & Aman ✨";
       stEl.className = "kpi-status status-pass";
     } else if (score >= 60) {
-      stEl.textContent = "Lulus Tipis (≥60)";
-      stEl.className = "kpi-status status-warn";
+      stEl.textContent = "Sudah Lulus (≥60) 🌱";
+      stEl.className = "kpi-status status-pass";
     } else {
-      stEl.textContent = "Di Bawah 60! ⚠️";
+      stEl.textContent = "Yuk Latih Lagi 🌸";
       stEl.className = "kpi-status status-fail";
     }
   }
 
   function renderDashboard() {
-    setKpiCard("kpiLesenVal", "kpiLesenStatus", state.scores.lesen, "Belum Tryout");
-    setKpiCard("kpiHoerenVal", "kpiHoerenStatus", state.scores.hoeren, "Modal Podcast");
-    setKpiCard("kpiSchreibenVal", "kpiSchreibenStatus", state.scores.schreiben, "Belum Latihan");
-    setKpiCard("kpiSprechenVal", "kpiSprechenStatus", state.scores.sprechen, "Prioritas Aktif!");
+    setKpiCard("kpiLesenVal", "kpiLesenStatus", state.scores.lesen, "Siap dicoba ✨", "status-warn");
+    setKpiCard("kpiHoerenVal", "kpiHoerenStatus", state.scores.hoeren, "Modal Podcast 🎧", "status-pass");
+    setKpiCard("kpiSchreibenVal", "kpiSchreibenStatus", state.scores.schreiben, "Siap dilatih ✨", "status-warn");
+    setKpiCard("kpiSprechenVal", "kpiSprechenStatus", state.scores.sprechen, "Fokus Utama 🌸", "status-warn");
 
-    // Overall roadmap task completion
     let totalTasks = 0;
     let doneTasks = 0;
     DATA.roadmap.forEach((d) => {
@@ -225,14 +242,13 @@
       });
     });
     const pct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
-    document.getElementById("overallProgressLabel").textContent = `${pct}% (${doneTasks}/${totalTasks} misi)`;
+    document.getElementById("overallProgressLabel").textContent = `${pct}% (${doneTasks}/${totalTasks} selesai)`;
     document.getElementById("overallProgressBar").style.width = `${pct}%`;
 
-    // Today's Focus
     const activeDay = getActiveRoadmapDay();
-    document.getElementById("todayFocusTitle").textContent = `🔥 ${activeDay.label}: ${activeDay.title}`;
+    document.getElementById("todayFocusTitle").textContent = `🌸 ${activeDay.label}: ${activeDay.title}`;
     document.getElementById("todayFocusGoal").textContent = activeDay.goal;
-    document.getElementById("todayKpiBanner").textContent = `🎯 ${activeDay.kpi}`;
+    document.getElementById("todayKpiBanner").textContent = `🌷 ${activeDay.kpi}`;
 
     const todayContainer = document.getElementById("todayTasksContainer");
     todayContainer.textContent = "";
@@ -254,6 +270,7 @@
     cb.addEventListener("change", () => {
       if (cb.checked) {
         state.completedTasks[task.id] = true;
+        showToast("Satu langkah selesai! Keren 💕");
       } else {
         delete state.completedTasks[task.id];
       }
@@ -304,7 +321,7 @@
       const btnGroup = document.createElement("div");
       btnGroup.className = "cando-levels";
 
-      const labels = ["Belum Bisa", "Masih Mikir", "Lancar B1 ✓"];
+      const labels = ["Belum Dicoba", "Mulai Bisa 🌱", "Sudah Lancar ✨"];
       labels.forEach((lbl, idx) => {
         const b = document.createElement("button");
         b.type = "button";
@@ -356,7 +373,7 @@
       const num = document.createElement("div");
       num.className = "day-num";
       num.textContent =
-        dayObj.label + (dayObj.day === activeDayNum ? " • HARI INI" : "");
+        dayObj.label + (dayObj.day === activeDayNum ? " • HARI INI 🌸" : "");
 
       const title = document.createElement("div");
       title.className = "day-title";
@@ -368,7 +385,7 @@
       const right = document.createElement("span");
       right.className =
         "kpi-status " + (doneCount === totalCount ? "status-pass" : "status-warn");
-      right.textContent = `${doneCount}/${totalCount}`;
+      right.textContent = doneCount === totalCount ? `${doneCount}/${totalCount} ✓` : `${doneCount}/${totalCount}`;
 
       header.appendChild(left);
       header.appendChild(right);
@@ -393,7 +410,7 @@
 
       const kpiBanner = document.createElement("div");
       kpiBanner.className = "kpi-target-banner";
-      kpiBanner.textContent = `🎯 ${dayObj.kpi}`;
+      kpiBanner.textContent = `🌷 ${dayObj.kpi}`;
 
       body.appendChild(goalP);
       body.appendChild(list);
@@ -423,7 +440,7 @@
 
     function render() {
       disp.textContent = formatTime(remaining);
-      disp.style.color = remaining <= 30 ? "var(--red)" : "";
+      disp.style.color = remaining <= 30 ? "var(--coral)" : "";
     }
 
     function stop() {
@@ -446,8 +463,8 @@
         render();
         if (remaining <= 0) {
           stop();
-          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
-          showToast("⏰ Waktu habis! Cek hasil latihan lo.");
+          if (navigator.vibrate) navigator.vibrate([180, 90, 180]);
+          showToast("⏰ Waktunya selesai! Kerja bagus 🌸");
         }
       }, 1000);
     });
@@ -492,7 +509,7 @@
     const item = DATA.sprechenTeil2[sp2Index];
     document.getElementById("sp2Title").textContent = item.title;
     document.getElementById("sp2Prompt").textContent = item.prompt;
-    document.getElementById("sp2Hints").textContent = "💡 Ide Pancingan: " + item.hints;
+    document.getElementById("sp2Hints").textContent = "💡 Ide Bantuan: " + item.hints;
   }
 
   document.getElementById("sp1NextBtn").addEventListener("click", () => {
@@ -526,7 +543,7 @@
     state.scores.sprechen = clamp(total, 0, 100);
     saveState();
     renderDashboard();
-    showToast(`🎙️ Indikator Sprechen diupdate: ${state.scores.sprechen}/100`);
+    showToast(`🌸 Indikator Sprechen tersimpan: ${state.scores.sprechen}/100`);
   });
 
   // SCHREIBEN MODULE
@@ -552,14 +569,13 @@
     document.getElementById("schWordCount").textContent = `${words} kata`;
 
     const badge = document.getElementById("schWordTarget");
-    badge.textContent = `Target: ${task.minWords}–${task.maxWords} kata`;
+    badge.textContent = `Target ideal: ${task.minWords}–${task.maxWords} kata`;
     if (words >= task.minWords && words <= task.maxWords + 15) {
       badge.className = "kpi-status status-pass";
-    } else if (words > 0 && words < task.minWords) {
-      badge.className = "kpi-status status-warn";
+      badge.textContent = `Pas di zona ideal (${words} kata) ✨`;
     } else if (words > task.maxWords + 15) {
       badge.className = "kpi-status status-warn";
-      badge.textContent = `Agak kepanjangan (${words} kata, rawan salah grammar)`;
+      badge.textContent = `Cukup panjang (${words} kata), cek grammar ya 🌸`;
     } else {
       badge.className = "kpi-status status-warn";
     }
@@ -567,8 +583,8 @@
 
   function renderSchreiben() {
     const task = getCurrentSchTask();
-    document.getElementById("schTitle").textContent = "✍️ " + task.title;
-    document.getElementById("schTimerLabel").textContent = `Target Waktu: ${task.timeMinutes} Menit`;
+    document.getElementById("schTitle").textContent = "💌 " + task.title;
+    document.getElementById("schTimerLabel").textContent = `Waktu Nyaman: ${task.timeMinutes} Menit`;
     schTimer.setDuration(task.timeMinutes * 60);
 
     document.getElementById("schSituation").textContent = task.situation;
@@ -618,24 +634,24 @@
     const task = getCurrentSchTask();
     const answer = document.getElementById("schEditor").value.trim();
     if (!answer) {
-      showToast("Ketik dulu jawaban Jerman lo sebelum disalin!");
+      showToast("Tulis dulu beberapa kalimat Jermanmu ya 🌸");
       return;
     }
     const promptText = [
-      `Tolong nilai latihan Goethe-Zertifikat B1 Schreiben gw ini pakai rubrik resmi Goethe (skor 0-100: Erfüllung, Kohärenz, Wortschatz, Strukturen) dan tunjukkan versi perbaikan kalimat B1-nya:`,
+      `Tolong bantu nilai latihan Goethe-Zertifikat B1 Schreiben ini dengan ramah pakai rubrik resmi Goethe (skor 0-100: Erfüllung, Kohärenz, Wortschatz, Strukturen) dan berikan saran perbaikan kalimat B1 yang alami:`,
       ``,
       `Soal (${task.title}): ${task.situation}`,
-      `Poin wajib: ${task.points.join(" | ")}`,
+      `Poin panduan: ${task.points.join(" | ")}`,
       ``,
-      `Jawaban gw (${countWords(answer)} kata):`,
+      `Tulisan saya (${countWords(answer)} kata):`,
       answer
     ].join("\n");
 
     try {
       await navigator.clipboard.writeText(promptText);
-      showToast("📋 Tersalin! Tinggal paste ke chat Antigravity.");
+      showToast("📋 Berhasil disalin! Tinggal tempel ke chat AI 💕");
     } catch (_) {
-      showToast("Gagal salin otomatis, silakan blok manual teksnya.");
+      showToast("Silakan salin teks secara manual ya.");
     }
   });
 
@@ -647,7 +663,7 @@
     state.scores.schreiben = clamp(total, 0, 100);
     saveState();
     renderDashboard();
-    showToast(`✍️ Indikator Schreiben diupdate: ${state.scores.schreiben}/100`);
+    showToast(`💌 Indikator Schreiben tersimpan: ${state.scores.schreiben}/100`);
   });
 
   // TOOLKIT: FLASHCARDS & TRYOUT CALCULATOR
@@ -669,7 +685,7 @@
 
       const id = document.createElement("div");
       id.className = "fc-id";
-      id.textContent = "🇮🇩 " + fc.id;
+      id.textContent = "🌸 " + fc.id;
 
       const ex = document.createElement("div");
       ex.className = "fc-example";
@@ -683,7 +699,7 @@
         const hint = document.createElement("div");
         hint.className = "subtext";
         hint.style.fontSize = "0.75rem";
-        hint.textContent = "👆 Ketuk kartu untuk lihat arti & contoh kalimat";
+        hint.textContent = "👆 Ketuk kartu untuk melihat arti & contoh kalimat";
         card.appendChild(hint);
         card.addEventListener("click", () => {
           card.classList.toggle("revealed");
@@ -698,7 +714,7 @@
 
   document.getElementById("quizModeToggle").addEventListener("click", (e) => {
     quizMode = !quizMode;
-    e.currentTarget.textContent = quizMode ? "👀 Tampilkan Semua" : "🙈 Mode Hafalan";
+    e.currentTarget.textContent = quizMode ? "👀 Tampilkan Semua" : "🙈 Mode Tebak Arti";
     renderFlashcards();
   });
 
@@ -746,14 +762,14 @@
 
     const lBanner = document.getElementById("trLesenSummary");
     lBanner.textContent = `Skor Lesen: ${lScore}/100 (${lSum}/30 benar) — ${
-      lScore >= 60 ? "LULUS ✅" : "BELUM LULUS (Butuh min. 18 benar) ⚠️"
+      lScore >= 60 ? "Sudah Lulus ✨" : "Target lulus minimal 18 benar 🌱"
     }`;
 
     const onePlayCorrect = hVals[1] + hVals[2];
     const hBanner = document.getElementById("trHoerenSummary");
     hBanner.textContent = `Skor Hören: ${hScore}/100 (${hSum}/30 benar) — ${
-      hScore >= 60 ? "LULUS ✅" : "BELUM LULUS (Butuh min. 18 benar) ⚠️"
-    } | Audio 1x Putar (Teil 2+3): ${onePlayCorrect}/12`;
+      hScore >= 60 ? "Sudah Lulus ✨" : "Target lulus minimal 18 benar 🌱"
+    } • Audio 1x Putar: ${onePlayCorrect}/12`;
 
     return { lVals, hVals, lScore, hScore };
   }
@@ -770,7 +786,7 @@
     state.scores.hoeren = res.hScore;
     saveState();
     renderDashboard();
-    showToast(`✅ Tersimpan! Lesen ${res.lScore}/100 • Hören ${res.hScore}/100`);
+    showToast(`💕 Skor tersimpan! Lesen ${res.lScore} • Hören ${res.hScore}`);
   });
 
   // Export & Import Backup
@@ -779,10 +795,10 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `goethe-b1-progress-${getTodayLocalISO()}.json`;
+    a.download = `goethe-b1-blossom-${getTodayLocalISO()}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast("⬇️ File backup berhasil diunduh!");
+    showToast("⬇️ Cadangan progres berhasil diunduh 🌸");
   });
 
   document.getElementById("importDataInput").addEventListener("change", (e) => {
@@ -799,18 +815,27 @@
         renderDashboard();
         renderRoadmap();
         renderSchreiben();
-        showToast("⬆️ Data backup berhasil dimuat!");
+        showToast("⬆️ Cadangan progres berhasil dimuat 💕");
       } catch (_) {
-        showToast("File backup tidak valid.");
+        showToast("File cadangan belum sesuai format.");
       }
     };
     reader.readAsText(file);
     e.target.value = "";
   });
 
-  // Register Service Worker if supported over HTTP/HTTPS
+  // Register Service Worker & auto-reload smoothly when new version activates
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!refreshing) {
+        refreshing = true;
+        window.location.reload();
+      }
+    });
+    navigator.serviceWorker.register("sw.js").then((reg) => {
+      reg.update().catch(() => {});
+    }).catch(() => {});
   }
 
   // Initial Boot

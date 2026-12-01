@@ -1,8 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <rect width="256" height="256" rx="56" fill="#0f172a"/>
-  <rect x="28" y="36" width="200" height="18" rx="9" fill="#111827"/>
-  <rect x="28" y="54" width="200" height="18" fill="#ef4444"/>
-  <rect x="28" y="72" width="200" height="18" rx="4" fill="#f59e0b"/>
-  <text x="128" y="176" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="88" fill="#f8fafc">B1</text>
-  <text x="128" y="216" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#f59e0b">GOETHE SPRINT</text>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd6e7"/>
+      <stop offset="55%" stop-color="#f9a8d4"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="60" fill="url(#bgGrad)"/>
+  <circle cx="196" cy="58" r="26" fill="#ffffff" fill-opacity="0.35"/>
+  <circle cx="52" cy="204" r="34" fill="#ffffff" fill-opacity="0.25"/>
+  <rect x="34" y="42" width="188" height="172" rx="38" fill="#fffafd" fill-opacity="0.92"/>
+  <text x="128" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="82" fill="#db4683">B1</text>
+  <text x="128" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="22" fill="#7d5a6b">BLOSSOM</text>
 </svg>
