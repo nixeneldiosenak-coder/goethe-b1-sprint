@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Goethe B1 Sprint — 12 Des</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="de-stripe"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-title">
+        <span>🇩🇪</span>
+        <span>Goethe B1 Sprint</span>
+      </div>
+      <div class="topbar-actions">
+        <span id="countdownBadge" class="badge-countdown">H-10 • 12 Des</span>
+        <button id="themeToggleBtn" class="icon-btn" type="button" title="Ganti Tema" aria-label="Ganti Tema">☀️</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- TAB 1: DASHBOARD & INDIKATOR -->
+      <section id="tab-dashboard" class="tab-panel active">
+        <div class="card hero-card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title" id="heroGreeting">Misi Sprint Ujian: 12 Desember</h2>
+              <p class="subtext" id="heroSubtext">Strategi re-aktivasi pasca-vakum 2 bulan (modal Hören podcast → aktif komunikatif).</p>
+            </div>
+          </div>
+          <div style="margin-top: 12px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700;">
+              <span>Progres Sprint Keseluruhan</span>
+              <span id="overallProgressLabel">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="overallProgressBar" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">📖 Lesen (Target ≥60)</div>
+              <div class="kpi-value" id="kpiLesenVal">—</div>
+              <span class="kpi-status status-warn" id="kpiLesenStatus">Belum diuji</span>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">🎧 Hören (Target ≥60)</div>
+              <div class="kpi-value" id="kpiHoerenVal">—</div>
+              <span class="kpi-status status-warn" id="kpiHoerenStatus">Modal Podcast</span>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">✍️ Schreiben (Target ≥60)</div>
+              <div class="kpi-value" id="kpiSchreibenVal">—</div>
+              <span class="kpi-status status-warn" id="kpiSchreibenStatus">Belum diuji</span>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">🎙️ Sprechen (Target ≥60)</div>
+              <div class="kpi-value" id="kpiSprechenVal">—</div>
+              <span class="kpi-status status-warn" id="kpiSprechenStatus">Prioritas Aktif!</span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <a href="https://www.goethe.de/ins/id/id/sta/jak/prf/gzb1/ueb.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="flex:1;">
+              🔗 Buka Soal Resmi Goethe
+            </a>
+            <button type="button" class="btn btn-primary" style="flex:1;" data-goto-tab="sprechen">
+              🎙️ Latihan Ngomong
+            </button>
+          </div>
+        </div>
+
+        <!-- Fokus Hari Ini -->
+        <div class="card">
+          <div class="section-header">
+            <h3 class="section-title" id="todayFocusTitle">🔥 Fokus Hari Ini</h3>
+            <button type="button" class="pill-btn" data-goto-tab="roadmap">Lihat Semua Hari →</button>
+          </div>
+          <p class="subtext" id="todayFocusGoal"></p>
+          <div id="todayTasksContainer" class="task-list"></div>
+          <div id="todayKpiBanner" class="kpi-target-banner"></div>
+        </div>
+
+        <!-- 12 Indikator Komunikatif (Kann-Beschreibungen B1) -->
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h3 class="section-title">🎯 Indikator Komunikatif B1 (Can-Do)</h3>
+              <p class="subtext">Ukur jujur tanpa lihat kamus/catatan. Target: minimal 80% hijau sebelum 12 Des.</p>
+            </div>
+            <span id="candoScoreBadge" class="badge-countdown">0% Siap</span>
+          </div>
+          <div class="progress-track" style="margin-bottom: 12px;">
+            <div id="candoProgressBar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+          <div id="candoListContainer"></div>
+        </div>
+
+        <!-- Backup / Sinkronisasi Antar Perangkat -->
+        <div class="card">
+          <h3 class="section-title">💾 Cadangkan / Pindah Data Progress</h3>
+          <p class="subtext">Data tersimpan otomatis di browser HP ini. Gunakan tombol di bawah jika mau backup atau pindah perangkat.</p>
+          <div class="btn-row">
+            <button id="exportDataBtn" type="button" class="btn btn-secondary" style="flex:1;">⬇️ Simpan Backup</button>
+            <label class="btn btn-secondary" style="flex:1; margin:0;">
+              ⬆️ Muat Backup
+              <input id="importDataInput" type="file" accept="application/json" style="display:none;" />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ROADMAP SPRINT H-10 -->
+      <section id="tab-roadmap" class="tab-panel">
+        <div class="card">
+          <h2 class="section-title">🗓️ Roadmap Sprint 2 – 12 Desember</h2>
+          <p class="subtext">Dirancang khusus karena telinga lo sudah terbiasa dengar podcast Jerman, jadi fokus kita adalah <strong>mengubah kosakata pasif jadi kalimat aktif (Sprechen & Schreiben)</strong> + taktik waktu ujian.</p>
+        </div>
+        <div id="roadmapListContainer"></div>
+      </section>
+
+      <!-- TAB 3: SPRECHEN SIMULATOR -->
+      <section id="tab-sprechen" class="tab-panel">
+        <div class="pill-tabs">
+          <button type="button" class="pill-btn active" data-sprechen-mode="teil1">Teil 1: Merencanakan (28 Poin)</button>
+          <button type="button" class="pill-btn" data-sprechen-mode="teil2">Teil 2 & 3: Presentasi 5 Slide (72 Poin)</button>
+        </div>
+
+        <!-- Sprechen Teil 1 -->
+        <div id="sprechenTeil1Panel" class="card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">🤝 Teil 1: Gemeinsam etwas planen</h2>
+              <p class="subtext">Rekam suara lo di HP (Voice Memos/WA) sambil ngomong merespons 4 poin ini dalam 3,5 menit!</p>
+            </div>
+          </div>
+
+          <div class="timer-box">
+            <div>
+              <div class="kpi-label">Timer Simulasi</div>
+              <div id="spTimer1Display" class="timer-digits">03:30</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button id="spTimer1Start" type="button" class="btn btn-primary">▶ Mulai</button>
+              <button id="spTimer1Reset" type="button" class="btn btn-secondary">↺</button>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong id="sp1Title" style="font-size:0.95rem;"></strong>
+              <button id="sp1NextBtn" type="button" class="pill-btn">🎲 Ganti Soal</button>
+            </div>
+            <p id="sp1Situation" style="font-size:0.88rem; margin:8px 0;"></p>
+            <div style="font-size:0.8rem; font-weight:700; color:var(--accent);">4 Poin yang Wajib Dibahas & Disepakati:</div>
+            <ul id="sp1Points" class="guide-points"></ul>
+          </div>
+
+          <details style="margin: 12px 0;">
+            <summary style="cursor:pointer; font-weight:700; font-size:0.88rem; color:var(--accent);">💡 Buka Contekan Kalimat (Redemittel Teil 1)</summary>
+            <div style="margin-top:8px; font-size:0.85rem;">
+              <div class="slide-step">
+                <div class="slide-step-title">1. Membuka Percakapan</div>
+                <div class="slide-step-phrase">„Hallo! Weißt du schon, dass ...? Wir sollten zusammen planen, wie wir das organisieren.“</div>
+              </div>
+              <div class="slide-step">
+                <div class="slide-step-title">2. Mengajukan Usul (Konjunktiv II = Nilai Plus B1!)</div>
+                <div class="slide-step-phrase">„Ich schlage vor, dass wir ...“ / „Wie wäre es, wenn wir am Samstag ... würden?“ / „Könnten wir vielleicht ...?“</div>
+              </div>
+              <div class="slide-step">
+                <div class="slide-step-title">3. Setuju / Menolak Sopan + Alasan</div>
+                <div class="slide-step-phrase">„Das ist eine super Idee!“ / „Das klingt gut, aber am Samstag habe ich leider keine Zeit, weil ... Passt es dir am Sonntag?“</div>
+              </div>
+              <div class="slide-step">
+                <div class="slide-step-title">4. Menyimpulkan Kesepakatan</div>
+                <div class="slide-step-phrase">„Super, dann machen wir das so! Ich kümmere mich um ..., und du machst ... Bis dann!“</div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Sprechen Teil 2 & 3 -->
+        <div id="sprechenTeil2Panel" class="card" style="display:none;">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">📊 Teil 2: Ein Thema präsentieren</h2>
+              <p class="subtext">Wajib ikuti urutan 5 Slide resmi Goethe selama 3–4 menit tanpa baca teks penuh.</p>
+            </div>
+          </div>
+
+          <div class="timer-box">
+            <div>
+              <div class="kpi-label">Timer Presentasi</div>
+              <div id="spTimer2Display" class="timer-digits">03:30</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button id="spTimer2Start" type="button" class="btn btn-primary">▶ Mulai</button>
+              <button id="spTimer2Reset" type="button" class="btn btn-secondary">↺</button>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong id="sp2Title" style="font-size:0.96rem;"></strong>
+              <button id="sp2NextBtn" type="button" class="pill-btn">🎲 Ganti Topik</button>
+            </div>
+            <p id="sp2Prompt" style="font-size:0.86rem; margin:8px 0;"></p>
+            <div id="sp2Hints" style="font-size:0.82rem; color:var(--text-muted);"></div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div style="font-weight:700; font-size:0.88rem; margin-bottom:8px;">Kerangka Wajib 5 Slide Goethe B1:</div>
+            <div class="slide-step">
+              <div class="slide-step-title">Folie 1: Einleitung (Pembuka)</div>
+              <div class="slide-step-phrase">„Heute möchte ich über das Thema ‚...‘ sprechen. Meine Präsentation besteht aus vier Teilen: Zuerst erzähle ich von meinen persönlichen Erfahrungen, dann beschreibe ich die Situation in Indonesien, danach nenne ich Vor- und Nachteile und zum Schluss sage ich meine Meinung.“</div>
+            </div>
+            <div class="slide-step">
+              <div class="slide-step-title">Folie 2: Persönliche Erfahrung (Pengalaman Lo)</div>
+              <div class="slide-step-phrase">„Aus meiner eigenen Erfahrung kann ich sagen, dass ich ... Als ich ..., habe ich oft ...“</div>
+            </div>
+            <div class="slide-step">
+              <div class="slide-step-title">Folie 3: Situation im Heimatland (Di Indonesia)</div>
+              <div class="slide-step-phrase">„In meinem Heimatland Indonesien spielt dieses Thema eine große Rolle. Die meisten Menschen bei uns ..., weil ...“</div>
+            </div>
+            <div class="slide-step">
+              <div class="slide-step-title">Folie 4: Vor- und Nachteile + Meinung (Pro-Kontra & Opini)</div>
+              <div class="slide-step-phrase">„Ein großer Vorteil ist, dass ... Einerseits ..., andererseits gibt es auch Nachteile, zum Beispiel ... Meiner Meinung nach überwiegen aber die Vorteile, deshalb finde ich ...“</div>
+            </div>
+            <div class="slide-step">
+              <div class="slide-step-title">Folie 5: Abschluss & Dank (Penutup + Teil 3 Q&A)</div>
+              <div class="slide-step-phrase">„Damit komme ich zum Ende meiner Präsentation. Vielen Dank für Ihre Aufmerksamkeit! Haben Sie noch Fragen?“</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Self-Evaluation Rubric Sprechen -->
+        <div class="card">
+          <h3 class="section-title">📏 Cek Indikator Sprechen Habis Latihan</h3>
+          <p class="subtext">Centang jujur dari hasil rekaman suara barusan untuk mengupdate skor indikator Sprechen lo:</p>
+          <div class="task-list" id="sprechenRubricList">
+            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Semua poin panduan / 5 slide terjawab lengkap tanpa terlewat (Erfüllung)</span></label>
+            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Bicara cukup mengalir, tidak diam beku &gt; 5 detik, pakai kata sambung weil/obwohl/deshalb (Kohärenz)</span></label>
+            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Pakai minimal 3 Redemittel B1 & Konjunktiv II seperti könnten/würden/sollten (Wortschatz & Struktur)</span></label>
+            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Intonasi & pelafalan jelas dimengerti meski masih ada salah artikel der/die/das sedikit (Aussprache)</span></label>
+          </div>
+          <div class="btn-row">
+            <button id="saveSprechenScoreBtn" type="button" class="btn btn-success btn-block">✅ Simpan ke Indikator Sprechen</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SCHREIBEN WORKBENCH -->
+      <section id="tab-schreiben" class="tab-panel">
+        <div class="pill-tabs">
+          <button type="button" class="pill-btn active" data-schreiben-part="aufgabe1">Aufgabe 1: Email Teman (40p)</button>
+          <button type="button" class="pill-btn" data-schreiben-part="aufgabe2">Aufgabe 2: Opini Forum (40p)</button>
+          <button type="button" class="pill-btn" data-schreiben-part="aufgabe3">Aufgabe 3: Pesan Formal (20p)</button>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title" id="schTitle">✍️ Aufgabe 1: Informelle E-Mail</h2>
+            <button id="schNextBtn" type="button" class="pill-btn">🎲 Soal Lain</button>
+          </div>
+
+          <div class="timer-box">
+            <div>
+              <div class="kpi-label" id="schTimerLabel">Target Waktu: 20 Menit</div>
+              <div id="schTimerDisplay" class="timer-digits">20:00</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button id="schTimerStart" type="button" class="btn btn-primary">▶ Mulai</button>
+              <button id="schTimerReset" type="button" class="btn btn-secondary">↺</button>
+            </div>
+          </div>
+
+          <div class="prompt-box">
+            <p id="schSituation" style="font-size:0.88rem; margin:0 0 8px;"></p>
+            <ul id="schPoints" class="guide-points"></ul>
+          </div>
+
+          <textarea id="schEditor" class="editor" placeholder="Ketik jawaban bahasa Jerman lo di sini tanpa bantuan translator..."></textarea>
+          <div class="word-bar">
+            <span id="schWordCount" style="font-weight:700;">0 kata</span>
+            <span id="schWordTarget" class="kpi-status status-warn">Target: 80–95 kata</span>
+          </div>
+
+          <div class="btn-row">
+            <button id="copyForAiBtn" type="button" class="btn btn-primary" style="flex:1;">📋 Salin buat Dinilai AI</button>
+            <button id="clearEditorBtn" type="button" class="btn btn-secondary">🗑️ Bersihkan</button>
+          </div>
+          <p class="subtext" style="margin-top:8px;">Tips: Klik <strong>Salin buat Dinilai AI</strong> lalu paste langsung ke chat Antigravity biar tulisan lo dikoreksi pakai rubrik skor resmi 0–100!</p>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">📏 Rubrik Mandiri Schreiben Goethe B1</h3>
+          <p class="subtext">Cek sendiri kualitas tulisan lo sebelum dikirim:</p>
+          <div class="task-list">
+            <label class="task-item"><input type="checkbox" class="sch-rubric-cb" value="25" /> <span class="task-text">Semua poin soal (3 poin) terjawab jelas + sapaan & salam penutup sesuai (du vs Sie)</span></label>
+            <label class="task-item"><input type="checkbox" class="sch-rubric-cb" value="25" /> <span class="task-text">Jumlah kata pas di zona aman (tidak kurang dari 70 kata untuk T1/T2, atau 35 kata untuk T3)</span></label>
+            <label class="task-item"><input type="checkbox" class="sch-rubric-cb" value="25" /> <span class="task-text">Pakai minimal 3 konektor B1 (weil, obwohl, deshalb, damit, trotzdem) dengan posisi kata kerja benar di ujung</span></label>
+            <label class="task-item"><input type="checkbox" class="sch-rubric-cb" value="25" /> <span class="task-text">Sudah cek huruf kapital kata benda (Nomen) & konjugasi kata kerja</span></label>
+          </div>
+          <div class="btn-row">
+            <button id="saveSchreibenScoreBtn" type="button" class="btn btn-success btn-block">✅ Update Skor Indikator Schreiben</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: TOOLKIT (REDEMITTEL + TRYOUT KALKULATOR) -->
+      <section id="tab-toolkit" class="tab-panel">
+        <div class="pill-tabs">
+          <button type="button" class="pill-btn active" data-toolkit-sub="redemittel">🧠 Flashcard Redemittel B1</button>
+          <button type="button" class="pill-btn" data-toolkit-sub="tryout">🧮 Kalkulator Skor Tryout</button>
+        </div>
+
+        <!-- Sub-panel Redemittel -->
+        <div id="toolkitRedemittelPanel">
+          <div class="card">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">⚡ Bank Kalimat Aktif (Redemittel)</h2>
+                <p class="subtext">Senjata tercepat buat ngubah kosakata pasif podcast jadi omongan B1 luwes.</p>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
+              <select id="fcCategorySelect" style="flex:1; padding:9px; border-radius:8px; background:var(--bg-soft); color:var(--text); border:1px solid var(--border); font-weight:600;">
+                <option value="all">Semua Kategori</option>
+                <option value="konnektoren">Konektor Wajib B1 (Pendongkrak Nilai)</option>
+                <option value="sprechen1">Sprechen Teil 1 (Diskusi & Kompromi)</option>
+                <option value="sprechen2">Sprechen Teil 2 (Presentasi & Opini)</option>
+                <option value="schreiben">Schreiben (Email Santai & Surat Formal)</option>
+              </select>
+              <button id="quizModeToggle" type="button" class="btn btn-secondary">🙈 Mode Hafalan</button>
+            </div>
+          </div>
+          <div id="flashcardContainer"></div>
+        </div>
+
+        <!-- Sub-panel Tryout Calculator -->
+        <div id="toolkitTryoutPanel" style="display:none;">
+          <div class="card">
+            <h2 class="section-title">🧮 Kalkulator Skor Soal Resmi Goethe</h2>
+            <p class="subtext">Masukkan jumlah jawaban benar dari paket latihan di <a href="https://www.goethe.de/ins/id/id/sta/jak/prf/gzb1/ueb.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">link resmi Goethe B1 Dewasa</a> untuk melihat konversi skor (lulus ≥ 60/100) & bagian mana yang bocor.</p>
+
+            <h3 class="section-title" style="margin-top:16px; color:var(--accent);">📖 Modul Lesen (Total 30 Soal)</h3>
+            <div class="input-row">
+              <span>Teil 1 — Blog/Email (Richtig/Falsch, maks 6)</span>
+              <input type="number" id="trLesen1" class="num-input" min="0" max="6" value="0" />
+            </div>
+            <div class="input-row">
+              <span>Teil 2 — Artikel Koran (a/b/c, maks 6)</span>
+              <input type="number" id="trLesen2" class="num-input" min="0" max="6" value="0" />
+            </div>
+            <div class="input-row">
+              <span>Teil 3 — Iklan Anzeigen (maks 7)</span>
+              <input type="number" id="trLesen3" class="num-input" min="0" max="7" value="0" />
+            </div>
+            <div class="input-row">
+              <span>Teil 4 — Opini Pembaca Ja/Nein (maks 7)</span>
+              <input type="number" id="trLesen4" class="num-input" min="0" max="7" value="0" />
+            </div>
+            <div class="input-row">
+              <span>Teil 5 — Aturan / Hausordnung (maks 4)</span>
+              <input type="number" id="trLesen5" class="num-input" min="0" max="4" value="0" />
+            </div>
+            <div id="trLesenSummary" class="kpi-target-banner" style="margin-top:10px;">Skor Lesen: 0 / 100 (0/30 benar)</div>
+
+            <h3 class="section-title" style="margin-top:20px; color:var(--accent);">🎧 Modul Hören (Total 30 Soal)</h3>
+            <div class="input-row">
+              <span>Teil 1 — 5 Pesan Pendek 2x putar (maks 10)</span>
+              <input type="number" id="trHoeren1" class="num-input" min="0" max="10" value="0" />
+            </div>
+            <div class="input-row">
+              <span>Teil 2 — Monolog Tur 1x putar! (maks 5)</span>
+              <input type="number" id="trHoeren2" class="num-input" min="0" max="5" value="0" />
+            </div>
+            <div class="input-row">
+              <span>Teil 3 — Dialog Santai 1x putar! (maks 7)</span>
+              <input type="number" id="trHoeren3" class="num-input" min="0" max="7" value="0" />
+            </div>
+            <div class="input-row">
+              <span>Teil 4 — Diskusi Radio 2x putar (maks 8)</span>
+              <input type="number" id="trHoeren4" class="num-input" min="0" max="8" value="0" />
+            </div>
+            <div id="trHoerenSummary" class="kpi-target-banner" style="margin-top:10px;">Skor Hören: 0 / 100 (0/30 benar)</div>
+
+            <div class="btn-row">
+              <button id="saveTryoutBtn" type="button" class="btn btn-primary btn-block">💾 Simpan Skor Lesen & Hören ke Dashboard</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Navigasi Utama">
+      <div class="bottom-nav-inner">
+        <button type="button" class="nav-item active" data-tab="dashboard">
+          <span class="nav-icon">📊</span>
+          <span>Indikator</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="roadmap">
+          <span class="nav-icon">🗓️</span>
+          <span>H-10 Plan</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="sprechen">
+          <span class="nav-icon">🎙️</span>
+          <span>Sprechen</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="schreiben">
+          <span class="nav-icon">✍️</span>
+          <span>Schreiben</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="toolkit">
+          <span class="nav-icon">🧠</span>
+          <span>Toolkit</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <div id="toastMsg" class="toast" role="status" aria-live="polite">Tersimpan!</div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
