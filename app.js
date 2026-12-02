@@ -186,24 +186,167 @@
     showToast._tid = setTimeout(() => el.classList.remove("show"), 2600);
   }
 
-  // German Text-to-Speech Helper (de-DE)
-  function speakGerman(text) {
-    if (!("speechSynthesis" in window)) {
-      showToast("Browser ini belum mendukung suara otomatis.");
-      return;
-    }
-    window.speechSynthesis.cancel();
-    const cleanText = String(text || "")
+  // =========================================================================
+  // BULLETPROOF GERMAN VOICE ENGINE (Cloud MP3 Audio + Safe iOS Fallback)
+  // Works on Windows (even without German OS voice pack) AND iPad (even in Silent Mode!)
+  // =========================================================================
+  const ttsAudioEl = document.createElement("audio");
+  ttsAudioEl.id = "globalGermanTtsAudio";
+  ttsAudioEl.preload = "auto";
+  ttsAudioEl.playsInline = true;
+  ttsAudioEl.setAttribute("playsinline", "");
+  ttsAudioEl.referrerPolicy = "no-referrer";
+  ttsAudioEl.style.display = "none";
+  document.body.appendChild(ttsAudioEl);
+
+  let ttsSessionId = 0;
+
+  // Unlock HTML5 Audio on first user touch/click for iPadOS Safari autoplay after async AI calls
+  let audioUnlocked = false;
+  function unlockHtml5AudioOnce() {
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    try {
+      // Tiny silent WAV data URI to bless ttsAudioEl within a user gesture
+      ttsAudioEl.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+      const p = ttsAudioEl.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          ttsAudioEl.pause();
+          ttsAudioEl.currentTime = 0;
+        }).catch(() => {});
+      }
+    } catch (_) {}
+  }
+  document.addEventListener("touchstart", unlockHtml5AudioOnce, { once: true, passive: true });
+  document.addEventListener("click", unlockHtml5AudioOnce, { once: true, passive: true });
+
+  function splitIntoTtsChunks(rawText, maxLen) {
+    const cleaned = String(rawText || "")
       .replace(/\(\+.*?\)/g, "")
-      .replace(/\/.*$/g, "")
+      .replace(/[„“”"]/g, "")
+      .replace(/\s+/g, " ")
       .trim();
-    const utter = new SpeechSynthesisUtterance(cleanText);
-    utter.lang = "de-DE";
-    utter.rate = 0.92;
-    const voices = window.speechSynthesis.getVoices();
-    const deVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("de"));
-    if (deVoice) utter.voice = deVoice;
-    window.speechSynthesis.speak(utter);
+    if (!cleaned) return [];
+    if (cleaned.length <= maxLen) return [cleaned];
+
+    const sentences = cleaned.match(/[^.!?;,:]+[.!?;,:]?/g) || [cleaned];
+    const chunks = [];
+    let current = "";
+
+    sentences.forEach((part) => {
+      const s = part.trim();
+      if (!s) return;
+      if ((current + " " + s).trim().length <= maxLen) {
+        current = (current + " " + s).trim();
+      } else {
+        if (current) chunks.push(current);
+        if (s.length <= maxLen) {
+          current = s;
+        } else {
+          // Hard split very long clause by words
+          const words = s.split(" ");
+          let wBuf = "";
+          words.forEach((w) => {
+            if ((wBuf + " " + w).trim().length <= maxLen) {
+              wBuf = (wBuf + " " + w).trim();
+            } else {
+              if (wBuf) chunks.push(wBuf);
+              wBuf = w;
+            }
+          });
+          current = wBuf;
+        }
+      }
+    });
+    if (current) chunks.push(current);
+    return chunks;
+  }
+
+  function stopAllGermanSpeech() {
+    ttsSessionId++;
+    try {
+      ttsAudioEl.pause();
+      ttsAudioEl.removeAttribute("src");
+    } catch (_) {}
+    if ("speechSynthesis" in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function playSingleChunkMp3(chunkText, rate, mySession) {
+    return new Promise((resolve, reject) => {
+      if (mySession !== ttsSessionId) {
+        resolve(false);
+        return;
+      }
+      const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=de&q=${encodeURIComponent(chunkText)}`;
+      ttsAudioEl.onended = () => resolve(true);
+      ttsAudioEl.onerror = () => reject(new Error("MP3_TTS_FAILED"));
+      ttsAudioEl.src = url;
+      ttsAudioEl.playbackRate = rate || 0.96;
+      const playPromise = ttsAudioEl.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch((err) => reject(err));
+      }
+    });
+  }
+
+  function fallbackWebSpeechAsync(text, rate, pitch, mySession) {
+    return new Promise((resolve) => {
+      if (mySession !== ttsSessionId || !("speechSynthesis" in window)) {
+        resolve();
+        return;
+      }
+      const runSpeak = () => {
+        if (mySession !== ttsSessionId) {
+          resolve();
+          return;
+        }
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "de-DE";
+        utter.rate = rate || 0.92;
+        if (pitch) utter.pitch = pitch;
+        const voices = window.speechSynthesis.getVoices();
+        const deVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("de"));
+        if (deVoice) utter.voice = deVoice;
+        utter.onend = () => resolve();
+        utter.onerror = () => resolve();
+        window.speechSynthesis.speak(utter);
+      };
+
+      // Avoid synchronous cancel+speak bug on iOS Safari WebKit!
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+        window.speechSynthesis.cancel();
+        setTimeout(runSpeak, 90);
+      } else {
+        runSpeak();
+      }
+    });
+  }
+
+  async function speakGermanAsync(text, opts) {
+    const options = opts || {};
+    stopAllGermanSpeech();
+    const mySession = ttsSessionId;
+    const chunks = splitIntoTtsChunks(text, 165);
+    if (chunks.length === 0) return;
+
+    const rate = options.rate || 0.96;
+    try {
+      for (let i = 0; i < chunks.length; i++) {
+        if (mySession !== ttsSessionId) return;
+        await playSingleChunkMp3(chunks[i], rate, mySession);
+      }
+    } catch (_) {
+      // Offline or blocked: fall back to WebKit-safe speechSynthesis
+      const cleanFull = chunks.join(" ");
+      await fallbackWebSpeechAsync(cleanFull, rate, options.pitch || 1.0, mySession);
+    }
+  }
+
+  function speakGerman(text) {
+    speakGermanAsync(text, { rate: 0.96 });
   }
 
   // =========================================================================
@@ -1610,39 +1753,21 @@
   function stopHoerenAudio() {
     hoerenStopRequested = true;
     isHoerenPlaying = false;
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
+    stopAllGermanSpeech();
     const playBtn = document.getElementById("hoerenPlayBtn");
     if (playBtn) playBtn.textContent = "▶ Putar Audio";
     const st = document.getElementById("hoerenSpeakerStatus");
-    if (st) st.textContent = "Audio dihentikan.";
+    if (st) st.textContent = "Audio siap diputar.";
   }
 
-  function speakSegmentAsync(seg) {
-    return new Promise((resolve) => {
-      if (hoerenStopRequested || !("speechSynthesis" in window)) {
-        resolve();
-        return;
-      }
-      const utter = new SpeechSynthesisUtterance(seg.text);
-      utter.lang = "de-DE";
-      utter.rate = 0.94;
-      utter.pitch = seg.gender === "male" ? 0.86 : 1.08;
-
-      const voices = window.speechSynthesis.getVoices().filter(
-        (v) => v.lang && v.lang.toLowerCase().startsWith("de")
-      );
-      if (voices.length > 1) {
-        utter.voice = seg.gender === "male" ? voices[voices.length - 1] : voices[0];
-      } else if (voices.length === 1) {
-        utter.voice = voices[0];
-      }
-
-      utter.onend = () => setTimeout(resolve, 450);
-      utter.onerror = () => resolve();
-      window.speechSynthesis.speak(utter);
-    });
+  async function speakSegmentAsync(seg) {
+    if (hoerenStopRequested) return;
+    const rate = seg.gender === "male" ? 0.92 : 0.98;
+    const pitch = seg.gender === "male" ? 0.86 : 1.08;
+    await speakGermanAsync(seg.text, { rate, pitch });
+    if (!hoerenStopRequested) {
+      await new Promise((r) => setTimeout(r, 420));
+    }
   }
 
   async function playHoerenExamSequence() {
@@ -2170,7 +2295,7 @@
     }
 
     try {
-      window.speechSynthesis && window.speechSynthesis.cancel();
+      stopAllGermanSpeech();
       rpRecStream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const mimeCandidates = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus"];
       const supportedMime = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || "";

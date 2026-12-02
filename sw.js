@@ -1,12 +1,12 @@
-const CACHE_NAME = "goethe-b1-blossom-v9";
+const CACHE_NAME = "goethe-b1-blossom-v10";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=9",
-  "./data.js?v=9",
-  "./practice.js?v=9",
-  "./app.js?v=9",
-  "./manifest.json?v=9",
+  "./styles.css?v=10",
+  "./data.js?v=10",
+  "./practice.js?v=10",
+  "./app.js?v=10",
+  "./manifest.json?v=10",
   "./apple-touch-icon.png",
   "./icon.svg"
 ];
@@ -27,9 +27,10 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// Network-first so design updates arrive immediately, falling back to cache when offline
+// Network-first for same-origin app shell only (never intercept external audio/API streams!)
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  if (!event.request.url.startsWith(self.location.origin)) return;
   event.respondWith(
     fetch(event.request)
       .then((res) => {
