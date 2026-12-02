@@ -1880,7 +1880,375 @@
 
   document.getElementById("sp1NextBtn").addEventListener("click", () => {
     sp1Index = (sp1Index + 1) % DATA.sprechenTeil1.length;
+    resetRoleplaySession();
     renderSprechen1();
+  });
+
+  // =========================================================================
+  // MIA VIRTUAL DIALOGUE PARTNER (PAIR ROLEPLAY FOR SOLO LEARNERS!)
+  // =========================================================================
+  let rpHistory = []; // { role: "mia" | "user", de: string, id?: string, tip?: string }
+  let rpTurnCount = 0;
+  let rpRecorder = null;
+  let rpRecStream = null;
+  let rpRecChunks = [];
+
+  const rpChatLog = document.getElementById("rpChatLog");
+  const rpTurnBadge = document.getElementById("rpTurnBadge");
+  const rpStartBtn = document.getElementById("rpStartBtn");
+  const rpMicReplyBtn = document.getElementById("rpMicReplyBtn");
+  const rpFinishGradeBtn = document.getElementById("rpFinishGradeBtn");
+  const rpResetBtn = document.getElementById("rpResetBtn");
+  const rpTextFallbackWrap = document.getElementById("rpTextFallbackWrap");
+  const rpTextReplyInput = document.getElementById("rpTextReplyInput");
+  const rpResultBox = document.getElementById("rpResultBox");
+
+  function stopRpStream() {
+    if (rpRecStream) {
+      rpRecStream.getTracks().forEach((t) => t.stop());
+      rpRecStream = null;
+    }
+  }
+
+  function resetRoleplaySession() {
+    if (rpRecorder && rpRecorder.state === "recording") {
+      rpRecorder.stop();
+    }
+    stopRpStream();
+    rpHistory = [];
+    rpTurnCount = 0;
+    rpChatLog.textContent = "";
+    rpChatLog.style.display = "none";
+    rpResultBox.textContent = "";
+    rpTurnBadge.textContent = "Siap Dialog";
+    rpStartBtn.style.display = "inline-flex";
+    rpMicReplyBtn.style.display = "none";
+    rpMicReplyBtn.textContent = "🎙️ Bicara Balas Mia";
+    rpMicReplyBtn.disabled = false;
+    rpFinishGradeBtn.style.display = "none";
+    rpResetBtn.style.display = "none";
+    rpTextFallbackWrap.style.display = "none";
+  }
+
+  function appendRoleplayBubble(msg) {
+    rpChatLog.style.display = "flex";
+    const bubble = document.createElement("div");
+    bubble.className = "rp-bubble " + (msg.role === "mia" ? "partner" : "user");
+
+    const head = document.createElement("div");
+    head.className = "rp-speaker";
+    const nameSpan = document.createElement("span");
+    nameSpan.textContent = msg.role === "mia" ? "👩‍💼 Mia (Partner Ujian)" : "🌸 Poula (Kamu)";
+    head.appendChild(nameSpan);
+
+    const playBtn = document.createElement("button");
+    playBtn.type = "button";
+    playBtn.className = "tts-btn";
+    playBtn.style.padding = "2px 7px";
+    playBtn.style.fontSize = "0.74rem";
+    playBtn.textContent = "🔊 Putar";
+    playBtn.addEventListener("click", () => speakGerman(msg.de));
+    head.appendChild(playBtn);
+
+    bubble.appendChild(head);
+
+    const textDiv = document.createElement("div");
+    renderInteractiveGermanText(textDiv, msg.de);
+    bubble.appendChild(textDiv);
+
+    if (msg.id && msg.role === "mia") {
+      const det = document.createElement("details");
+      det.style.marginTop = "5px";
+      const sum = document.createElement("summary");
+      sum.style.cursor = "pointer";
+      sum.style.fontSize = "0.75rem";
+      sum.style.color = "var(--text-muted)";
+      sum.textContent = "🇮🇩 Intip arti ucapan Mia";
+      const idBody = document.createElement("div");
+      idBody.style.fontSize = "0.77rem";
+      idBody.style.color = "var(--text-muted)";
+      idBody.style.marginTop = "2px";
+      idBody.textContent = msg.id;
+      det.appendChild(sum);
+      det.appendChild(idBody);
+      bubble.appendChild(det);
+    }
+
+    if (msg.tip && msg.role === "user") {
+      const tipBox = document.createElement("div");
+      tipBox.className = "rp-mini-tip";
+      tipBox.textContent = "💡 Catatan Kilat: " + msg.tip;
+      bubble.appendChild(tipBox);
+    }
+
+    rpChatLog.appendChild(bubble);
+    rpChatLog.scrollTop = rpChatLog.scrollHeight;
+  }
+
+  function startRoleplayWithMia() {
+    resetRoleplaySession();
+    const item = DATA.sprechenTeil1[sp1Index];
+    const openingDe = `Hallo Poula! Wir müssen ja zusammen planen: ${item.title}. Wollen wir kurz überlegen, wie wir das machen? ${item.points[0]} Was schlägst du vor?`;
+    const openingId = `Halo Poula! Kita perlu merencanakan bersama: ${item.title}. Yuk kita pikirkan bagaimana mengaturnya. ${item.points[0]} Apa usulanmu?`;
+
+    const firstMsg = { role: "mia", de: openingDe, id: openingId };
+    rpHistory.push(firstMsg);
+    appendRoleplayBubble(firstMsg);
+    speakGerman(openingDe);
+
+    rpStartBtn.style.display = "none";
+    rpMicReplyBtn.style.display = "inline-flex";
+    rpFinishGradeBtn.style.display = "inline-flex";
+    rpResetBtn.style.display = "inline-flex";
+    rpTextFallbackWrap.style.display = "block";
+    rpTurnBadge.textContent = "Giliran 1 / 4";
+  }
+
+  async function requestMiaNextTurn({ userText, audioBase64, audioMimeType }) {
+    const item = DATA.sprechenTeil1[sp1Index];
+    const apiKey = getLocalAiKey();
+
+    // Guided fallback if user hasn't activated AI key yet
+    if (!apiKey) {
+      const nextPtIdx = Math.min(rpTurnCount + 1, item.points.length - 1);
+      const isLast = rpTurnCount + 1 >= item.points.length;
+      const fallbackDe = isLast
+        ? "Super, damit bin ich total einverstanden! Dann machen wir das genau so. Ich freue mich schon darauf!"
+        : `Das klingt nach einer guten Idee! Lass uns noch den nächsten Punkt besprechen: ${item.points[nextPtIdx]} Wie wäre dein Vorschlag dazu?`;
+      return {
+        userTranscript: userText || "(Rekaman suara tersimpan — aktifkan tombol ✨ AI di atas agar Mia bisa mendengar detail kata-katamu!)",
+        quickTip: "Aktifkan tombol ✨ AI di pojok kanan atas untuk mendapatkan koreksi langsung setiap giliran 🌸",
+        miaReplyDe: fallbackDe,
+        miaReplyId: isLast
+          ? "Bagus sekali, aku sangat setuju! Kalau begitu kita jalankan persis seperti itu ya."
+          : `Kedengarannya ide bagus! Yuk bahas poin berikutnya: ${item.points[nextPtIdx]} Bagaimana usulanmu?`
+      };
+    }
+
+    const historyTranscript = rpHistory
+      .map((h) => `${h.role === "mia" ? "Mia" : "Poula"}: ${h.de}`)
+      .join("\n");
+
+    const sys = [
+      "Anda berperan sebagai Mia, teman pasangan ujian Goethe-Zertifikat B1 Sprechen Teil 1 (Gemeinsam etwas planen) yang ramah dan alami.",
+      `Topik diskusi: ${item.title} — ${item.situation}`,
+      `4 Poin yang harus disepakati bersama: ${item.points.map((p, i) => `${i + 1}) ${p}`).join(" | ")}`,
+      `Saat ini giliran ke-${rpTurnCount + 1} dari sekitar 4 giliran.`,
+      "Tugas Anda:",
+      "1. Jika input berupa audio, transkripsikan persis kalimat bahasa Jerman yang diucapkan Poula ke 'userTranscript'. Jika input teks, salin teksnya.",
+      "2. Berikan 1 kalimat 'quickTip' (Bahasa Indonesia ramah): apresiasi + koreksi singkat jika ada salah kata/grammar/pelafalan pada ucapan Poula barusan.",
+      "3. Buat balasan alami bahasa Jerman level B1 sebagai Mia di 'miaReplyDe' (maksimal 2-3 kalimat pendek agar seperti obrolan nyata):",
+      "   - Tanggapi usul Poula dengan hangat (pada giliran ke-1 atau ke-2 boleh sesekali menawar waktu/opsi lain dengan sopan agar Poula berlatih bernegosiasi!).",
+      "   - Ajak bahas poin berikutnya dari ke-4 poin di atas yang belum selesai, atau simpulkan kesepakatan jika semua poin sudah terbahas.",
+      "4. Sertakan terjemahan Bahasa Indonesia balasan Mia di 'miaReplyId'.",
+      "WAJIB balas HANYA dalam JSON murni:",
+      "{",
+      '  "userTranscript": "...",',
+      '  "quickTip": "...",',
+      '  "miaReplyDe": "...",',
+      '  "miaReplyId": "..."',
+      "}"
+    ].join("\n");
+
+    const contextPrompt = `Riwayat percakapan sejauh ini:\n${historyTranscript}\n\n${
+      audioBase64
+        ? "Dengarkan rekaman suara balasan Poula berikut lalu balas sebagai Mia:"
+        : `Balasan Poula: "${userText}"`
+    }`;
+
+    if (apiKey.startsWith("sk-or-")) {
+      const userContent = audioBase64
+        ? [
+            { type: "text", text: contextPrompt },
+            {
+              type: "input_audio",
+              input_audio: {
+                data: audioBase64,
+                format: audioMimeType.includes("mp4") ? "mp4" : audioMimeType.includes("wav") ? "wav" : "mp3"
+              }
+            }
+          ]
+        : contextPrompt;
+
+      const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${apiKey}`
+        },
+        body: JSON.stringify({
+          model: "google/gemini-2.5-flash",
+          messages: [
+            { role: "system", content: sys },
+            { role: "user", content: userContent }
+          ],
+          temperature: 0.35
+        })
+      });
+      if (!r.ok) throw new Error("OpenRouter error");
+      const d = await r.json();
+      return extractJsonBlock(d?.choices?.[0]?.message?.content || "");
+    }
+
+    const parts = [{ text: contextPrompt }];
+    if (audioBase64) {
+      parts.push({
+        inlineData: {
+          mimeType: audioMimeType || "audio/mp4",
+          data: audioBase64
+        }
+      });
+    }
+
+    for (const modelName of ["gemini-2.5-flash", "gemini-2.0-flash"]) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const r = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: sys }] },
+          contents: [{ role: "user", parts }],
+          generationConfig: { temperature: 0.35, responseMimeType: "application/json" }
+        })
+      });
+      if (r.ok) {
+        const d = await r.json();
+        return extractJsonBlock(d?.candidates?.[0]?.content?.parts?.[0]?.text || "");
+      }
+    }
+    throw new Error("Gemini roleplay error");
+  }
+
+  async function processUserRoleplayTurn(payload) {
+    rpMicReplyBtn.disabled = true;
+    rpMicReplyBtn.textContent = "🎧 Mia sedang mendengarkan...";
+    try {
+      const turnRes = await requestMiaNextTurn(payload);
+      rpTurnCount++;
+
+      const uMsg = {
+        role: "user",
+        de: String(turnRes.userTranscript || payload.userText || "").slice(0, 600),
+        tip: String(turnRes.quickTip || "").slice(0, 320)
+      };
+      rpHistory.push(uMsg);
+      appendRoleplayBubble(uMsg);
+
+      const mMsg = {
+        role: "mia",
+        de: String(turnRes.miaReplyDe || "Super, wie machen wir weiter?").slice(0, 600),
+        id: String(turnRes.miaReplyId || "").slice(0, 400)
+      };
+      rpHistory.push(mMsg);
+      appendRoleplayBubble(mMsg);
+      speakGerman(mMsg.de);
+
+      rpTurnBadge.textContent = `Giliran ${Math.min(rpTurnCount + 1, 4)} / 4`;
+      if (rpTurnCount >= 4) {
+        showToast("🎉 Ke-4 giliran sudah lengkap! Klik '🏆 Selesai & Nilai' untuk lihat skor akhirmu!");
+      }
+    } catch (err) {
+      showToast("Gagal menyambung ke Mia. Cek internet atau tombol ✨ AI di atas ya.");
+    } finally {
+      rpMicReplyBtn.disabled = false;
+      rpMicReplyBtn.textContent = "🎙️ Bicara Balas Mia";
+    }
+  }
+
+  rpStartBtn.addEventListener("click", startRoleplayWithMia);
+  rpResetBtn.addEventListener("click", resetRoleplaySession);
+
+  rpMicReplyBtn.addEventListener("click", async () => {
+    if (rpRecorder && rpRecorder.state === "recording") {
+      rpRecorder.stop();
+      return;
+    }
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+      showToast("Gunakan kolom ketik di bawah jika browser belum mendukung mikrofon langsung.");
+      return;
+    }
+
+    try {
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      rpRecStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mimeCandidates = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus"];
+      const supportedMime = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || "";
+      rpRecorder = supportedMime
+        ? new MediaRecorder(rpRecStream, { mimeType: supportedMime })
+        : new MediaRecorder(rpRecStream);
+
+      rpRecChunks = [];
+      rpMicReplyBtn.textContent = "⏹️ Selesai Bicara & Kirim ke Mia";
+
+      rpRecorder.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) rpRecChunks.push(ev.data);
+      };
+
+      rpRecorder.onstop = async () => {
+        const finalMime = (rpRecorder.mimeType || supportedMime || "audio/mp4").split(";")[0];
+        stopRpStream();
+        if (rpRecChunks.length > 0) {
+          const blob = new Blob(rpRecChunks, { type: finalMime });
+          const b64 = await blobToBase64(blob);
+          await processUserRoleplayTurn({ audioBase64: b64, audioMimeType: finalMime });
+        } else {
+          rpMicReplyBtn.textContent = "🎙️ Bicara Balas Mia";
+        }
+      };
+
+      rpRecorder.start(400);
+    } catch (_) {
+      stopRpStream();
+      showToast("Izinkan akses Mikrofon di Safari/iPad dulu ya 🌸");
+    }
+  });
+
+  document.getElementById("rpSendTextBtn").addEventListener("click", async () => {
+    const val = rpTextReplyInput.value.trim();
+    if (!val) return;
+    rpTextReplyInput.value = "";
+    await processUserRoleplayTurn({ userText: val });
+  });
+
+  rpFinishGradeBtn.addEventListener("click", async () => {
+    const userTurns = rpHistory.filter((h) => h.role === "user");
+    if (userTurns.length === 0) {
+      showToast("Balas ucapan Mia minimal 1–2 kali dulu sebelum dinilai ya 🌸");
+      return;
+    }
+    if (!getLocalAiKey()) {
+      openAiModal(() => rpFinishGradeBtn.click());
+      return;
+    }
+
+    rpFinishGradeBtn.disabled = true;
+    rpFinishGradeBtn.textContent = "⏳ Menilai...";
+    try {
+      const item = DATA.sprechenTeil1[sp1Index];
+      const fullDialogue = rpHistory
+        .map((h) => `${h.role === "mia" ? "Partner (Mia)" : "Peserta (Poula)"}: ${h.de}`)
+        .join("\n");
+
+      const res = await callGoetheAiExaminer({
+        mode: "Sprechen Teil 1 Paarprüfung (Dialog Berpasangan dengan Mia)",
+        taskTitle: item.title,
+        taskSituation: item.situation,
+        taskPoints: item.points,
+        studentText: fullDialogue
+      });
+      state.scores.sprechen = res.totalScore;
+      const addedVocab = mergeVocabIntoCustomGlossary(res.vocabToSave);
+      saveState();
+      renderDashboard();
+      renderAiResultCard(rpResultBox, res, "Dialog Sprechen Teil 1", addedVocab);
+      showToast(`🏆 Dialog selesai dinilai: ${res.totalScore}/100!`);
+    } catch (_) {
+      showToast("Gagal menilai dialog. Cek koneksi internet & tombol ✨ AI.");
+    } finally {
+      rpFinishGradeBtn.disabled = false;
+      rpFinishGradeBtn.textContent = "🏆 Selesai & Nilai";
+    }
   });
 
   document.getElementById("sp2NextBtn").addEventListener("click", () => {

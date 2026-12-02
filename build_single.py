@@ -7,10 +7,10 @@ data_js = (root / "data.js").read_text(encoding="utf-8")
 practice_js = (root / "practice.js").read_text(encoding="utf-8")
 app_js = (root / "app.js").read_text(encoding="utf-8")
 
-html = html.replace('  <link rel="manifest" href="manifest.json?v=8" />\n', "")
-html = html.replace('<link rel="stylesheet" href="styles.css?v=8" />', f"<style>\n{css}\n</style>")
+html = html.replace('  <link rel="manifest" href="manifest.json?v=9" />\n', "")
+html = html.replace('<link rel="stylesheet" href="styles.css?v=9" />', f"<style>\n{css}\n</style>")
 html = html.replace(
-    '<script src="data.js?v=8"></script>\n  <script src="practice.js?v=8"></script>\n  <script src="app.js?v=8"></script>',
+    '<script src="data.js?v=9"></script>\n  <script src="practice.js?v=9"></script>\n  <script src="app.js?v=9"></script>',
     f"<script>\n{data_js}\n{practice_js}\n{app_js}\n</script>",
 )
 

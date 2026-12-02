@@ -10,8 +10,8 @@
   <title>Goethe B1 Blossom 🌸 — 12 Des</title>
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="apple-touch-icon.png" />
-  <link rel="manifest" href="manifest.json?v=8" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="manifest" href="manifest.json?v=9" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <div class="de-stripe"></div>
@@ -296,6 +296,36 @@
               </div>
             </div>
           </details>
+
+          <!-- PARTNER UJIAN VIRTUAL MIA (SOLUSI BELAJAR SENDIRI!) -->
+          <div class="roleplay-studio">
+            <div class="section-header" style="margin-bottom:6px;">
+              <div>
+                <h3 class="section-title">👩‍💼 Partner Dialog Virtual: Mia (AI Suara Jerman)</h3>
+                <p class="subtext">Belajar sendiri bukan masalah lagi! Klik <strong>Mulai Dialog Berdua dengan Mia</strong>: Mia akan mengajakmu bicara duluan pakai suara Jerman, lalu kamu balas pakai suaramu bergantian membahas ke-4 poin di atas 🌸</p>
+              </div>
+              <span id="rpTurnBadge" class="badge-countdown">Siap Dialog</span>
+            </div>
+
+            <div id="rpChatLog" class="rp-chat-log" style="display:none;"></div>
+
+            <div class="btn-row" id="rpControlBar">
+              <button id="rpStartBtn" type="button" class="btn btn-primary" style="flex:2;">👋 Mulai Dialog Berdua dengan Mia</button>
+              <button id="rpMicReplyBtn" type="button" class="btn btn-primary" style="flex:2; display:none;">🎙️ Bicara Balas Mia</button>
+              <button id="rpFinishGradeBtn" type="button" class="btn btn-success" style="flex:1; display:none;">🏆 Selesai &amp; Nilai</button>
+              <button id="rpResetBtn" type="button" class="btn btn-secondary" style="display:none;">↺</button>
+            </div>
+
+            <details id="rpTextFallbackWrap" style="display:none; margin-top:10px;">
+              <summary style="cursor:pointer; font-size:0.78rem; font-weight:700; color:var(--text-muted);">⌨️ Sedang di tempat berisik? Ketik balasan ke Mia di sini</summary>
+              <div style="display:flex; gap:6px; margin-top:6px;">
+                <input id="rpTextReplyInput" type="text" class="search-input" placeholder="Ketik balasan bahasa Jermanmu ke Mia..." />
+                <button id="rpSendTextBtn" type="button" class="btn btn-secondary">Kirim</button>
+              </div>
+            </details>
+
+            <div id="rpResultBox"></div>
+          </div>
         </div>
 
         <!-- Sprechen Teil 2 & 3 -->
@@ -686,8 +716,8 @@
     </div>
   </div>
 
-  <script src="data.js?v=8"></script>
-  <script src="practice.js?v=8"></script>
-  <script src="app.js?v=8"></script>
+  <script src="data.js?v=9"></script>
+  <script src="practice.js?v=9"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

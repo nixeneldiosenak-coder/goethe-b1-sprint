@@ -1241,6 +1241,74 @@ input.num-input {
   margin: 12px 0;
 }
 
+/* Interactive Roleplay Partner Chat (Sprechen Teil 1) */
+.roleplay-studio {
+  margin-top: 14px;
+  padding: 15px;
+  border-radius: var(--radius);
+  background: linear-gradient(155deg, rgba(244, 114, 182, 0.13) 0%, var(--bg-elevated) 55%, rgba(52, 211, 153, 0.1) 100%);
+  border: 1.5px solid var(--border-strong);
+}
+
+.rp-chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0;
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.rp-bubble {
+  padding: 11px 13px;
+  border-radius: 15px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  max-width: 92%;
+  box-shadow: 0 2px 8px -2px rgba(63, 34, 48, 0.06);
+}
+
+.rp-bubble.partner {
+  align-self: flex-start;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-bottom-left-radius: 4px;
+}
+
+.rp-bubble.user {
+  align-self: flex-end;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-strong);
+  border-bottom-right-radius: 4px;
+}
+
+.rp-speaker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--accent-strong);
+  margin-bottom: 4px;
+}
+
+[data-theme="dark"] .rp-speaker {
+  color: var(--accent);
+}
+
+.rp-mini-tip {
+  margin-top: 7px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  font-size: 0.77rem;
+  color: var(--text-muted);
+  border-left: 3px solid var(--mint);
+}
+
+
 
 
 
