@@ -2,6 +2,7 @@
   "use strict";
 
   const STORAGE_KEY = "goethe_b1_sprint_v1";
+  const AI_KEY_STORAGE = "goethe_b1_local_ai_key_only";
   const DATA = window.GOETHE_B1_DATA;
 
   const defaultState = {
@@ -22,11 +23,14 @@
     drafts: {
       aufgabe1: "",
       aufgabe2: "",
-      aufgabe3: ""
-    }
+      aufgabe3: "",
+      sprechen: ""
+    },
+    aiHistory: []
   };
 
   let state = loadState();
+  let pendingAfterKeyCallback = null;
 
   function loadState() {
     try {
@@ -91,11 +95,20 @@
     }
 
     if (obj.drafts && typeof obj.drafts === "object") {
-      for (const k of ["aufgabe1", "aufgabe2", "aufgabe3"]) {
+      for (const k of ["aufgabe1", "aufgabe2", "aufgabe3", "sprechen"]) {
         if (typeof obj.drafts[k] === "string") {
-          clean.drafts[k] = obj.drafts[k].slice(0, 5000);
+          clean.drafts[k] = obj.drafts[k].slice(0, 6000);
         }
       }
+    }
+
+    if (Array.isArray(obj.aiHistory)) {
+      clean.aiHistory = obj.aiHistory.slice(0, 12).map((h) => ({
+        date: String(h.date || "").slice(0, 30),
+        title: String(h.title || "").slice(0, 80),
+        score: clamp(Math.round(Number(h.score) || 0), 0, 100),
+        words: clamp(Math.round(Number(h.words) || 0), 0, 999)
+      }));
     }
 
     return clean;
@@ -109,6 +122,28 @@
     }
   }
 
+  function getLocalAiKey() {
+    try {
+      return (localStorage.getItem(AI_KEY_STORAGE) || "").trim();
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function setLocalAiKey(val) {
+    try {
+      if (val) localStorage.setItem(AI_KEY_STORAGE, val.trim());
+      else localStorage.removeItem(AI_KEY_STORAGE);
+    } catch (_) {}
+    updateAiStatusDot();
+  }
+
+  function updateAiStatusDot() {
+    const dot = document.getElementById("aiStatusDot");
+    if (!dot) return;
+    dot.classList.toggle("ready", Boolean(getLocalAiKey()));
+  }
+
   function clamp(num, min, max) {
     return Math.min(Math.max(num, min), max);
   }
@@ -119,10 +154,10 @@
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(showToast._tid);
-    showToast._tid = setTimeout(() => el.classList.remove("show"), 2300);
+    showToast._tid = setTimeout(() => el.classList.remove("show"), 2500);
   }
 
-  // Theme Setup (Soft Pink Blossom Default + Cozy Dark Rose Mode)
+  // Theme Setup
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.theme);
     const btn = document.getElementById("themeToggleBtn");
@@ -136,6 +171,46 @@
     state.themeVersion = 2;
     applyTheme();
     saveState();
+  });
+
+  // AI Settings Modal
+  const aiModal = document.getElementById("aiSettingsModal");
+  const aiKeyInput = document.getElementById("aiApiKeyInput");
+
+  function openAiModal(afterSaveCallback) {
+    pendingAfterKeyCallback = afterSaveCallback || null;
+    aiKeyInput.value = getLocalAiKey();
+    aiModal.classList.add("open");
+  }
+
+  function closeAiModal() {
+    aiModal.classList.remove("open");
+    pendingAfterKeyCallback = null;
+  }
+
+  document.getElementById("openAiModalBtn").addEventListener("click", () => openAiModal(null));
+  document.getElementById("closeAiModalBtn").addEventListener("click", closeAiModal);
+  aiModal.addEventListener("click", (e) => {
+    if (e.target === aiModal) closeAiModal();
+  });
+
+  document.getElementById("saveAiKeyBtn").addEventListener("click", () => {
+    const val = aiKeyInput.value.trim();
+    if (!val || val.length < 16) {
+      showToast("Tempel kode API Key yang valid dulu ya 🌸");
+      return;
+    }
+    setLocalAiKey(val);
+    const cb = pendingAfterKeyCallback;
+    closeAiModal();
+    showToast("✨ AI Penguji Goethe sudah aktif!");
+    if (typeof cb === "function") cb();
+  });
+
+  document.getElementById("removeAiKeyBtn").addEventListener("click", () => {
+    setLocalAiKey("");
+    aiKeyInput.value = "";
+    showToast("Kunci AI sudah dihapus dari perangkat ini.");
   });
 
   // Affirmation Tap-to-Rotate
@@ -485,10 +560,349 @@
     };
   }
 
+  // =========================================================================
+  // AI GOETHE B1 EXAMINER ENGINE + OFFLINE QUICK CHECKER
+  // =========================================================================
+
+  function extractJsonBlock(rawText) {
+    const txt = String(rawText || "").trim();
+    const fenceMatch = txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    const candidate = fenceMatch ? fenceMatch[1].trim() : txt;
+    const firstBrace = candidate.indexOf("{");
+    const lastBrace = candidate.lastIndexOf("}");
+    if (firstBrace !== -1 && lastBrace > firstBrace) {
+      return JSON.parse(candidate.slice(firstBrace, lastBrace + 1));
+    }
+    return JSON.parse(candidate);
+  }
+
+  async function callGoetheAiExaminer(mode, taskTitle, taskSituation, taskPoints, studentText) {
+    const apiKey = getLocalAiKey();
+    if (!apiKey) {
+      throw new Error("NO_API_KEY");
+    }
+
+    const systemInstruction = [
+      "Anda adalah penguji resmi Goethe-Zertifikat B1 yang ramah, hangat, suportif, tetapi akurat sesuai standar penilaian Goethe-Institut.",
+      "Nilai teks bahasa Jerman peserta (bernama Poula) dengan skala 0-100 berdasarkan 4 kriteria resmi masing-masing maksimal 25 poin:",
+      "1. erfuellung (0-25): Ketercapaian semua poin soal, kesesuaian sapaan du/Sie, dan panjang teks.",
+      "2. kohaerenz (0-25): Keruntutan alur kalimat dan ketepatan kata penghubung (weil, obwohl, deshalb, damit, trotzdem, dll).",
+      "3. wortschatz (0-25): Ketepatan kosakata B1, tidak tertukar kata mirip (misal Aufgaben vs Ausgaben, Geschichten vs Gesichter).",
+      "4. strukturen (0-25): Tata bahasa B1, konjugasi, kata kerja refleksif, posisi kata kerja di Nebensatz, dan huruf kapital Nomen.",
+      "Berikan penjelasan dalam Bahasa Indonesia yang lembut dan menyemangati.",
+      "WAJIB balas HANYA dalam format JSON murni dengan skema persis berikut:",
+      "{",
+      '  "erfuellung": 20,',
+      '  "erfuellungNote": "penjelasan singkat ramah",',
+      '  "kohaerenz": 18,',
+      '  "kohaerenzNote": "penjelasan singkat ramah",',
+      '  "wortschatz": 17,',
+      '  "wortschatzNote": "penjelasan singkat ramah",',
+      '  "strukturen": 16,',
+      '  "strukturenNote": "penjelasan singkat ramah",',
+      '  "praise": "1-2 kalimat pujian hangat atas hal spesifik yang sudah bagus",',
+      '  "corrections": [',
+      '    { "wrong": "potongan kalimat asli yang kurang tepat", "right": "perbaikan bahasa Jerman yang benar", "reason": "penjelasan singkat mudah dipahami" }',
+      "  ],",
+      '  "improvedText": "versi perbaikan utuh bahasa Jerman level B1 alami (skor 90+) yang tetap mempertahankan ide asli penulis"',
+      "}"
+    ].join("\n");
+
+    const userPrompt = [
+      `Modul: Goethe-Zertifikat B1 ${mode}`,
+      `Judul Soal: ${taskTitle}`,
+      `Situasi: ${taskSituation}`,
+      `Poin Wajib: ${taskPoints.join(" | ")}`,
+      `Jumlah Kata Peserta: ${countWords(studentText)} kata`,
+      ``,
+      `Teks Bahasa Jerman Peserta:`,
+      studentText
+    ].join("\n");
+
+    if (apiKey.startsWith("sk-or-")) {
+      const resp = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${apiKey}`
+        },
+        body: JSON.stringify({
+          model: "google/gemini-2.5-flash",
+          messages: [
+            { role: "system", content: systemInstruction },
+            { role: "user", content: userPrompt }
+          ],
+          temperature: 0.25
+        })
+      });
+      if (!resp.ok) {
+        throw new Error(`OpenRouter HTTP ${resp.status}`);
+      }
+      const data = await resp.json();
+      const content = data?.choices?.[0]?.message?.content || "";
+      return normalizeAiResult(extractJsonBlock(content));
+    }
+
+    // Default: Official Google Gemini API with automatic model fallback
+    const geminiModels = ["gemini-2.5-flash", "gemini-2.0-flash"];
+    let lastErr = null;
+
+    for (const modelName of geminiModels) {
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+            generationConfig: {
+              temperature: 0.25,
+              responseMimeType: "application/json"
+            }
+          })
+        });
+        if (!resp.ok) {
+          const errBody = await resp.text();
+          lastErr = new Error(`Gemini (${modelName}): ${resp.status} ${errBody.slice(0, 120)}`);
+          continue;
+        }
+        const data = await resp.json();
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        return normalizeAiResult(extractJsonBlock(rawText));
+      } catch (err) {
+        lastErr = err;
+      }
+    }
+
+    throw lastErr || new Error("Gagal menghubungi server AI.");
+  }
+
+  function normalizeAiResult(raw) {
+    const erf = clamp(Math.round(Number(raw.erfuellung) || 0), 0, 25);
+    const koh = clamp(Math.round(Number(raw.kohaerenz) || 0), 0, 25);
+    const wor = clamp(Math.round(Number(raw.wortschatz) || 0), 0, 25);
+    const str = clamp(Math.round(Number(raw.strukturen) || 0), 0, 25);
+    const total = erf + koh + wor + str;
+
+    const corrections = Array.isArray(raw.corrections)
+      ? raw.corrections.slice(0, 8).map((c) => ({
+          wrong: String(c.wrong || "").slice(0, 260),
+          right: String(c.right || "").slice(0, 260),
+          reason: String(c.reason || "").slice(0, 320)
+        }))
+      : [];
+
+    return {
+      totalScore: total,
+      erfuellung: erf,
+      erfuellungNote: String(raw.erfuellungNote || "").slice(0, 260),
+      kohaerenz: koh,
+      kohaerenzNote: String(raw.kohaerenzNote || "").slice(0, 260),
+      wortschatz: wor,
+      wortschatzNote: String(raw.wortschatzNote || "").slice(0, 260),
+      strukturen: str,
+      strukturenNote: String(raw.strukturenNote || "").slice(0, 260),
+      praise: String(raw.praise || "Kerja bagus! Terus pertahankan semangat menulisnya 🌸").slice(0, 400),
+      corrections,
+      improvedText: String(raw.improvedText || "").slice(0, 2500),
+      isOfflineEstimate: false
+    };
+  }
+
+  // Offline Instant Smart Analyzer (works even without API key / offline!)
+  function runOfflineQuickCheck(task, partKey, text) {
+    const words = countWords(text);
+    const corrections = [];
+    const lower = text.toLowerCase();
+
+    const rules = [
+      { re: /\bnight\b/i, wrong: "night", right: "nicht", reason: "Ejaan bahasa Jerman untuk 'tidak' adalah 'nicht' (bukan bahasa Inggris 'night')." },
+      { re: /\bausgaben\b/, wrong: "ausgaben / Ausgaben", right: "Aufgaben", reason: "'Ausgaben' artinya pengeluaran uang, sedangkan 'Aufgaben' artinya tugas pekerjaan." },
+      { re: /\bgesichte\b/i, wrong: "gesichte", right: "Geschichten", reason: "Untuk arti 'cerita-cerita', gunakan 'Geschichten' (misal: Geschichten erzählen)." },
+      { re: /\bhofe\b/i, wrong: "hofe", right: "hoffe", reason: "Kata kerja 'hoffen' memakai dua huruf f: 'ich hoffe'." },
+      { re: /\bgruße\b/i, wrong: "Gruße", right: "Grüße", reason: "Salam penutup memakai Umlaut ü: 'Liebe Grüße' atau 'Mit freundlichen Grüßen'." },
+      { re: /\bdu\s+(?:die\s+)?zeit\s+hat\b/i, wrong: "du ... hat", right: "du Zeit hast", reason: "Pasangan subjek 'du' adalah 'hast' (bukan 'hat')." },
+      { re: /\b(?:erfahrung|arbeite|arbeit|mittagessen|langepause|pause|wochenende|kollegen|zeit)\b/, wrong: "Kata benda huruf kecil", right: "Huruf depan Kapital (Erfahrung, Arbeit, Pause, Wochenende, Zeit)", reason: "Di bahasa Jerman, semua kata benda (Nomen) wajib diawali huruf kapital." }
+    ];
+
+    rules.forEach((r) => {
+      if (r.re.test(text)) {
+        corrections.push({ wrong: r.wrong, right: r.right, reason: r.reason });
+      }
+    });
+
+    const connectors = ["weil", "obwohl", "deshalb", "trotzdem", "damit", "zwar", "einerseits", "wenn", "dass", "da", "denn"];
+    const usedConn = connectors.filter((c) => new RegExp(`\\b${c}\\b`, "i").test(lower));
+
+    if (partKey === "aufgabe3" && !/\bsie\b/.test(text)) {
+      corrections.push({
+        wrong: "Belum terlihat sapaan formal 'Sie'",
+        right: "Sehr geehrte(r) ... / Ich bitte Sie ... / Mit freundlichen Grüßen",
+        reason: "Aufgabe 3 adalah pesan formal, wajib menggunakan bentuk sopan 'Sie' huruf besar."
+      });
+    }
+
+    const wordOk = words >= task.minWords - 5 && words <= task.maxWords + 25;
+    const erf = wordOk ? 20 : clamp(Math.round((words / task.minWords) * 18), 8, 18);
+    const koh = clamp(12 + usedConn.length * 3, 10, 23);
+    const penalty = corrections.length * 2;
+    const wor = clamp(21 - penalty, 11, 22);
+    const str = clamp(20 - penalty, 10, 22);
+
+    return {
+      totalScore: erf + koh + wor + str,
+      erfuellung: erf,
+      erfuellungNote: `Jumlah kata: ${words} kata (target ${task.minWords}–${task.maxWords} kata).`,
+      kohaerenz: koh,
+      kohaerenzNote: usedConn.length
+        ? `Kata hubung terdeteksi (${usedConn.length}): ${usedConn.join(", ")}.`
+        : "Tambahkan kata hubung B1 seperti weil, deshalb, obwohl, dass.",
+      wortschatz: wor,
+      wortschatzNote: corrections.length === 0 ? "Pilihan kata dasar terlihat rapi." : `Ditemukan ${corrections.length} catatan ejaan/kata.`,
+      strukturen: str,
+      strukturenNote: "Cek kembali huruf besar Nomen & posisi kata kerja di ujung anak kalimat.",
+      praise: "⚡ Hasil Cek Kilat Offline selesai! Untuk koreksi mendalam per kalimat ala penguji asli, klik tombol '✨ Nilai Tulisan Saya Sekarang' ya 🌸",
+      corrections,
+      improvedText: task.sampleAnswer || "",
+      isOfflineEstimate: true
+    };
+  }
+
+  function renderAiResultCard(containerEl, resultObj, moduleLabel) {
+    containerEl.textContent = "";
+
+    const wrap = document.createElement("div");
+    wrap.className = "ai-result-card";
+
+    // Header Score
+    const hero = document.createElement("div");
+    hero.className = "ai-score-hero";
+
+    const left = document.createElement("div");
+    const lbl = document.createElement("div");
+    lbl.className = "kpi-label";
+    lbl.textContent = resultObj.isOfflineEstimate
+      ? `⚡ Estimasi Cek Kilat • ${moduleLabel}`
+      : `🌸 Hasil Penguji AI Goethe • ${moduleLabel}`;
+    const big = document.createElement("div");
+    big.className = "ai-score-big";
+    big.textContent = `${resultObj.totalScore} / 100`;
+    left.appendChild(lbl);
+    left.appendChild(big);
+
+    const badge = document.createElement("span");
+    badge.className =
+      "kpi-status " + (resultObj.totalScore >= 60 ? "status-pass" : "status-fail");
+    badge.style.fontSize = "0.82rem";
+    badge.style.padding = "6px 12px";
+    badge.textContent =
+      resultObj.totalScore >= 75
+        ? "Lulus Nyaman ✨"
+        : resultObj.totalScore >= 60
+        ? "Lulus Standar B1 🌱"
+        : "Sedikit Lagi Lulus 🌸";
+
+    hero.appendChild(left);
+    hero.appendChild(badge);
+    wrap.appendChild(hero);
+
+    // Praise
+    const praiseP = document.createElement("p");
+    praiseP.style.fontSize = "0.86rem";
+    praiseP.style.margin = "10px 0 0";
+    praiseP.textContent = "💕 " + resultObj.praise;
+    wrap.appendChild(praiseP);
+
+    // 4 Criteria Grid
+    const grid = document.createElement("div");
+    grid.className = "ai-criteria-grid";
+    const crits = [
+      { name: "Erfüllung (Isi)", val: resultObj.erfuellung, note: resultObj.erfuellungNote },
+      { name: "Kohärenz (Alur)", val: resultObj.kohaerenz, note: resultObj.kohaerenzNote },
+      { name: "Wortschatz (Kata)", val: resultObj.wortschatz, note: resultObj.wortschatzNote },
+      { name: "Strukturen (Grammar)", val: resultObj.strukturen, note: resultObj.strukturenNote }
+    ];
+    crits.forEach((c) => {
+      const box = document.createElement("div");
+      box.className = "ai-crit-item";
+      const head = document.createElement("div");
+      head.className = "ai-crit-head";
+      const s1 = document.createElement("span");
+      s1.textContent = c.name;
+      const s2 = document.createElement("span");
+      s2.style.color = "var(--accent-strong)";
+      s2.textContent = `${c.val}/25`;
+      head.appendChild(s1);
+      head.appendChild(s2);
+
+      const note = document.createElement("div");
+      note.className = "ai-crit-note";
+      note.textContent = c.note;
+
+      box.appendChild(head);
+      box.appendChild(note);
+      grid.appendChild(box);
+    });
+    wrap.appendChild(grid);
+
+    // Line-by-line Corrections
+    if (resultObj.corrections && resultObj.corrections.length > 0) {
+      const corrTitle = document.createElement("div");
+      corrTitle.style.fontWeight = "800";
+      corrTitle.style.fontSize = "0.88rem";
+      corrTitle.style.marginTop = "14px";
+      corrTitle.textContent = "🔍 Saran Perbaikan Kalimat:";
+      wrap.appendChild(corrTitle);
+
+      resultObj.corrections.forEach((c) => {
+        const item = document.createElement("div");
+        item.className = "corr-item";
+
+        const w = document.createElement("div");
+        w.className = "corr-wrong";
+        w.textContent = "❌ " + c.wrong;
+
+        const r = document.createElement("div");
+        r.className = "corr-right";
+        r.textContent = "✅ " + c.right;
+
+        const y = document.createElement("div");
+        y.className = "corr-why";
+        y.textContent = "💡 " + c.reason;
+
+        item.appendChild(w);
+        item.appendChild(r);
+        item.appendChild(y);
+        wrap.appendChild(item);
+      });
+    }
+
+    // Improved Natural B1 Version
+    if (resultObj.improvedText) {
+      const impTitle = document.createElement("div");
+      impTitle.style.fontWeight = "800";
+      impTitle.style.fontSize = "0.88rem";
+      impTitle.style.marginTop = "14px";
+      impTitle.textContent = resultObj.isOfflineEstimate
+        ? "✨ Contoh Jawaban Standar Skor 95+:"
+        : "✨ Versi Perbaikan Alami B1 (Tetap Gaya Bahasamu):";
+      wrap.appendChild(impTitle);
+
+      const mbox = document.createElement("div");
+      mbox.className = "model-box";
+      mbox.textContent = resultObj.improvedText;
+      wrap.appendChild(mbox);
+    }
+
+    containerEl.appendChild(wrap);
+  }
+
   // SPRECHEN MODULE
   createTimer("spTimer1Display", "spTimer1Start", "spTimer1Reset", 210);
   createTimer("spTimer2Display", "spTimer2Start", "spTimer2Reset", 210);
 
+  let activeSpMode = "teil1";
   let sp1Index = 0;
   let sp2Index = 0;
 
@@ -524,16 +938,73 @@
 
   document.querySelectorAll("[data-sprechen-mode]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const mode = btn.getAttribute("data-sprechen-mode");
+      activeSpMode = btn.getAttribute("data-sprechen-mode");
       document.querySelectorAll("[data-sprechen-mode]").forEach((b) =>
         b.classList.toggle("active", b === btn)
       );
       document.getElementById("sprechenTeil1Panel").style.display =
-        mode === "teil1" ? "block" : "none";
+        activeSpMode === "teil1" ? "block" : "none";
       document.getElementById("sprechenTeil2Panel").style.display =
-        mode === "teil2" ? "block" : "none";
+        activeSpMode === "teil2" ? "block" : "none";
     });
   });
+
+  const spEditor = document.getElementById("spTranscriptEditor");
+  spEditor.value = state.drafts.sprechen || "";
+  spEditor.addEventListener("input", () => {
+    state.drafts.sprechen = spEditor.value;
+    saveState();
+  });
+
+  document.getElementById("clearSpTranscriptBtn").addEventListener("click", () => {
+    spEditor.value = "";
+    state.drafts.sprechen = "";
+    document.getElementById("spAiResultBox").textContent = "";
+    saveState();
+  });
+
+  async function triggerSprechenAiGrade() {
+    const text = spEditor.value.trim();
+    if (!text) {
+      showToast("Nyalakan mikrofon keyboard Jerman / ketik ucapanmu dulu ya 🌸");
+      return;
+    }
+    if (!getLocalAiKey()) {
+      openAiModal(triggerSprechenAiGrade);
+      return;
+    }
+    const btn = document.getElementById("gradeSprechenAiBtn");
+    const box = document.getElementById("spAiResultBox");
+    btn.disabled = true;
+    btn.textContent = "⏳ Sedang dinilai Penguji AI...";
+
+    try {
+      const isTeil1 = activeSpMode === "teil1";
+      const item = isTeil1 ? DATA.sprechenTeil1[sp1Index] : DATA.sprechenTeil2[sp2Index];
+      const pts = isTeil1
+        ? item.points
+        : ["Einleitung", "Persönliche Erfahrung", "Situation im Heimatland", "Vor- und Nachteile + Meinung", "Abschluss"];
+      const res = await callGoetheAiExaminer(
+        isTeil1 ? "Sprechen Teil 1 (Gemeinsam planen)" : "Sprechen Teil 2 (Präsentation 5 Slide)",
+        item.title,
+        isTeil1 ? item.situation : item.prompt,
+        pts,
+        text
+      );
+      state.scores.sprechen = res.totalScore;
+      saveState();
+      renderDashboard();
+      renderAiResultCard(box, res, "Sprechen");
+      showToast(`🌸 Skor Sprechen kamu: ${res.totalScore}/100!`);
+    } catch (err) {
+      showToast("Gagal menilai. Cek koneksi internet atau kode API Key di tombol ✨ AI.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "✨ Nilai Ucapan Sprechen Saya";
+    }
+  }
+
+  document.getElementById("gradeSprechenAiBtn").addEventListener("click", triggerSprechenAiGrade);
 
   document.getElementById("saveSprechenScoreBtn").addEventListener("click", () => {
     let total = 0;
@@ -581,6 +1052,42 @@
     }
   }
 
+  function renderSchreibenHistory() {
+    const card = document.getElementById("schHistoryCard");
+    const list = document.getElementById("schHistoryList");
+    if (!state.aiHistory || state.aiHistory.length === 0) {
+      card.style.display = "none";
+      return;
+    }
+    card.style.display = "block";
+    list.textContent = "";
+    state.aiHistory.forEach((h) => {
+      const row = document.createElement("div");
+      row.className = "history-item";
+      row.style.display = "flex";
+      row.style.justifyContent = "space-between";
+      row.style.alignItems = "center";
+
+      const left = document.createElement("div");
+      const t = document.createElement("strong");
+      t.textContent = h.title;
+      const sub = document.createElement("div");
+      sub.className = "subtext";
+      sub.style.fontSize = "0.75rem";
+      sub.textContent = `${h.date} • ${h.words} kata`;
+      left.appendChild(t);
+      left.appendChild(sub);
+
+      const pill = document.createElement("span");
+      pill.className = "kpi-status " + (h.score >= 60 ? "status-pass" : "status-fail");
+      pill.textContent = `${h.score}/100`;
+
+      row.appendChild(left);
+      row.appendChild(pill);
+      list.appendChild(row);
+    });
+  }
+
   function renderSchreiben() {
     const task = getCurrentSchTask();
     document.getElementById("schTitle").textContent = "💌 " + task.title;
@@ -596,9 +1103,15 @@
       ul.appendChild(li);
     });
 
+    const sampleDetails = document.getElementById("schSampleDetails");
+    sampleDetails.open = false;
+    document.getElementById("schSampleBox").textContent = task.sampleAnswer || "";
+    document.getElementById("schAiResultBox").textContent = "";
+
     const editor = document.getElementById("schEditor");
     editor.value = state.drafts[activeSchPart] || "";
     updateWordCounter();
+    renderSchreibenHistory();
   }
 
   document.querySelectorAll("[data-schreiben-part]").forEach((btn) => {
@@ -626,33 +1139,70 @@
   document.getElementById("clearEditorBtn").addEventListener("click", () => {
     document.getElementById("schEditor").value = "";
     state.drafts[activeSchPart] = "";
+    document.getElementById("schAiResultBox").textContent = "";
     saveState();
     updateWordCounter();
   });
 
-  document.getElementById("copyForAiBtn").addEventListener("click", async () => {
+  async function triggerSchreibenAiGrade() {
     const task = getCurrentSchTask();
     const answer = document.getElementById("schEditor").value.trim();
     if (!answer) {
-      showToast("Tulis dulu beberapa kalimat Jermanmu ya 🌸");
+      showToast("Tulis dulu beberapa kalimat Jermanmu di kotak atas ya 🌸");
       return;
     }
-    const promptText = [
-      `Tolong bantu nilai latihan Goethe-Zertifikat B1 Schreiben ini dengan ramah pakai rubrik resmi Goethe (skor 0-100: Erfüllung, Kohärenz, Wortschatz, Strukturen) dan berikan saran perbaikan kalimat B1 yang alami:`,
-      ``,
-      `Soal (${task.title}): ${task.situation}`,
-      `Poin panduan: ${task.points.join(" | ")}`,
-      ``,
-      `Tulisan saya (${countWords(answer)} kata):`,
-      answer
-    ].join("\n");
+    if (!getLocalAiKey()) {
+      openAiModal(triggerSchreibenAiGrade);
+      return;
+    }
+
+    const btn = document.getElementById("gradeSchreibenAiBtn");
+    const box = document.getElementById("schAiResultBox");
+    btn.disabled = true;
+    btn.textContent = "⏳ Menilai tulisanmu...";
 
     try {
-      await navigator.clipboard.writeText(promptText);
-      showToast("📋 Berhasil disalin! Tinggal tempel ke chat AI 💕");
-    } catch (_) {
-      showToast("Silakan salin teks secara manual ya.");
+      const res = await callGoetheAiExaminer(
+        "Schreiben",
+        task.title,
+        task.situation,
+        task.points,
+        answer
+      );
+      state.scores.schreiben = res.totalScore;
+      state.aiHistory.unshift({
+        date: getTodayLocalISO(),
+        title: task.title,
+        score: res.totalScore,
+        words: countWords(answer)
+      });
+      state.aiHistory = state.aiHistory.slice(0, 10);
+      saveState();
+      renderDashboard();
+      renderSchreibenHistory();
+      renderAiResultCard(box, res, task.title);
+      showToast(`💕 Selesai dinilai! Skor kamu: ${res.totalScore}/100`);
+    } catch (err) {
+      showToast("Koneksi AI gagal. Cek kode API Key di tombol ✨ AI atas ya.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "✨ Nilai Tulisan Saya Sekarang";
     }
+  }
+
+  document.getElementById("gradeSchreibenAiBtn").addEventListener("click", triggerSchreibenAiGrade);
+
+  document.getElementById("offlineCheckBtn").addEventListener("click", () => {
+    const task = getCurrentSchTask();
+    const answer = document.getElementById("schEditor").value.trim();
+    if (!answer) {
+      showToast("Tulis dulu kalimat Jermanmu sebelum dicek ya 🌸");
+      return;
+    }
+    const res = runOfflineQuickCheck(task, activeSchPart, answer);
+    const box = document.getElementById("schAiResultBox");
+    renderAiResultCard(box, res, task.title);
+    showToast(`⚡ Cek Kilat selesai: Estimasi ${res.totalScore}/100`);
   });
 
   document.getElementById("saveSchreibenScoreBtn").addEventListener("click", () => {
@@ -789,7 +1339,7 @@
     showToast(`💕 Skor tersimpan! Lesen ${res.lScore} • Hören ${res.hScore}`);
   });
 
-  // Export & Import Backup
+  // Export & Import Backup (never exports API key!)
   document.getElementById("exportDataBtn").addEventListener("click", () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -840,6 +1390,7 @@
 
   // Initial Boot
   applyTheme();
+  updateAiStatusDot();
   updateCountdown();
   renderDashboard();
   renderRoadmap();

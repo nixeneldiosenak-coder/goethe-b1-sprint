@@ -10,8 +10,8 @@
   <title>Goethe B1 Blossom 🌸 — 12 Des</title>
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="apple-touch-icon.png" />
-  <link rel="manifest" href="manifest.json?v=3" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="manifest" href="manifest.json?v=5" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <div class="de-stripe"></div>
@@ -23,6 +23,9 @@
       </div>
       <div class="topbar-actions">
         <span id="countdownBadge" class="badge-countdown">H-10 • 12 Des</span>
+        <button id="openAiModalBtn" class="pill-btn" type="button" style="padding:6px 10px; font-size:0.76rem; flex:0 0 auto;" title="Pengaturan AI Penguji">
+          <span id="aiStatusDot" class="ai-status-dot"></span>✨ AI
+        </button>
         <button id="themeToggleBtn" class="icon-btn" type="button" title="Mode Malam / Siang" aria-label="Ganti Tema">🌙</button>
       </div>
     </header>
@@ -248,6 +251,18 @@
           </div>
         </div>
 
+        <!-- AI Sprechen Coach (Voice Dictation on iPad/iPhone) -->
+        <div class="card">
+          <h3 class="section-title">🎤 Nilai Latihan Bicara dengan AI</h3>
+          <p class="subtext">Tips iPad/iPhone: Aktifkan keyboard <strong>Deutsch (Jerman)</strong>, ketuk ikon mikrofon 🎙️ di keyboard HP/iPad lalu bicaralah menjawab soal di atas. Setelah teksnya muncul, klik tombol nilai!</p>
+          <textarea id="spTranscriptEditor" class="editor" style="min-height:110px; margin-top:10px;" placeholder="Ketuk di sini lalu nyalakan mikrofon keyboard Jermanmu (atau ketik transkrip ucapanmu)... 🌸"></textarea>
+          <div class="btn-row">
+            <button id="gradeSprechenAiBtn" type="button" class="btn btn-primary" style="flex:1;">✨ Nilai Ucapan Sprechen Saya</button>
+            <button id="clearSpTranscriptBtn" type="button" class="btn btn-secondary">🗑️</button>
+          </div>
+          <div id="spAiResultBox"></div>
+        </div>
+
         <!-- Self-Evaluation Rubric Sprechen -->
         <div class="card">
           <h3 class="section-title">✨ Refleksi Latihan Sprechen Barusan</h3>
@@ -294,17 +309,31 @@
             <ul id="schPoints" class="guide-points"></ul>
           </div>
 
-          <textarea id="schEditor" class="editor" placeholder="Tulis rangkaian kalimat Jermanmu di sini dengan santai... 🌸"></textarea>
+          <textarea id="schEditor" class="editor" placeholder="Tulis rangkaian kalimat Jermanmu di sini dengan santai... 🌸" spellcheck="false"></textarea>
           <div class="word-bar">
             <span id="schWordCount" style="font-weight:700;">0 kata</span>
             <span id="schWordTarget" class="kpi-status status-warn">Target ideal: 75–95 kata</span>
           </div>
 
           <div class="btn-row">
-            <button id="copyForAiBtn" type="button" class="btn btn-primary" style="flex:1;">📋 Salin untuk Dikoreksi AI</button>
-            <button id="clearEditorBtn" type="button" class="btn btn-secondary">🗑️ Hapus</button>
+            <button id="gradeSchreibenAiBtn" type="button" class="btn btn-primary" style="flex:2;">✨ Nilai Tulisan Saya Sekarang</button>
+            <button id="offlineCheckBtn" type="button" class="btn btn-secondary" style="flex:1;">🔍 Cek Kilat</button>
+            <button id="clearEditorBtn" type="button" class="btn btn-secondary">🗑️</button>
           </div>
-          <p class="subtext" style="margin-top:8px;">💡 Ketuk <strong>Salin untuk Dikoreksi AI</strong> kalau mau minta bantuan koreksi lembut + saran kalimat B1 yang lebih cantik.</p>
+          <p class="subtext" style="margin-top:8px;">💡 Langsung dinilai di layar ini dengan standar resmi Goethe B1 (0–100) + koreksi per kalimat & otomatis masuk ke skor Beranda!</p>
+
+          <div id="schAiResultBox"></div>
+
+          <details id="schSampleDetails" style="margin-top:14px;">
+            <summary style="cursor:pointer; font-weight:800; font-size:0.86rem; color:var(--accent-strong);">🌷 Intip Contoh Jawaban Skor 95+ (Buka Setelah Selesai Menulis Ya!)</summary>
+            <div id="schSampleBox" class="model-box"></div>
+          </details>
+        </div>
+
+        <div class="card" id="schHistoryCard" style="display:none;">
+          <h3 class="section-title">📈 Riwayat Skor Tulisanmu</h3>
+          <p class="subtext">Perkembangan skor Schreiben kamu dari latihan ke latihan:</p>
+          <div id="schHistoryList"></div>
         </div>
 
         <div class="card">
@@ -437,7 +466,33 @@
 
   <div id="toastMsg" class="toast" role="status" aria-live="polite">Tersimpan ✨</div>
 
-  <script src="data.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <!-- Modal Pengaturan AI Penguji -->
+  <div id="aiSettingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="modal-card">
+      <div class="section-header">
+        <h3 class="section-title" id="aiModalTitle">✨ Aktifkan AI Penguji Goethe</h3>
+        <button id="closeAiModalBtn" type="button" class="icon-btn" style="width:32px; height:32px;">✕</button>
+      </div>
+      <p class="subtext" style="margin-top:4px;">
+        Tempel <strong>1 kali saja</strong> kode gratis <strong>Gemini API Key</strong> di iPad/HP ini supaya tombol <em>Nilai Tulisan &amp; Sprechen</em> langsung bekerja otomatis kapan saja tanpa kirim chat manual!
+      </p>
+      <ol style="font-size:0.82rem; padding-left:18px; margin:10px 0; color:var(--text);">
+        <li>Buka <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color:var(--accent-strong); font-weight:700;">aistudio.google.com/apikey</a> (login akun Google).</li>
+        <li>Ketuk <strong>Create API key</strong> lalu salin kodenya (diawali <code>AIza...</code>, 100% gratis).</li>
+        <li>Tempel di kotak bawah ini lalu klik <strong>Simpan &amp; Aktifkan</strong> 🌸</li>
+      </ol>
+      <input id="aiApiKeyInput" type="password" class="key-input" placeholder="Tempel kode AIza... (atau sk-or-...)" autocomplete="off" />
+      <p class="subtext" style="font-size:0.76rem; margin-top:6px;">
+        🔒 Aman: Kode ini hanya disimpan di memori internal browser iPad/HP ini sendiri, tidak pernah diunggah ke GitHub atau ke mana pun.
+      </p>
+      <div class="btn-row">
+        <button id="saveAiKeyBtn" type="button" class="btn btn-primary" style="flex:2;">💕 Simpan &amp; Aktifkan</button>
+        <button id="removeAiKeyBtn" type="button" class="btn btn-secondary" style="flex:1;">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

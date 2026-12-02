@@ -292,7 +292,8 @@ window.GOETHE_B1_DATA = {
           "Beschreiben Sie: Was genau machen Sie dort und wie ist das Team?",
           "Begründen Sie: Was gefällt Ihnen besonders gut an der neuen Arbeit?",
           "Schlagen Sie ein gemütliches Treffen am Wochenende vor, um mehr zu erzählen."
-        ]
+        ],
+        sampleAnswer: "Liebe Anna,\n\nwie geht es dir? Wir haben uns schon lange nicht mehr gesehen! Letzten Monat habe ich meine neue Arbeit im Marketingbüro angefangen. Dort kümmere ich mich um unsere Kunden und plane soziale Medien. Mein Team ist super hilfsbereit und herzlich.\n\nWas mir besonders gut gefällt, ist unsere lange Mittagspause, weil meine Kollegen mir beim Essen immer viele lustige Geschichten erzählen.\n\nWie wäre es, wenn wir uns an diesem Wochenende um 17:00 Uhr in einem Café treffen würden? Ich möchte dir noch so viel erzählen!\n\nLiebe Grüße\nPoula"
       },
       {
         title: "Aufgabe 1 • Umzug in eine schöne neue Wohnung",
@@ -304,7 +305,8 @@ window.GOETHE_B1_DATA = {
           "Erzählen Sie, wie der Umzug gelaufen ist und wie Ihre neue Wohnung aussieht.",
           "Erklären Sie, warum Ihnen die Lage der Wohnung so gut gefällt.",
           "Laden Sie sie herzlich zum Kaffeetrinken oder Essen nächsten Samstag ein."
-        ]
+        ],
+        sampleAnswer: "Liebe Mia,\n\nschade, dass du beim Umzug nicht dabei sein konntest, aber zum Glück hat alles gut geklappt! Meine neue Wohnung ist sehr hell, hat zwei gemütliche Zimmer und sogar einen kleinen Balkon.\n\nDie Lage gefällt mir besonders gut, weil ein schöner Park und ein Supermarkt direkt um die Ecke sind. Außerdem fahre ich nur zehn Minuten mit dem Bus zur Arbeit.\n\nHast du nächsten Samstag Zeit? Ich möchte dich herzlich zum Kaffeetrinken zu mir einladen, damit du alles sehen kannst!\n\nLiebe Grüße\nPoula"
       },
       {
         title: "Aufgabe 1 • Vorbereitung auf die Deutschprüfung",
@@ -316,7 +318,8 @@ window.GOETHE_B1_DATA = {
           "Berichten Sie, wie Sie aktuell lernen (z. B. deutsche Podcasts hören, sprechen üben).",
           "Erklären Sie, warum Ihnen das Zertifikat für Ihre Zukunft wichtig ist.",
           "Fragen Sie lieb, ob Sie einmal zusammen per Video-Anruf auf Deutsch plaudern könnten."
-        ]
+        ],
+        sampleAnswer: "Liebe Clara,\n\nich hoffe, bei dir ist alles bestens! Momentan bereite ich mich intensiv auf meine B1-Prüfung am 12. Dezember vor. Jeden Tag höre ich deutsche Podcasts, lerne wichtige Redemittel und schreibe kurze Texte.\n\nDieses Zertifikat ist mir sehr wichtig, weil ich in Zukunft gern in Deutschland arbeiten und mich im Alltag sicher unterhalten möchte.\n\nHättest du vielleicht am Sonntag kurz Zeit, damit wir per Video-Anruf ein bisschen auf Deutsch plaudern könnten? Das würde mir riesig helfen!\n\nHerzliche Grüße\nPoula"
       }
     ],
     aufgabe2: [
@@ -330,7 +333,8 @@ window.GOETHE_B1_DATA = {
           "Äußern Sie freundlich Ihre Meinung zu Markus' Beitrag.",
           "Nennen Sie Vor- und Nachteile vom Bezahlen ohne Bargeld.",
           "Erzählen Sie, wie Sie persönlich und die Menschen in Indonesien im Alltag bezahlen."
-        ]
+        ],
+        sampleAnswer: "Ich habe den Beitrag von Markus mit großem Interesse gelesen und stimme ihm größtenteils zu. Digitales Bezahlen mit dem Handy oder der Karte ist wirklich praktisch, weil es an der Kasse schnell geht und man kein Kleingeld suchen muss.\n\nEinerseits ist es sehr bequem, andererseits gibt man manchmal unbemerkt mehr Geld aus, oder es gibt technische Probleme ohne Internet.\n\nIn Indonesien bezahlen heute fast alle jungen Leute per QR-Code mit dem Smartphone. Trotzdem habe ich für kleine Märkte immer noch ein bisschen Bargeld in der Tasche."
       },
       {
         title: "Aufgabe 2 • Forum: Fitnessstudio oder Sport im Freien?",
@@ -342,7 +346,8 @@ window.GOETHE_B1_DATA = {
           "Reagieren Sie auf Julias Kommentar (wie sehen Sie das?).",
           "Begründen Sie, wann ein Kurs/Studio schön ist und wann Bewegung draußen besser passt.",
           "Erzählen Sie kurz, was Sie selbst gern tun, um fit und entspannt zu bleiben."
-        ]
+        ],
+        sampleAnswer: "In diesem Punkt sehe ich das ähnlich wie Julia, obwohl beides seine Vorteile hat. Draußen im Park zu joggen ist nicht nur kostenlos, sondern man genießt auch die frische Luft. Wenn es aber stark regnet oder sehr heiß ist, bietet ein Fitnessstudio gute Geräte und motivierende Kurse.\n\nMeiner Meinung nach muss jeder selbst entscheiden, was besser in den Alltag passt. Ich persönlich gehe am Morgen am liebsten eine halbe Stunde spazieren und mache zu Hause leichtes Yoga, um fit und entspannt zu bleiben."
       },
       {
         title: "Aufgabe 2 • Forum: Weniger Plastik beim Einkaufen",
@@ -354,7 +359,8 @@ window.GOETHE_B1_DATA = {
           "Sagen Sie Ihre Meinung zu diesem Vorschlag.",
           "Erklären Sie, welche Vorteile und Schwierigkeiten das im Alltag bringt.",
           "Berichten Sie, was Sie selbst beim Einkaufen schon für die Umwelt tun."
-        ]
+        ],
+        sampleAnswer: "Ich finde den Vorschlag von Frau Weber sehr sinnvoll, denn Plastikmüll schadet unserer Natur und den Meeren extrem. Wenn Supermärkte keine Einweg-Plastiktüten mehr anbieten, gewöhnen sich die Kunden schnell an umweltfreundliche Alternativen.\n\nZwar ist es am Anfang etwas ungewohnt, wenn man bei spontanen Einkäufen seine Tasche vergisst, aber auf Dauer überwiegen die Vorteile klar.\n\nIch selbst nehme zum Einkaufen immer eine Stofftasche und eine eigene Trinkflasche mit, um im Alltag möglichst wenig Müll zu produzieren."
       }
     ],
     aufgabe3: [
@@ -368,7 +374,8 @@ window.GOETHE_B1_DATA = {
           "Schreiben Sie Herrn Schneider höflich (Sie-Form) und bitten Sie um Verständnis.",
           "Erklären Sie kurz, warum Sie am Freitagvormittag nicht zu Hause sind.",
           "Schlagen Sie höflich einen neuen Termin vor."
-        ]
+        ],
+        sampleAnswer: "Sehr geehrter Herr Schneider,\n\nleider kann ich bei unserem Termin am Freitag um 10:00 Uhr nicht zu Hause sein, da ich kurzfristig ein wichtiges Gespräch im Büro habe. Ich bitte Sie herzlich um Ihr Verständnis.\n\nWäre es möglich, die Reparatur auf Samstagvormittag um 10:00 Uhr zu verschieben?\n\nMit freundlichen Grüßen\nPoula"
       },
       {
         title: "Aufgabe 3 • Kursleiterin wegen Erkältung informieren",
@@ -380,7 +387,8 @@ window.GOETHE_B1_DATA = {
           "Entschuldigen Sie sich höflich für Ihr Fehlen.",
           "Nennen Sie kurz den Grund.",
           "Bitten Sie Frau Müller freundlich, Ihnen die Übungsblätter per E-Mail zu schicken."
-        ]
+        ],
+        sampleAnswer: "Sehr geehrte Frau Müller,\n\nes tut mir sehr leid, aber ich kann morgen Abend leider nicht zum Deutschkurs kommen, weil ich mich stark erkältet habe und Fieber habe.\n\nKönnten Sie mir bitte die Hausaufgaben und Übungsblätter per E-Mail schicken? Vielen Dank im Voraus!\n\nMit freundlichen Grüßen\nPoula"
       },
       {
         title: "Aufgabe 3 • Gesprächseinladung höflich verlegen",
@@ -392,7 +400,8 @@ window.GOETHE_B1_DATA = {
           "Bedanken Sie sich herzlich für die Einladung.",
           "Erklären Sie höflich, warum Sie am Dienstag um 14:00 Uhr nicht kommen können.",
           "Bitten Sie um einen Ersatztermin am Mittwoch oder Donnerstag."
-        ]
+        ],
+        sampleAnswer: "Sehr geehrte Frau Berger,\n\nvielen Dank für Ihre freundliche Einladung zum persönlichen Gespräch! Leider bin ich am Dienstag um 14:00 Uhr verhindert, da ich genau zu dieser Zeit meine offizielle Deutschprüfung ablege.\n\nWäre ein Ersatztermin am Mittwoch oder Donnerstag für Sie möglich?\n\nMit freundlichen Grüßen\nPoula"
       }
     ]
   },
