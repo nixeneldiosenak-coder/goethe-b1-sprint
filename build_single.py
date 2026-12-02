@@ -6,10 +6,10 @@ css = (root / "styles.css").read_text(encoding="utf-8")
 data_js = (root / "data.js").read_text(encoding="utf-8")
 app_js = (root / "app.js").read_text(encoding="utf-8")
 
-html = html.replace('  <link rel="manifest" href="manifest.json?v=5" />\n', "")
-html = html.replace('<link rel="stylesheet" href="styles.css?v=5" />', f"<style>\n{css}\n</style>")
+html = html.replace('  <link rel="manifest" href="manifest.json?v=6" />\n', "")
+html = html.replace('<link rel="stylesheet" href="styles.css?v=6" />', f"<style>\n{css}\n</style>")
 html = html.replace(
-    '<script src="data.js?v=5"></script>\n  <script src="app.js?v=5"></script>',
+    '<script src="data.js?v=6"></script>\n  <script src="app.js?v=6"></script>',
     f"<script>\n{data_js}\n{app_js}\n</script>",
 )
 

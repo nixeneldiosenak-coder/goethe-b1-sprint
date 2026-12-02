@@ -10,8 +10,8 @@
   <title>Goethe B1 Blossom 🌸 — 12 Des</title>
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="apple-touch-icon.png" />
-  <link rel="manifest" href="manifest.json?v=5" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="manifest" href="manifest.json?v=6" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <div class="de-stripe"></div>
@@ -165,6 +165,7 @@
           </div>
 
           <div class="prompt-box">
+            <div class="tap-word-hint">👆 Ketuk kata Jerman mana saja untuk lihat arti &amp; cara pakainya!</div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <strong id="sp1Title" style="font-size:0.95rem;"></strong>
               <button id="sp1NextBtn" type="button" class="pill-btn" style="flex:0 0 auto;">🎲 Topik Lain</button>
@@ -251,32 +252,58 @@
           </div>
         </div>
 
-        <!-- AI Sprechen Coach (Voice Dictation on iPad/iPhone) -->
+        <!-- Real Audio AI Examiner for Sprechen -->
         <div class="card">
-          <h3 class="section-title">🎤 Nilai Latihan Bicara dengan AI</h3>
-          <p class="subtext">Tips iPad/iPhone: Aktifkan keyboard <strong>Deutsch (Jerman)</strong>, ketuk ikon mikrofon 🎙️ di keyboard HP/iPad lalu bicaralah menjawab soal di atas. Setelah teksnya muncul, klik tombol nilai!</p>
-          <textarea id="spTranscriptEditor" class="editor" style="min-height:110px; margin-top:10px;" placeholder="Ketuk di sini lalu nyalakan mikrofon keyboard Jermanmu (atau ketik transkrip ucapanmu)... 🌸"></textarea>
-          <div class="btn-row">
-            <button id="gradeSprechenAiBtn" type="button" class="btn btn-primary" style="flex:1;">✨ Nilai Ucapan Sprechen Saya</button>
-            <button id="clearSpTranscriptBtn" type="button" class="btn btn-secondary">🗑️</button>
+          <h3 class="section-title">🎙️ Rekam Suaramu — Didengar &amp; Dinilai Langsung oleh AI!</h3>
+          <p class="subtext">Kamu tidak perlu menilai diri sendiri lagi! Tekan <strong>Mulai Rekam Suara</strong>, bicaralah menjawab soal di atas, lalu biarkan Penguji AI mendengarkan rekaman suara aslimu untuk menilai pelafalan (<em>Aussprache</em>), kelancaran, serta pilihan katamu 🌸</p>
+
+          <div class="recorder-studio">
+            <div class="rec-live-bar">
+              <div class="rec-indicator">
+                <span id="recDot" class="rec-dot"></span>
+                <span id="recTimeLabel">00:00</span>
+                <span id="recStatusText" style="font-size:0.78rem; font-weight:600; color:var(--text-muted);">Siap merekam</span>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button id="recToggleBtn" type="button" class="btn btn-primary">🎙️ Mulai Rekam Suara</button>
+                <label class="btn btn-secondary" style="margin:0; cursor:pointer;" title="Unggah file Voice Memo jika sudah rekam sebelumnya">
+                  📂 Pilih Audio
+                  <input id="audioUploadInput" type="file" accept="audio/*" style="display:none;" />
+                </label>
+              </div>
+            </div>
+            <audio id="spAudioPlayer" class="audio-preview" controls style="display:none;"></audio>
           </div>
+
+          <div class="btn-row">
+            <button id="gradeSprechenAudioBtn" type="button" class="btn btn-success" style="flex:2;" disabled>✨ Kirim Rekaman Suara untuk Dinilai AI</button>
+            <button id="clearSpAudioBtn" type="button" class="btn btn-secondary">🗑️ Reset</button>
+          </div>
+
+          <details style="margin-top:12px;">
+            <summary style="cursor:pointer; font-size:0.82rem; font-weight:700; color:var(--text-muted);">⌨️ Atau nilai lewat teks transkrip (opsional jika sedang di tempat ramai)</summary>
+            <textarea id="spTranscriptEditor" class="editor" style="min-height:95px; margin-top:8px;" placeholder="Ketik atau dikte ucapan bahasa Jermanmu di sini..."></textarea>
+            <div class="btn-row">
+              <button id="gradeSprechenAiBtn" type="button" class="btn btn-secondary btn-block">✨ Nilai Transkrip Teks Ini</button>
+            </div>
+          </details>
+
           <div id="spAiResultBox"></div>
         </div>
 
-        <!-- Self-Evaluation Rubric Sprechen -->
-        <div class="card">
-          <h3 class="section-title">✨ Refleksi Latihan Sprechen Barusan</h3>
-          <p class="subtext">Centang bagian yang sudah berhasil kamu lakukan di rekaman suara tadi:</p>
-          <div class="task-list" id="sprechenRubricList">
+        <!-- Optional Self-Evaluation Rubric Sprechen (Offline Fallback) -->
+        <details class="card" style="padding:14px 18px;">
+          <summary style="cursor:pointer; font-weight:800; font-size:0.9rem;">📝 Ceklis Refleksi Mandiri (Opsional jika sedang Offline)</summary>
+          <div class="task-list" id="sprechenRubricList" style="margin-top:10px;">
             <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Semua poin diskusi / 5 slide sudah terbahas lengkap (Erfüllung)</span></label>
-            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Kalimat cukup mengalir & tersambung pakai weil / obwohl / deshalb (Kohärenz)</span></label>
-            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Sudah menyelipkan minimal 3 Redemittel B1 & kata sopan könnten / würden / sollten</span></label>
-            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Suara & pelafalan terdengar jelas meski masih ada sedikit salah artikel (Aussprache)</span></label>
+            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Kalimat cukup mengalir &amp; tersambung pakai weil / obwohl / deshalb (Kohärenz)</span></label>
+            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Sudah menyelipkan minimal 3 Redemittel B1 &amp; kata sopan könnten / würden / sollten</span></label>
+            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Suara &amp; pelafalan terdengar jelas meski masih ada sedikit salah artikel (Aussprache)</span></label>
           </div>
           <div class="btn-row">
-            <button id="saveSprechenScoreBtn" type="button" class="btn btn-success btn-block">💕 Simpan ke Indikator Sprechen</button>
+            <button id="saveSprechenScoreBtn" type="button" class="btn btn-secondary btn-block">Simpan Estimasi Mandiri</button>
           </div>
-        </div>
+        </details>
       </section>
 
       <!-- TAB 4: SCHREIBEN WORKBENCH -->
@@ -305,6 +332,7 @@
           </div>
 
           <div class="prompt-box">
+            <div class="tap-word-hint">👆 Ketuk kata Jerman mana saja di soal / contoh untuk lihat pop-up artinya!</div>
             <p id="schSituation" style="font-size:0.88rem; margin:0 0 8px;"></p>
             <ul id="schPoints" class="guide-points"></ul>
           </div>
@@ -351,15 +379,37 @@
         </div>
       </section>
 
-      <!-- TAB 5: TOOLKIT (REDEMITTEL + TRYOUT KALKULATOR) -->
+      <!-- TAB 5: TOOLKIT (GLOSARIUM INTERAKTIF + REDEMITTEL + TRYOUT KALKULATOR) -->
       <section id="tab-toolkit" class="tab-panel">
         <div class="pill-tabs">
-          <button type="button" class="pill-btn active" data-toolkit-sub="redemittel">🌷 Kartu Redemittel</button>
-          <button type="button" class="pill-btn" data-toolkit-sub="tryout">🧮 Hitung Skor Tryout</button>
+          <button type="button" class="pill-btn active" data-toolkit-sub="glossary">📖 Glosarium B1</button>
+          <button type="button" class="pill-btn" data-toolkit-sub="redemittel">🌷 Redemittel</button>
+          <button type="button" class="pill-btn" data-toolkit-sub="tryout">🧮 Skor Tryout</button>
+        </div>
+
+        <!-- Sub-panel Interactive Glossary -->
+        <div id="toolkitGlossaryPanel">
+          <div class="card hero-card">
+            <h2 class="section-title">📖 Glosarium Kontekstual Goethe B1</h2>
+            <p class="subtext">Bukan sekadar kamus biasa: lengkap dengan <strong>arti akurat, pasangan kata yang tepat (kolokasi), jebakan kata mirip</strong>, serta tombol <strong>🔊 cara baca Jerman</strong>! Kosakata baru dari koreksi AI juga otomatis tersimpan ke sini 💕</p>
+            <div style="margin-top:10px;">
+              <input id="glossarySearchInput" type="search" class="search-input" placeholder="🔍 Cari kata Jerman atau arti Indonesia (misal: Aufgabe, janji, lingkungan)..." />
+            </div>
+            <div class="pill-tabs" style="margin-top:10px; margin-bottom:0;" id="glossaryFilterPills">
+              <button type="button" class="pill-btn active" data-gl-theme="all">🌸 Semua</button>
+              <button type="button" class="pill-btn" data-gl-theme="custom">⭐ Dari Koreksiku (<span id="customGlCount">0</span>)</button>
+              <button type="button" class="pill-btn" data-gl-theme="jebakan">⚠️ Jebakan Mirip</button>
+              <button type="button" class="pill-btn" data-gl-theme="arbeit">💼 Kerja</button>
+              <button type="button" class="pill-btn" data-gl-theme="alltag">🏠 Keseharian</button>
+              <button type="button" class="pill-btn" data-gl-theme="umwelt">🌿 Lingkungan &amp; Sehat</button>
+              <button type="button" class="pill-btn" data-gl-theme="meinung">💬 Opini</button>
+            </div>
+          </div>
+          <div id="glossaryListContainer"></div>
         </div>
 
         <!-- Sub-panel Redemittel -->
-        <div id="toolkitRedemittelPanel">
+        <div id="toolkitRedemittelPanel" style="display:none;">
           <div class="card hero-card">
             <div class="section-header">
               <div>
@@ -457,8 +507,8 @@
           <span>Schreiben</span>
         </button>
         <button type="button" class="nav-item" data-tab="toolkit">
-          <span class="nav-icon">✨</span>
-          <span>Kartu & Skor</span>
+          <span class="nav-icon">📖</span>
+          <span>Glosarium</span>
         </button>
       </div>
     </nav>
@@ -492,7 +542,36 @@
     </div>
   </div>
 
-  <script src="data.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <!-- Pop-up Penjelasan Kosakata Interaktif (Tap-Kata) -->
+  <div id="wordPopupModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wpWordTitle">
+    <div class="modal-card">
+      <div class="section-header" style="margin-bottom:6px;">
+        <div>
+          <span class="task-tag">📖 Kamus Kontekstual B1</span>
+          <h3 class="section-title" id="wpWordTitle" style="font-size:1.15rem; margin-top:4px;">erledigen</h3>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button id="wpSpeakBtn" type="button" class="tts-btn">🔊 Lafal</button>
+          <button id="wpCloseBtn" type="button" class="icon-btn" style="width:32px; height:32px;">✕</button>
+        </div>
+      </div>
+
+      <div id="wpMeaning" class="gl-meaning" style="font-size:0.95rem; margin-top:6px;"></div>
+
+      <div id="wpUsageBox" class="gl-usage" style="margin-top:10px;"></div>
+
+      <div id="wpExampleWrap" class="gl-example" style="margin-top:10px; padding:10px 12px; border-radius:10px; background:var(--bg-soft);">
+        <div id="wpExampleDe" style="font-weight:700;"></div>
+        <div id="wpExampleId" class="gl-example-id"></div>
+      </div>
+
+      <div class="btn-row" style="margin-top:14px;">
+        <button id="wpSaveGlossaryBtn" type="button" class="btn btn-primary btn-block">⭐ Simpan ke Glosariumku</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

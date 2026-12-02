@@ -438,5 +438,444 @@ window.GOETHE_B1_DATA = {
     { cat: "schreiben", de: "Ich bitte Sie herzlich um Ihr Verständnis, da ...", id: "Saya mohon sekali pengertian Anda, karena ...", ex: "Ich bitte Sie herzlich um Ihr Verständnis, da ich leider stark erkältet bin." },
     { cat: "schreiben", de: "Wäre es möglich, unseren Termin auf ... zu verschieben?", id: "Apakah memungkinkan menggeser jadwal kita ke ...?", ex: "Wäre es möglich, unseren Termin auf nächsten Mittwochvormittag zu verschieben?" },
     { cat: "schreiben", de: "Mit freundlichen Grüßen (tanpa tanda koma setelahnya)", id: "Salam hormat (Penutup wajib Pesan Formal)", ex: "Vielen Dank im Voraus für Ihre Mühe.\nMit freundlichen Grüßen\n[Nama Lengkap]" }
-  ]
+  ],
+
+  glossary: [
+    // JEBAKAN KATA MIRIP (FALSE FRIENDS & SERING TERTUKAR DI B1)
+    {
+      word: "die Aufgabe, -n",
+      theme: "jebakan",
+      meaning: "tugas / pekerjaan yang harus diselesaikan",
+      usage: "Dipasangkan dengan kata kerja 'erledigen' (menyelesaikan) atau 'übernehmen' (mengambil alih). JANGAN tertukar dengan 'die Ausgabe' (pengeluaran uang)!",
+      example: "In meinem neuen Job habe ich jeden Tag viele spannende Aufgaben.",
+      exampleId: "Di pekerjaan baruku, setiap hari aku punya banyak tugas menarik."
+    },
+    {
+      word: "die Ausgabe, -n",
+      theme: "jebakan",
+      meaning: "pengeluaran biaya / ongkos",
+      usage: "Berasal dari 'Geld ausgeben' (mengeluarkan uang). Dipakai saat bicara soal anggaran, sewa kos, atau belanja.",
+      example: "Wenn man allein wohnt, hat man hohe monatliche Ausgaben für Miete und Strom.",
+      exampleId: "Kalau tinggal sendiri, kita punya pengeluaran bulanan yang tinggi untuk sewa dan listrik."
+    },
+    {
+      word: "die Geschichte, -n",
+      theme: "jebakan",
+      meaning: "cerita / kisah / sejarah",
+      usage: "Pasangan alaminya adalah 'eine Geschichte erzählen' (menceritakan sebuah kisah). Jangan tertukar dengan 'das Gesicht, -er' (wajah)!",
+      example: "Beim Mittagessen erzählen mir meine Kollegen immer lustige Geschichten.",
+      exampleId: "Saat makan siang, rekan-rekan kerjaku selalu menceritakan kisah lucu kepadaku."
+    },
+    {
+      word: "deshalb / deswegen",
+      theme: "jebakan",
+      meaning: "oleh karena itu / makanya (menyatakan AKIBAT)",
+      usage: "Kata kerja langsung diletakkan setelah 'deshalb' (Posisi ke-2). Jangan pakai 'damit' kalau maksudmu 'jadi/makanya'!",
+      example: "Ich habe am Wochenende frei, deshalb möchte ich mich gern mit dir treffen.",
+      exampleId: "Aku libur di akhir pekan, makanya aku ingin bertemu denganmu."
+    },
+    {
+      word: "damit",
+      theme: "jebakan",
+      meaning: "supaya / agar (menyatakan TUJUAN)",
+      usage: "Dipakai untuk anak kalimat tujuan (subjek bisa berbeda), dan kata kerja WAJIB dilempar ke paling belakang.",
+      example: "Ich schicke dir meinen Standort, damit du das Café leicht findest.",
+      exampleId: "Aku kirim lokasiku supaya kamu mudah menemukan kafenya."
+    },
+    {
+      word: "sich treffen (mit + Dativ)",
+      theme: "jebakan",
+      meaning: "bertemu / janjian ketemu",
+      usage: "Wajib memakai kata ganti refleksif (mich/uns)! Tanpa 'mich/uns', 'treffen' berarti mengenai sasaran/menembak.",
+      example: "Wollen wir uns am Samstag um 17 Uhr in einem Café treffen?",
+      exampleId: "Mau nggak kita ketemuan hari Sabtu jam 17 di sebuah kafe?"
+    },
+    {
+      word: "bekommen",
+      theme: "jebakan",
+      meaning: "mendapatkan / menerima (BUKAN 'menjadi'!)",
+      usage: "Jebakan klasik dari bahasa Inggris 'become'. Di Jerman: bekommen = mendapat, sedangkan 'menjadi' = werden!",
+      example: "Ich habe gestern eine Einladung zum Vorstellungsgespräch bekommen.",
+      exampleId: "Kemarin aku mendapatkan undangan wawancara kerja."
+    },
+    {
+      word: "eigen- / eigentlich",
+      theme: "jebakan",
+      meaning: "sebenarnya / sesungguhnya (sering mengecoh di ujian Hören!)",
+      usage: "Bukan 'actually' biasa—di soal Hören B1, 'eigentlich' sering menjadi sinyal bahwa pembicara akan membatalkan rencana atau berubah pikiran!",
+      example: "Eigentlich wollte ich mit dem Zug fahren, aber der Bus ist viel günstiger.",
+      exampleId: "Sebenarnya tadinya aku mau naik kereta, tapi bus jauh lebih murah."
+    },
+
+    // ARBEIT & BERUF (DUNIA KERJA)
+    {
+      word: "sich kümmern um (+ Akkusativ)",
+      theme: "arbeit",
+      meaning: "mengurus / menangani / merawat",
+      usage: "Kata kerja emas level B1 pengganti kata 'machen' yang terlalu dasar saat menjelaskan tugas kerja atau pembagian tugas di Sprechen Teil 1.",
+      example: "Im Büro kümmere ich mich um die Kunden und die Terminplanung.",
+      exampleId: "Di kantor aku mengurus pelanggan dan penjadwalan janji."
+    },
+    {
+      word: "Erfahrungen sammeln / machen",
+      theme: "arbeit",
+      meaning: "mengumpulkan / mendapatkan pengalaman",
+      usage: "Di bahasa Jerman kita tidak bilang 'Erfahrung haben' untuk proses baru, melainkan 'gute/wertvolle Erfahrungen sammeln' atau 'machen'.",
+      example: "In den ersten Wochen konnte ich schon viele wertvolle Erfahrungen sammeln.",
+      exampleId: "Di minggu-minggu pertama aku sudah bisa mengumpulkan banyak pengalaman berharga."
+    },
+    {
+      word: "hilfsbereit & aufgeschlossen",
+      theme: "arbeit",
+      meaning: "suka menolong & terbuka/ramah",
+      usage: "Kosakata B1 yang jauh lebih bernilai tinggi daripada sekadar kata A1 'nett' atau 'gut' saat mendeskripsikan rekan kerja (Team).",
+      example: "Das gesamte Team ist sehr herzlich und hilfsbereit.",
+      exampleId: "Seluruh timnya sangat hangat dan suka membantu."
+    },
+    {
+      word: "verhindert sein",
+      theme: "arbeit",
+      meaning: "berhalangan hadir (bahasa sopan/formal)",
+      usage: "Sangat elegan dipakai pada Schreiben Aufgabe 3 (Pesan Formal) untuk menggantikan 'ich kann nicht kommen'.",
+      example: "Leider bin ich am Freitagvormittag geschäftlich verhindert.",
+      exampleId: "Sayangnya pada Jumat pagi saya berhalangan karena urusan pekerjaan."
+    },
+    {
+      word: "einen Termin verschieben / vereinbaren",
+      theme: "arbeit",
+      meaning: "menggeser jadwal janji / menyepakati janji baru",
+      usage: "Wajib dikuasai untuk Schreiben Aufgabe 3 dan Hören Teil 1.",
+      example: "Wäre es möglich, unseren Termin auf nächsten Mittwoch zu verschieben?",
+      exampleId: "Apakah memungkinkan untuk menggeser janji kita ke hari Rabu depan?"
+    },
+    {
+      word: "die Arbeitszeiten (Pl.) / flexibel",
+      theme: "arbeit",
+      meaning: "jam kerja / fleksibel",
+      usage: "Sering dipakai di topik Homeoffice atau menceritakan kelebihan pekerjaan baru.",
+      example: "Besonders gut gefallen mir die flexiblen Arbeitszeiten in dieser Firma.",
+      exampleId: "Yang paling aku sukai adalah jam kerja yang fleksibel di perusahaan ini."
+    },
+
+    // ALLTAG, WOHNEN & KONSUM (KESEHARIAN, TEMPAT TINGGAL & BELANJA)
+    {
+      word: "einziehen / umziehen / ausziehen",
+      theme: "alltag",
+      meaning: "pindah masuk / pindah rumah / pindah keluar",
+      usage: "Pakai kata kerja bantu 'sein' di bentuk Perfekt: 'Ich bin letzte Woche umgezogen' (bukan habe!).",
+      example: "Letzten Monat bin ich in eine helle Zweizimmerwohnung umgezogen.",
+      exampleId: "Bulan lalu aku pindah ke apartemen dua kamar yang terang."
+    },
+    {
+      word: "rund um die Uhr",
+      theme: "alltag",
+      meaning: "24 jam penuh / kapan saja tanpa batas waktu",
+      usage: "Idiom B1 favorit penguji saat membahas keuntungan belanja online atau internet.",
+      example: "Im Internet kann man bequem rund um die Uhr einkaufen.",
+      exampleId: "Di internet orang bisa berbelanja dengan nyaman kapan saja 24 jam."
+    },
+    {
+      word: "Zeit und Geld sparen",
+      theme: "alltag",
+      meaning: "menghemat waktu dan uang",
+      usage: "Argumen serbaguna untuk hampir semua topik Sprechen Teil 2 & Schreiben Aufgabe 2.",
+      example: "Wenn man zu Hause selbst kocht, spart man auf Dauer viel Geld.",
+      exampleId: "Kalau memasak sendiri di rumah, dalam jangka panjang kita menghemat banyak uang."
+    },
+    {
+      word: "bequem vs. gemütlich",
+      theme: "alltag",
+      meaning: "bequem = praktis/nyaman di badan; gemütlich = suasana hangat/betah",
+      usage: "Belanja online & sofa itu 'bequem', sedangkan kafe, kamar, atau ngobrol bareng sahabat itu 'gemütlich'!",
+      example: "Lass uns am Sonntag in einem gemütlichen Café Kaffee trinken!",
+      exampleId: "Yuk hari Minggu minum kopi di kafe yang nyaman dan hangat!"
+    },
+    {
+      word: "selbstständig werden",
+      theme: "alltag",
+      meaning: "menjadi mandiri",
+      usage: "Kata kunci utama untuk topik anak muda tinggal sendiri vs tinggal bersama orang tua.",
+      example: "Wenn junge Leute allein wohnen, werden sie viel schneller selbstständig.",
+      exampleId: "Kalau anak muda tinggal sendiri, mereka jauh lebih cepat menjadi mandiri."
+    },
+
+    // UMWELT, GESUNDHEIT & MEDIEN (LINGKUNGAN, KESEHATAN & MEDIA)
+    {
+      word: "umweltfreundlich / umweltbewusst",
+      theme: "umwelt",
+      meaning: "ramah lingkungan / sadar lingkungan",
+      usage: "Gunakan saat membahas transportasi umum, plastik, atau gaya hidup modern.",
+      example: "Mit der Bahn zu fahren ist viel umweltfreundlicher als mit dem eigenen Auto.",
+      exampleId: "Naik kereta jauh lebih ramah lingkungan daripada naik mobil pribadi."
+    },
+    {
+      word: "Müll vermeiden / reduzieren",
+      theme: "umwelt",
+      meaning: "menghindari / mengurangi sampah",
+      usage: "Pasangan kata tepat untuk topik larangan plastik atau belanja online (Verpackungsmüll).",
+      example: "Ich nehme immer eine Stofftasche mit, um Plastikmüll zu vermeiden.",
+      exampleId: "Aku selalu membawa tas kain untuk menghindari sampah plastik."
+    },
+    {
+      word: "Stress abbauen",
+      theme: "umwelt",
+      meaning: "meredakan / menghilangkan stres",
+      usage: "Kolokasi asli Jerman (bukan 'Stress verlieren'). Sangat bagus untuk topik olahraga, hobi, atau liburan.",
+      example: "Regelmäßige Bewegung an der frischen Luft hilft mir, Stress abzubauen.",
+      exampleId: "Bergerak rutin di udara segar membantuku meredakan stres."
+    },
+    {
+      word: "auf die Ernährung achten",
+      theme: "umwelt",
+      meaning: "memperhatikan pola makan",
+      usage: "Selalu memakai preposisi 'auf + Akkusativ'. Cocok untuk topik Fast Food vs memasak sendiri.",
+      example: "Obwohl ich viel arbeite, versuche ich auf eine gesunde Ernährung zu achten.",
+      exampleId: "Meskipun aku banyak bekerja, aku berusaha memperhatikan pola makan sehat."
+    },
+
+    // OPINI & DISKUSI ELEGAN B1 (MEINUNG & ARGUMENTATION)
+    {
+      word: "überwiegen (die Vorteile überwiegen)",
+      theme: "meinung",
+      meaning: "lebih dominan / lebih berat timbangannya",
+      usage: "Kalimat penutup level tinggi untuk Slide 4 Sprechen & Schreiben Aufgabe 2 setelah menyebut pro-kontra!",
+      example: "Es gibt zwar ein paar Nachteile, aber meiner Meinung nach überwiegen die Vorteile.",
+      exampleId: "Memang ada beberapa kekurangan, tapi menurutku kelebihannya lebih dominan."
+    },
+    {
+      word: "eine wichtige Rolle spielen",
+      theme: "meinung",
+      meaning: "memainkan peran penting",
+      usage: "Sangat alami dipakai di Slide 3 (Situasi di Indonesia) atau pembuka opini forum.",
+      example: "Soziale Medien spielen heute im Alltag fast aller Menschen eine große Rolle.",
+      exampleId: "Media sosial dewasa ini memainkan peran besar dalam keseharian hampir semua orang."
+    },
+    {
+      word: "zustimmen (+ Dativ) / anderer Meinung sein",
+      theme: "meinung",
+      meaning: "setuju dengan seseorang / berbeda pendapat",
+      usage: "Ingat 'zustimmen' diikuti Dativ: 'Ich stimme dir / Herrn Markus vollkommen zu!'",
+      example: "Ich kann der Aussage von Julia nur teilweise zustimmen.",
+      exampleId: "Saya hanya bisa setuju sebagian dengan pernyataan Julia."
+    },
+    {
+      word: "einverstanden sein (mit + Dativ)",
+      theme: "meinung",
+      meaning: "sepakat / setuju terhadap suatu usulan",
+      usage: "Andalan utama di Sprechen Teil 1 saat menerima ide dari pasangan bicara.",
+      example: "Super, mit diesem Vorschlag bin ich sofort einverstanden!",
+      exampleId: "Bagus sekali, aku langsung sepakat dengan usulan ini!"
+    }
+  ],
+
+  // Kamus Instan Klik-Kata (0ms Offline + diperkaya otomatis oleh AI untuk kata lainnya)
+  wordPopupBank: {
+    "erledigen": {
+      lemma: "erledigen (erledigt, hat erledigt)",
+      meaning: "menyelesaikan / membereskan urusan sampai tuntas",
+      usage: "Dipakai khusus untuk tugas (Aufgaben), pekerjaan kantor, atau urusan penting (Post/Einkäufe erledigen). Terdengar jauh lebih natural di level B1 daripada sekadar kata 'machen'!",
+      example: "Ich muss heute im Büro noch zwei wichtige Aufgaben erledigen.",
+      exampleId: "Hari ini di kantor aku masih harus menyelesaikan dua tugas penting."
+    },
+    "aufgabe": {
+      lemma: "die Aufgabe, -n",
+      meaning: "tugas / pekerjaan / soal",
+      usage: "Sering dipasangkan dengan 'erledigen' (menyelesaikan) atau 'übernehmen' (mengambil tugas). Jangan tertukar dengan 'die Ausgabe' (pengeluaran biaya)!",
+      example: "In meiner neuen Firma habe ich viele spannende Aufgaben.",
+      exampleId: "Di perusahaan baruku, aku punya banyak tugas yang menarik."
+    },
+    "aufgaben": { ref: "aufgabe" },
+    "ausgabe": {
+      lemma: "die Ausgabe, -n",
+      meaning: "pengeluaran uang / biaya",
+      usage: "Berasal dari kata kerja 'Geld ausgeben' (mengeluarkan uang).",
+      example: "Als Student muss man auf seine monatlichen Ausgaben achten.",
+      exampleId: "Sebagai mahasiswa kita harus memperhatikan pengeluaran bulanan."
+    },
+    "ausgaben": { ref: "ausgabe" },
+    "kümmern": {
+      lemma: "sich kümmern um (+ Akkusativ)",
+      meaning: "mengurus / menangani / merawat",
+      usage: "Wajib memakai kata ganti refleksif (ich kümmere mich um...). Sangat bagus dipakai di Sprechen Teil 1 saat membagi tugas dengan teman!",
+      example: "Ich kümmere mich um das Geschenk, und du kaufst die Getränke.",
+      exampleId: "Aku yang mengurus hadiahnya, dan kamu yang membeli minumannya."
+    },
+    "kümmere": { ref: "kümmern" },
+    "kümmerst": { ref: "kümmern" },
+    "übernehmen": {
+      lemma: "übernehmen (übernimmt, hat übernommen)",
+      meaning: "mengambil alih / memegang tanggung jawab tugas",
+      usage: "Digunakan saat menawarkan diri memegang suatu tugas (eine Aufgabe / die Kosten übernehmen).",
+      example: "Wer übernimmt welche Aufgabe beim Umzug?",
+      exampleId: "Siapa yang memegang tugas apa saat pindahan nanti?"
+    },
+    "übernimmt": { ref: "übernehmen" },
+    "verschieben": {
+      lemma: "verschieben (verschiebt, hat verschoben)",
+      meaning: "menggeser / menunda jadwal ke waktu lain",
+      usage: "Pasangan kata wajib untuk Schreiben Aufgabe 3: 'einen Termin auf + [Hari] verschieben'.",
+      example: "Wäre es möglich, unseren Termin auf Freitag zu verschieben?",
+      exampleId: "Apakah memungkinkan menggeser janji kita ke hari Jumat?"
+    },
+    "verlegen": { ref: "verschieben" },
+    "verhindert": {
+      lemma: "verhindert sein (Adjektiv/Partizip)",
+      meaning: "berhalangan hadir (bahasa formal & sopan)",
+      usage: "Cara paling elegan di surat resmi (Aufgabe 3) untuk mengatakan 'tidak bisa datang' (menggantikan 'ich kann nicht kommen').",
+      example: "Leider bin ich am Dienstag um 14 Uhr geschäftlich verhindert.",
+      exampleId: "Sayangnya hari Selasa jam 14 saya berhalangan hadir karena urusan kerja."
+    },
+    "überwiegen": {
+      lemma: "überwiegen (überwiegt, hat überwogen)",
+      meaning: "lebih dominan / lebih berat timbangannya",
+      usage: "Senjata pamungkas di penutup argumen Pro-Kontra: 'Meiner Meinung nach überwiegen die Vorteile.'",
+      example: "Trotz kleiner Nachteile überwiegen für mich die Vorteile.",
+      exampleId: "Meski ada kekurangan kecil, buatku kelebihannya tetap lebih dominan."
+    },
+    "vorschlagen": {
+      lemma: "vorschlagen (schlägt vor, hat vorgeschlagen)",
+      meaning: "mengusulkan / memberi saran rencana",
+      usage: "Kata kerja pisah (trennbares Verb): 'Ich schlage vor, dass wir...'",
+      example: "Ich schlage vor, dass wir uns am Bahnhof treffen.",
+      exampleId: "Aku mengusulkan agar kita bertemu di stasiun."
+    },
+    "schlage": { ref: "vorschlagen" },
+    "schlagen": { ref: "vorschlagen" },
+    "vorschlag": {
+      lemma: "der Vorschlag, -¨e",
+      meaning: "usulan / saran ide",
+      usage: "Bentuk kata benda dari 'vorschlagen'. Sering dipakai: 'Das ist ein guter Vorschlag!'",
+      example: "Was hältst du von meinem Vorschlag?",
+      exampleId: "Bagaimana pendapatmu tentang usulanku?"
+    },
+    "begründen": {
+      lemma: "begründen (begründet, hat begründet)",
+      meaning: "memberikan alasan / mendasari pendapat",
+      usage: "Sering muncul di instruksi soal Goethe ('Begründen Sie...') — artinya kamu wajib menulis kalimat alasan pakai 'weil', 'da', atau 'denn'!",
+      example: "Bitte begründen Sie Ihre Meinung mit einem Beispiel.",
+      exampleId: "Tolong berikan alasan atas pendapat Anda disertai contoh."
+    },
+    "äußern": {
+      lemma: "äußern / seine Meinung äußern",
+      meaning: "mengungkapkan / menyampaikan pendapat",
+      usage: "Lebih formal dan bernilai B1 dibanding 'sagen': 'Ich möchte meine Meinung zu diesem Thema äußern.'",
+      example: "Im Forum äußern viele Leser ihre Meinung zum Plastikverbot.",
+      exampleId: "Di forum, banyak pembaca menyampaikan pendapat mereka soal larangan plastik."
+    },
+    "einrichten": {
+      lemma: "einrichten (richtet ein, hat eingerichtet)",
+      meaning: "menata perabotan / mendekorasi ruangan",
+      usage: "Dipakai saat mengisi rumah atau apartemen baru dengan furnitur.",
+      example: "Am Samstag helfen wir ihr, die neue Wohnung gemütlich einzurichten.",
+      exampleId: "Hari Sabtu kami membantunya menata apartemen baru dengan nyaman."
+    },
+    "besorgen": {
+      lemma: "besorgen (besorgt, hat besorgt)",
+      meaning: "mencari & membelikan / mengupayakan barang",
+      usage: "Mirip 'kaufen', tapi bernuansa pergi mengurus/membeli sesuatu yang dibutuhkan untuk acara.",
+      example: "Ich kann vor der Party noch Getränke und Obst besorgen.",
+      exampleId: "Aku bisa membelikan minuman dan buah sebelum pestanya."
+    },
+    "heimlich": {
+      lemma: "heimlich (Adjektiv/Adverb)",
+      meaning: "diam-diam / secara rahasia",
+      usage: "Sering muncul di skenario kejutan ulang tahun atau pesta perpisahan (Überraschungsparty).",
+      example: "Wir laden alle Kollegen heimlich ein, damit Sarah nichts merkt.",
+      exampleId: "Kita mengundang semua rekan kerja diam-diam supaya Sarah tidak sadar."
+    },
+    "stattfinden": {
+      lemma: "stattfinden (findet statt, hat stattgefunden)",
+      meaning: "berlangsung / diadakan (untuk acara/ujian)",
+      usage: "Kata kerja pisah untuk jadwal acara: 'Die Party findet am Samstag statt.'",
+      example: "Wann und wo soll das Treffen stattfinden?",
+      exampleId: "Kapan dan di mana pertemuannya akan diadakan?"
+    },
+    "statt": { ref: "stattfinden" },
+    "gemütlich": {
+      lemma: "gemütlich (Adjektiv)",
+      meaning: "nyaman, hangat, bikin betah (untuk suasana/tempat)",
+      usage: "Dipakai untuk suasana kafe, ruang tamu, atau kumpul santai bersama teman. (Kalau nyaman secara fungsi/alat pakai 'bequem').",
+      example: "Wollen wir am Wochenende in einem gemütlichen Café plaudern?",
+      exampleId: "Mau nggak akhir pekan nanti ngobrol santai di kafe yang nyaman?"
+    },
+    "bequem": {
+      lemma: "bequem (Adjektiv)",
+      meaning: "praktis / tidak repot / empuk nyaman di badan",
+      usage: "Dipakai untuk belanja online dari sofa, sepatu, atau kursi.",
+      example: "Online-Shopping ist sehr bequem, weil man nicht aus dem Haus muss.",
+      exampleId: "Belanja online sangat praktis karena kita tidak perlu keluar rumah."
+    },
+    "plaudern": {
+      lemma: "plaudern (plaudert, hat geplaudert)",
+      meaning: "mengobrol santai / bercengkerama akrab",
+      usage: "Kata manis level B1 untuk email ke sahabat (Aufgabe 1), lebih hidup daripada sekadar 'sprechen'.",
+      example: "Lass uns bei einer Tasse Kaffee gemütlich miteinander plaudern!",
+      exampleId: "Yuk kita ngobrol akrab sambil minum secangkir kopi!"
+    },
+    "abschaffen": {
+      lemma: "abschaffen (schafft ab, hat abgeschafft)",
+      meaning: "menghapuskan / meniadakan aturan atau kebiasaan",
+      usage: "Sering keluar di soal debat B1 (Aufgabe 2): 'Bargeld abschaffen' (menghapus uang tunai) atau 'Plastiktüten abschaffen'.",
+      example: "Sollten Einweg-Plastiktüten im Supermarkt komplett abgeschafft werden?",
+      exampleId: "Apakah kantong plastik sekali pakai di supermarket sebaiknya dihapuskan total?"
+    },
+    "abgeschafft": { ref: "abschaffen" },
+    "vermeiden": {
+      lemma: "vermeiden (vermeidet, hat vermieden)",
+      meaning: "menghindari / mencegah",
+      usage: "Pasangan kata populer B1: 'Müll vermeiden' (menghindari sampah), 'Stress/Fehler vermeiden'.",
+      example: "Ich nutze eine Stofftasche, um unnötigen Plastikmüll zu vermeiden.",
+      exampleId: "Aku memakai tas kain untuk menghindari sampah plastik yang tidak perlu."
+    },
+    "ersatztermin": {
+      lemma: "der Ersatztermin, -e",
+      meaning: "jadwal pengganti",
+      usage: "Gabungan 'Ersatz' (pengganti) + 'Termin' (janji). Kata kunci emas untuk Schreiben Aufgabe 3!",
+      example: "Könnten Sie mir bitte einen Ersatztermin in der nächsten Woche geben?",
+      exampleId: "Bisakah Anda memberikan jadwal pengganti untuk saya minggu depan?"
+    },
+    "verständnis": {
+      lemma: "das Verständnis (um Verständnis bitten)",
+      meaning: "pengertian / permakluman",
+      usage: "Frasa sopan wajib di surat izin/pembatalan: 'Ich bitte Sie herzlich um Ihr Verständnis.'",
+      example: "Vielen Dank im Voraus für Ihr Verständnis!",
+      exampleId: "Terima kasih banyak sebelumnya atas pengertian Anda!"
+    },
+    "kurzfristig": {
+      lemma: "kurzfristig (Adjektiv/Adverb)",
+      meaning: "mendadak / dalam waktu dekat yang singkat",
+      usage: "Dipakai saat menjelaskan pembatalan janji karena ada urusan mendadak.",
+      example: "Leider habe ich kurzfristig einen wichtigen Geschäftstermin bekommen.",
+      exampleId: "Sayangnya saya mendadak mendapat jadwal urusan kantor yang penting."
+    },
+    "größtenteils": {
+      lemma: "größtenteils (Adverb)",
+      meaning: "sebagian besar / pada umumnya",
+      usage: "Membuat kalimat persetujuan di Opini Forum (Aufgabe 2) terdengar matang: 'Ich stimme ihm größtenteils zu.'",
+      example: "Ich bin größtenteils derselben Meinung wie Markus.",
+      exampleId: "Sebagian besar saya sependapat dengan Markus."
+    },
+    "aufmerksamkeit": {
+      lemma: "die Aufmerksamkeit",
+      meaning: "perhatian / atensi",
+      usage: "Kalimat penutup wajib presentasi Sprechen Teil 2: 'Vielen Dank für Ihre Aufmerksamkeit!'",
+      example: "Damit komme ich zum Schluss. Vielen Dank für Ihre Aufmerksamkeit!",
+      exampleId: "Dengan ini saya sampai di penghujung presentasi. Terima kasih banyak atas perhatian Anda!"
+    },
+    "einleitung": {
+      lemma: "die Einleitung, -en",
+      meaning: "pembukaan / pengantar",
+      usage: "Bagian pertama (Folie 1) saat membuka presentasi Sprechen Teil 2.",
+      example: "In der Einleitung nenne ich kurz das Thema meiner Präsentation.",
+      exampleId: "Di bagian pembukaan saya menyebutkan secara singkat topik presentasi saya."
+    },
+    "erfahrung": {
+      lemma: "die Erfahrung, -en",
+      meaning: "pengalaman",
+      usage: "Gunakan bentuk jamak 'gute Erfahrungen machen/sammeln' atau 'aus meiner eigenen Erfahrung'.",
+      example: "Aus meiner persönlichen Erfahrung kann ich sagen, dass Podcasts sehr helfen.",
+      exampleId: "Dari pengalaman pribadiku, aku bisa mengatakan bahwa podcast sangat membantu."
+    },
+    "erfahrungen": { ref: "erfahrung" }
+  }
 };

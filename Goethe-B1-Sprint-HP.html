@@ -951,6 +951,206 @@ input.num-input {
   background: var(--mint);
 }
 
+/* Deep Correction Nuance Boxes */
+.corr-detail-box {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--bg-subtle);
+  font-size: 0.8rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.corr-detail-label {
+  font-weight: 800;
+  color: var(--accent-strong);
+}
+
+[data-theme="dark"] .corr-detail-label {
+  color: var(--accent);
+}
+
+.diagnosis-banner {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+/* Voice Recorder Studio */
+.recorder-studio {
+  background: linear-gradient(145deg, var(--accent-soft), var(--bg-subtle));
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-top: 10px;
+}
+
+.rec-live-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rec-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.rec-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.rec-dot.recording {
+  background: #e11d48;
+  box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.22);
+  animation: pulseRec 1s infinite ease-in-out;
+}
+
+@keyframes pulseRec {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.65; }
+}
+
+.audio-preview {
+  width: 100%;
+  margin-top: 10px;
+  height: 40px;
+  border-radius: 999px;
+}
+
+/* Interactive Glossary Cards */
+.search-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.2);
+}
+
+.glossary-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+}
+
+.gl-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gl-word {
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.gl-meaning {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--accent-strong);
+  margin-top: 3px;
+}
+
+[data-theme="dark"] .gl-meaning {
+  color: var(--accent);
+}
+
+.gl-usage {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.gl-example {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  color: var(--text);
+}
+
+.gl-example-id {
+  font-size: 0.79rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.tts-btn {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Interactive Clickable German Word Tokens */
+.de-word-token {
+  cursor: pointer;
+  border-bottom: 1.5px dotted rgba(219, 70, 131, 0.42);
+  border-radius: 4px;
+  padding: 0 1px;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.de-word-token:hover,
+.de-word-token:active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  border-bottom-style: solid;
+}
+
+.tap-word-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+[data-theme="dark"] .tap-word-hint {
+  color: var(--accent);
+}
+
+
+
 
 </style>
 </head>
@@ -1106,6 +1306,7 @@ input.num-input {
           </div>
 
           <div class="prompt-box">
+            <div class="tap-word-hint">👆 Ketuk kata Jerman mana saja untuk lihat arti &amp; cara pakainya!</div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <strong id="sp1Title" style="font-size:0.95rem;"></strong>
               <button id="sp1NextBtn" type="button" class="pill-btn" style="flex:0 0 auto;">🎲 Topik Lain</button>
@@ -1192,32 +1393,58 @@ input.num-input {
           </div>
         </div>
 
-        <!-- AI Sprechen Coach (Voice Dictation on iPad/iPhone) -->
+        <!-- Real Audio AI Examiner for Sprechen -->
         <div class="card">
-          <h3 class="section-title">🎤 Nilai Latihan Bicara dengan AI</h3>
-          <p class="subtext">Tips iPad/iPhone: Aktifkan keyboard <strong>Deutsch (Jerman)</strong>, ketuk ikon mikrofon 🎙️ di keyboard HP/iPad lalu bicaralah menjawab soal di atas. Setelah teksnya muncul, klik tombol nilai!</p>
-          <textarea id="spTranscriptEditor" class="editor" style="min-height:110px; margin-top:10px;" placeholder="Ketuk di sini lalu nyalakan mikrofon keyboard Jermanmu (atau ketik transkrip ucapanmu)... 🌸"></textarea>
-          <div class="btn-row">
-            <button id="gradeSprechenAiBtn" type="button" class="btn btn-primary" style="flex:1;">✨ Nilai Ucapan Sprechen Saya</button>
-            <button id="clearSpTranscriptBtn" type="button" class="btn btn-secondary">🗑️</button>
+          <h3 class="section-title">🎙️ Rekam Suaramu — Didengar &amp; Dinilai Langsung oleh AI!</h3>
+          <p class="subtext">Kamu tidak perlu menilai diri sendiri lagi! Tekan <strong>Mulai Rekam Suara</strong>, bicaralah menjawab soal di atas, lalu biarkan Penguji AI mendengarkan rekaman suara aslimu untuk menilai pelafalan (<em>Aussprache</em>), kelancaran, serta pilihan katamu 🌸</p>
+
+          <div class="recorder-studio">
+            <div class="rec-live-bar">
+              <div class="rec-indicator">
+                <span id="recDot" class="rec-dot"></span>
+                <span id="recTimeLabel">00:00</span>
+                <span id="recStatusText" style="font-size:0.78rem; font-weight:600; color:var(--text-muted);">Siap merekam</span>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button id="recToggleBtn" type="button" class="btn btn-primary">🎙️ Mulai Rekam Suara</button>
+                <label class="btn btn-secondary" style="margin:0; cursor:pointer;" title="Unggah file Voice Memo jika sudah rekam sebelumnya">
+                  📂 Pilih Audio
+                  <input id="audioUploadInput" type="file" accept="audio/*" style="display:none;" />
+                </label>
+              </div>
+            </div>
+            <audio id="spAudioPlayer" class="audio-preview" controls style="display:none;"></audio>
           </div>
+
+          <div class="btn-row">
+            <button id="gradeSprechenAudioBtn" type="button" class="btn btn-success" style="flex:2;" disabled>✨ Kirim Rekaman Suara untuk Dinilai AI</button>
+            <button id="clearSpAudioBtn" type="button" class="btn btn-secondary">🗑️ Reset</button>
+          </div>
+
+          <details style="margin-top:12px;">
+            <summary style="cursor:pointer; font-size:0.82rem; font-weight:700; color:var(--text-muted);">⌨️ Atau nilai lewat teks transkrip (opsional jika sedang di tempat ramai)</summary>
+            <textarea id="spTranscriptEditor" class="editor" style="min-height:95px; margin-top:8px;" placeholder="Ketik atau dikte ucapan bahasa Jermanmu di sini..."></textarea>
+            <div class="btn-row">
+              <button id="gradeSprechenAiBtn" type="button" class="btn btn-secondary btn-block">✨ Nilai Transkrip Teks Ini</button>
+            </div>
+          </details>
+
           <div id="spAiResultBox"></div>
         </div>
 
-        <!-- Self-Evaluation Rubric Sprechen -->
-        <div class="card">
-          <h3 class="section-title">✨ Refleksi Latihan Sprechen Barusan</h3>
-          <p class="subtext">Centang bagian yang sudah berhasil kamu lakukan di rekaman suara tadi:</p>
-          <div class="task-list" id="sprechenRubricList">
+        <!-- Optional Self-Evaluation Rubric Sprechen (Offline Fallback) -->
+        <details class="card" style="padding:14px 18px;">
+          <summary style="cursor:pointer; font-weight:800; font-size:0.9rem;">📝 Ceklis Refleksi Mandiri (Opsional jika sedang Offline)</summary>
+          <div class="task-list" id="sprechenRubricList" style="margin-top:10px;">
             <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Semua poin diskusi / 5 slide sudah terbahas lengkap (Erfüllung)</span></label>
-            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Kalimat cukup mengalir & tersambung pakai weil / obwohl / deshalb (Kohärenz)</span></label>
-            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Sudah menyelipkan minimal 3 Redemittel B1 & kata sopan könnten / würden / sollten</span></label>
-            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Suara & pelafalan terdengar jelas meski masih ada sedikit salah artikel (Aussprache)</span></label>
+            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Kalimat cukup mengalir &amp; tersambung pakai weil / obwohl / deshalb (Kohärenz)</span></label>
+            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Sudah menyelipkan minimal 3 Redemittel B1 &amp; kata sopan könnten / würden / sollten</span></label>
+            <label class="task-item"><input type="checkbox" class="sp-rubric-cb" value="25" /> <span class="task-text">Suara &amp; pelafalan terdengar jelas meski masih ada sedikit salah artikel (Aussprache)</span></label>
           </div>
           <div class="btn-row">
-            <button id="saveSprechenScoreBtn" type="button" class="btn btn-success btn-block">💕 Simpan ke Indikator Sprechen</button>
+            <button id="saveSprechenScoreBtn" type="button" class="btn btn-secondary btn-block">Simpan Estimasi Mandiri</button>
           </div>
-        </div>
+        </details>
       </section>
 
       <!-- TAB 4: SCHREIBEN WORKBENCH -->
@@ -1246,6 +1473,7 @@ input.num-input {
           </div>
 
           <div class="prompt-box">
+            <div class="tap-word-hint">👆 Ketuk kata Jerman mana saja di soal / contoh untuk lihat pop-up artinya!</div>
             <p id="schSituation" style="font-size:0.88rem; margin:0 0 8px;"></p>
             <ul id="schPoints" class="guide-points"></ul>
           </div>
@@ -1292,15 +1520,37 @@ input.num-input {
         </div>
       </section>
 
-      <!-- TAB 5: TOOLKIT (REDEMITTEL + TRYOUT KALKULATOR) -->
+      <!-- TAB 5: TOOLKIT (GLOSARIUM INTERAKTIF + REDEMITTEL + TRYOUT KALKULATOR) -->
       <section id="tab-toolkit" class="tab-panel">
         <div class="pill-tabs">
-          <button type="button" class="pill-btn active" data-toolkit-sub="redemittel">🌷 Kartu Redemittel</button>
-          <button type="button" class="pill-btn" data-toolkit-sub="tryout">🧮 Hitung Skor Tryout</button>
+          <button type="button" class="pill-btn active" data-toolkit-sub="glossary">📖 Glosarium B1</button>
+          <button type="button" class="pill-btn" data-toolkit-sub="redemittel">🌷 Redemittel</button>
+          <button type="button" class="pill-btn" data-toolkit-sub="tryout">🧮 Skor Tryout</button>
+        </div>
+
+        <!-- Sub-panel Interactive Glossary -->
+        <div id="toolkitGlossaryPanel">
+          <div class="card hero-card">
+            <h2 class="section-title">📖 Glosarium Kontekstual Goethe B1</h2>
+            <p class="subtext">Bukan sekadar kamus biasa: lengkap dengan <strong>arti akurat, pasangan kata yang tepat (kolokasi), jebakan kata mirip</strong>, serta tombol <strong>🔊 cara baca Jerman</strong>! Kosakata baru dari koreksi AI juga otomatis tersimpan ke sini 💕</p>
+            <div style="margin-top:10px;">
+              <input id="glossarySearchInput" type="search" class="search-input" placeholder="🔍 Cari kata Jerman atau arti Indonesia (misal: Aufgabe, janji, lingkungan)..." />
+            </div>
+            <div class="pill-tabs" style="margin-top:10px; margin-bottom:0;" id="glossaryFilterPills">
+              <button type="button" class="pill-btn active" data-gl-theme="all">🌸 Semua</button>
+              <button type="button" class="pill-btn" data-gl-theme="custom">⭐ Dari Koreksiku (<span id="customGlCount">0</span>)</button>
+              <button type="button" class="pill-btn" data-gl-theme="jebakan">⚠️ Jebakan Mirip</button>
+              <button type="button" class="pill-btn" data-gl-theme="arbeit">💼 Kerja</button>
+              <button type="button" class="pill-btn" data-gl-theme="alltag">🏠 Keseharian</button>
+              <button type="button" class="pill-btn" data-gl-theme="umwelt">🌿 Lingkungan &amp; Sehat</button>
+              <button type="button" class="pill-btn" data-gl-theme="meinung">💬 Opini</button>
+            </div>
+          </div>
+          <div id="glossaryListContainer"></div>
         </div>
 
         <!-- Sub-panel Redemittel -->
-        <div id="toolkitRedemittelPanel">
+        <div id="toolkitRedemittelPanel" style="display:none;">
           <div class="card hero-card">
             <div class="section-header">
               <div>
@@ -1398,8 +1648,8 @@ input.num-input {
           <span>Schreiben</span>
         </button>
         <button type="button" class="nav-item" data-tab="toolkit">
-          <span class="nav-icon">✨</span>
-          <span>Kartu & Skor</span>
+          <span class="nav-icon">📖</span>
+          <span>Glosarium</span>
         </button>
       </div>
     </nav>
@@ -1429,6 +1679,35 @@ input.num-input {
       <div class="btn-row">
         <button id="saveAiKeyBtn" type="button" class="btn btn-primary" style="flex:2;">💕 Simpan &amp; Aktifkan</button>
         <button id="removeAiKeyBtn" type="button" class="btn btn-secondary" style="flex:1;">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pop-up Penjelasan Kosakata Interaktif (Tap-Kata) -->
+  <div id="wordPopupModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wpWordTitle">
+    <div class="modal-card">
+      <div class="section-header" style="margin-bottom:6px;">
+        <div>
+          <span class="task-tag">📖 Kamus Kontekstual B1</span>
+          <h3 class="section-title" id="wpWordTitle" style="font-size:1.15rem; margin-top:4px;">erledigen</h3>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button id="wpSpeakBtn" type="button" class="tts-btn">🔊 Lafal</button>
+          <button id="wpCloseBtn" type="button" class="icon-btn" style="width:32px; height:32px;">✕</button>
+        </div>
+      </div>
+
+      <div id="wpMeaning" class="gl-meaning" style="font-size:0.95rem; margin-top:6px;"></div>
+
+      <div id="wpUsageBox" class="gl-usage" style="margin-top:10px;"></div>
+
+      <div id="wpExampleWrap" class="gl-example" style="margin-top:10px; padding:10px 12px; border-radius:10px; background:var(--bg-soft);">
+        <div id="wpExampleDe" style="font-weight:700;"></div>
+        <div id="wpExampleId" class="gl-example-id"></div>
+      </div>
+
+      <div class="btn-row" style="margin-top:14px;">
+        <button id="wpSaveGlossaryBtn" type="button" class="btn btn-primary btn-block">⭐ Simpan ke Glosariumku</button>
       </div>
     </div>
   </div>
@@ -1874,7 +2153,446 @@ window.GOETHE_B1_DATA = {
     { cat: "schreiben", de: "Ich bitte Sie herzlich um Ihr Verständnis, da ...", id: "Saya mohon sekali pengertian Anda, karena ...", ex: "Ich bitte Sie herzlich um Ihr Verständnis, da ich leider stark erkältet bin." },
     { cat: "schreiben", de: "Wäre es möglich, unseren Termin auf ... zu verschieben?", id: "Apakah memungkinkan menggeser jadwal kita ke ...?", ex: "Wäre es möglich, unseren Termin auf nächsten Mittwochvormittag zu verschieben?" },
     { cat: "schreiben", de: "Mit freundlichen Grüßen (tanpa tanda koma setelahnya)", id: "Salam hormat (Penutup wajib Pesan Formal)", ex: "Vielen Dank im Voraus für Ihre Mühe.\nMit freundlichen Grüßen\n[Nama Lengkap]" }
-  ]
+  ],
+
+  glossary: [
+    // JEBAKAN KATA MIRIP (FALSE FRIENDS & SERING TERTUKAR DI B1)
+    {
+      word: "die Aufgabe, -n",
+      theme: "jebakan",
+      meaning: "tugas / pekerjaan yang harus diselesaikan",
+      usage: "Dipasangkan dengan kata kerja 'erledigen' (menyelesaikan) atau 'übernehmen' (mengambil alih). JANGAN tertukar dengan 'die Ausgabe' (pengeluaran uang)!",
+      example: "In meinem neuen Job habe ich jeden Tag viele spannende Aufgaben.",
+      exampleId: "Di pekerjaan baruku, setiap hari aku punya banyak tugas menarik."
+    },
+    {
+      word: "die Ausgabe, -n",
+      theme: "jebakan",
+      meaning: "pengeluaran biaya / ongkos",
+      usage: "Berasal dari 'Geld ausgeben' (mengeluarkan uang). Dipakai saat bicara soal anggaran, sewa kos, atau belanja.",
+      example: "Wenn man allein wohnt, hat man hohe monatliche Ausgaben für Miete und Strom.",
+      exampleId: "Kalau tinggal sendiri, kita punya pengeluaran bulanan yang tinggi untuk sewa dan listrik."
+    },
+    {
+      word: "die Geschichte, -n",
+      theme: "jebakan",
+      meaning: "cerita / kisah / sejarah",
+      usage: "Pasangan alaminya adalah 'eine Geschichte erzählen' (menceritakan sebuah kisah). Jangan tertukar dengan 'das Gesicht, -er' (wajah)!",
+      example: "Beim Mittagessen erzählen mir meine Kollegen immer lustige Geschichten.",
+      exampleId: "Saat makan siang, rekan-rekan kerjaku selalu menceritakan kisah lucu kepadaku."
+    },
+    {
+      word: "deshalb / deswegen",
+      theme: "jebakan",
+      meaning: "oleh karena itu / makanya (menyatakan AKIBAT)",
+      usage: "Kata kerja langsung diletakkan setelah 'deshalb' (Posisi ke-2). Jangan pakai 'damit' kalau maksudmu 'jadi/makanya'!",
+      example: "Ich habe am Wochenende frei, deshalb möchte ich mich gern mit dir treffen.",
+      exampleId: "Aku libur di akhir pekan, makanya aku ingin bertemu denganmu."
+    },
+    {
+      word: "damit",
+      theme: "jebakan",
+      meaning: "supaya / agar (menyatakan TUJUAN)",
+      usage: "Dipakai untuk anak kalimat tujuan (subjek bisa berbeda), dan kata kerja WAJIB dilempar ke paling belakang.",
+      example: "Ich schicke dir meinen Standort, damit du das Café leicht findest.",
+      exampleId: "Aku kirim lokasiku supaya kamu mudah menemukan kafenya."
+    },
+    {
+      word: "sich treffen (mit + Dativ)",
+      theme: "jebakan",
+      meaning: "bertemu / janjian ketemu",
+      usage: "Wajib memakai kata ganti refleksif (mich/uns)! Tanpa 'mich/uns', 'treffen' berarti mengenai sasaran/menembak.",
+      example: "Wollen wir uns am Samstag um 17 Uhr in einem Café treffen?",
+      exampleId: "Mau nggak kita ketemuan hari Sabtu jam 17 di sebuah kafe?"
+    },
+    {
+      word: "bekommen",
+      theme: "jebakan",
+      meaning: "mendapatkan / menerima (BUKAN 'menjadi'!)",
+      usage: "Jebakan klasik dari bahasa Inggris 'become'. Di Jerman: bekommen = mendapat, sedangkan 'menjadi' = werden!",
+      example: "Ich habe gestern eine Einladung zum Vorstellungsgespräch bekommen.",
+      exampleId: "Kemarin aku mendapatkan undangan wawancara kerja."
+    },
+    {
+      word: "eigen- / eigentlich",
+      theme: "jebakan",
+      meaning: "sebenarnya / sesungguhnya (sering mengecoh di ujian Hören!)",
+      usage: "Bukan 'actually' biasa—di soal Hören B1, 'eigentlich' sering menjadi sinyal bahwa pembicara akan membatalkan rencana atau berubah pikiran!",
+      example: "Eigentlich wollte ich mit dem Zug fahren, aber der Bus ist viel günstiger.",
+      exampleId: "Sebenarnya tadinya aku mau naik kereta, tapi bus jauh lebih murah."
+    },
+
+    // ARBEIT & BERUF (DUNIA KERJA)
+    {
+      word: "sich kümmern um (+ Akkusativ)",
+      theme: "arbeit",
+      meaning: "mengurus / menangani / merawat",
+      usage: "Kata kerja emas level B1 pengganti kata 'machen' yang terlalu dasar saat menjelaskan tugas kerja atau pembagian tugas di Sprechen Teil 1.",
+      example: "Im Büro kümmere ich mich um die Kunden und die Terminplanung.",
+      exampleId: "Di kantor aku mengurus pelanggan dan penjadwalan janji."
+    },
+    {
+      word: "Erfahrungen sammeln / machen",
+      theme: "arbeit",
+      meaning: "mengumpulkan / mendapatkan pengalaman",
+      usage: "Di bahasa Jerman kita tidak bilang 'Erfahrung haben' untuk proses baru, melainkan 'gute/wertvolle Erfahrungen sammeln' atau 'machen'.",
+      example: "In den ersten Wochen konnte ich schon viele wertvolle Erfahrungen sammeln.",
+      exampleId: "Di minggu-minggu pertama aku sudah bisa mengumpulkan banyak pengalaman berharga."
+    },
+    {
+      word: "hilfsbereit & aufgeschlossen",
+      theme: "arbeit",
+      meaning: "suka menolong & terbuka/ramah",
+      usage: "Kosakata B1 yang jauh lebih bernilai tinggi daripada sekadar kata A1 'nett' atau 'gut' saat mendeskripsikan rekan kerja (Team).",
+      example: "Das gesamte Team ist sehr herzlich und hilfsbereit.",
+      exampleId: "Seluruh timnya sangat hangat dan suka membantu."
+    },
+    {
+      word: "verhindert sein",
+      theme: "arbeit",
+      meaning: "berhalangan hadir (bahasa sopan/formal)",
+      usage: "Sangat elegan dipakai pada Schreiben Aufgabe 3 (Pesan Formal) untuk menggantikan 'ich kann nicht kommen'.",
+      example: "Leider bin ich am Freitagvormittag geschäftlich verhindert.",
+      exampleId: "Sayangnya pada Jumat pagi saya berhalangan karena urusan pekerjaan."
+    },
+    {
+      word: "einen Termin verschieben / vereinbaren",
+      theme: "arbeit",
+      meaning: "menggeser jadwal janji / menyepakati janji baru",
+      usage: "Wajib dikuasai untuk Schreiben Aufgabe 3 dan Hören Teil 1.",
+      example: "Wäre es möglich, unseren Termin auf nächsten Mittwoch zu verschieben?",
+      exampleId: "Apakah memungkinkan untuk menggeser janji kita ke hari Rabu depan?"
+    },
+    {
+      word: "die Arbeitszeiten (Pl.) / flexibel",
+      theme: "arbeit",
+      meaning: "jam kerja / fleksibel",
+      usage: "Sering dipakai di topik Homeoffice atau menceritakan kelebihan pekerjaan baru.",
+      example: "Besonders gut gefallen mir die flexiblen Arbeitszeiten in dieser Firma.",
+      exampleId: "Yang paling aku sukai adalah jam kerja yang fleksibel di perusahaan ini."
+    },
+
+    // ALLTAG, WOHNEN & KONSUM (KESEHARIAN, TEMPAT TINGGAL & BELANJA)
+    {
+      word: "einziehen / umziehen / ausziehen",
+      theme: "alltag",
+      meaning: "pindah masuk / pindah rumah / pindah keluar",
+      usage: "Pakai kata kerja bantu 'sein' di bentuk Perfekt: 'Ich bin letzte Woche umgezogen' (bukan habe!).",
+      example: "Letzten Monat bin ich in eine helle Zweizimmerwohnung umgezogen.",
+      exampleId: "Bulan lalu aku pindah ke apartemen dua kamar yang terang."
+    },
+    {
+      word: "rund um die Uhr",
+      theme: "alltag",
+      meaning: "24 jam penuh / kapan saja tanpa batas waktu",
+      usage: "Idiom B1 favorit penguji saat membahas keuntungan belanja online atau internet.",
+      example: "Im Internet kann man bequem rund um die Uhr einkaufen.",
+      exampleId: "Di internet orang bisa berbelanja dengan nyaman kapan saja 24 jam."
+    },
+    {
+      word: "Zeit und Geld sparen",
+      theme: "alltag",
+      meaning: "menghemat waktu dan uang",
+      usage: "Argumen serbaguna untuk hampir semua topik Sprechen Teil 2 & Schreiben Aufgabe 2.",
+      example: "Wenn man zu Hause selbst kocht, spart man auf Dauer viel Geld.",
+      exampleId: "Kalau memasak sendiri di rumah, dalam jangka panjang kita menghemat banyak uang."
+    },
+    {
+      word: "bequem vs. gemütlich",
+      theme: "alltag",
+      meaning: "bequem = praktis/nyaman di badan; gemütlich = suasana hangat/betah",
+      usage: "Belanja online & sofa itu 'bequem', sedangkan kafe, kamar, atau ngobrol bareng sahabat itu 'gemütlich'!",
+      example: "Lass uns am Sonntag in einem gemütlichen Café Kaffee trinken!",
+      exampleId: "Yuk hari Minggu minum kopi di kafe yang nyaman dan hangat!"
+    },
+    {
+      word: "selbstständig werden",
+      theme: "alltag",
+      meaning: "menjadi mandiri",
+      usage: "Kata kunci utama untuk topik anak muda tinggal sendiri vs tinggal bersama orang tua.",
+      example: "Wenn junge Leute allein wohnen, werden sie viel schneller selbstständig.",
+      exampleId: "Kalau anak muda tinggal sendiri, mereka jauh lebih cepat menjadi mandiri."
+    },
+
+    // UMWELT, GESUNDHEIT & MEDIEN (LINGKUNGAN, KESEHATAN & MEDIA)
+    {
+      word: "umweltfreundlich / umweltbewusst",
+      theme: "umwelt",
+      meaning: "ramah lingkungan / sadar lingkungan",
+      usage: "Gunakan saat membahas transportasi umum, plastik, atau gaya hidup modern.",
+      example: "Mit der Bahn zu fahren ist viel umweltfreundlicher als mit dem eigenen Auto.",
+      exampleId: "Naik kereta jauh lebih ramah lingkungan daripada naik mobil pribadi."
+    },
+    {
+      word: "Müll vermeiden / reduzieren",
+      theme: "umwelt",
+      meaning: "menghindari / mengurangi sampah",
+      usage: "Pasangan kata tepat untuk topik larangan plastik atau belanja online (Verpackungsmüll).",
+      example: "Ich nehme immer eine Stofftasche mit, um Plastikmüll zu vermeiden.",
+      exampleId: "Aku selalu membawa tas kain untuk menghindari sampah plastik."
+    },
+    {
+      word: "Stress abbauen",
+      theme: "umwelt",
+      meaning: "meredakan / menghilangkan stres",
+      usage: "Kolokasi asli Jerman (bukan 'Stress verlieren'). Sangat bagus untuk topik olahraga, hobi, atau liburan.",
+      example: "Regelmäßige Bewegung an der frischen Luft hilft mir, Stress abzubauen.",
+      exampleId: "Bergerak rutin di udara segar membantuku meredakan stres."
+    },
+    {
+      word: "auf die Ernährung achten",
+      theme: "umwelt",
+      meaning: "memperhatikan pola makan",
+      usage: "Selalu memakai preposisi 'auf + Akkusativ'. Cocok untuk topik Fast Food vs memasak sendiri.",
+      example: "Obwohl ich viel arbeite, versuche ich auf eine gesunde Ernährung zu achten.",
+      exampleId: "Meskipun aku banyak bekerja, aku berusaha memperhatikan pola makan sehat."
+    },
+
+    // OPINI & DISKUSI ELEGAN B1 (MEINUNG & ARGUMENTATION)
+    {
+      word: "überwiegen (die Vorteile überwiegen)",
+      theme: "meinung",
+      meaning: "lebih dominan / lebih berat timbangannya",
+      usage: "Kalimat penutup level tinggi untuk Slide 4 Sprechen & Schreiben Aufgabe 2 setelah menyebut pro-kontra!",
+      example: "Es gibt zwar ein paar Nachteile, aber meiner Meinung nach überwiegen die Vorteile.",
+      exampleId: "Memang ada beberapa kekurangan, tapi menurutku kelebihannya lebih dominan."
+    },
+    {
+      word: "eine wichtige Rolle spielen",
+      theme: "meinung",
+      meaning: "memainkan peran penting",
+      usage: "Sangat alami dipakai di Slide 3 (Situasi di Indonesia) atau pembuka opini forum.",
+      example: "Soziale Medien spielen heute im Alltag fast aller Menschen eine große Rolle.",
+      exampleId: "Media sosial dewasa ini memainkan peran besar dalam keseharian hampir semua orang."
+    },
+    {
+      word: "zustimmen (+ Dativ) / anderer Meinung sein",
+      theme: "meinung",
+      meaning: "setuju dengan seseorang / berbeda pendapat",
+      usage: "Ingat 'zustimmen' diikuti Dativ: 'Ich stimme dir / Herrn Markus vollkommen zu!'",
+      example: "Ich kann der Aussage von Julia nur teilweise zustimmen.",
+      exampleId: "Saya hanya bisa setuju sebagian dengan pernyataan Julia."
+    },
+    {
+      word: "einverstanden sein (mit + Dativ)",
+      theme: "meinung",
+      meaning: "sepakat / setuju terhadap suatu usulan",
+      usage: "Andalan utama di Sprechen Teil 1 saat menerima ide dari pasangan bicara.",
+      example: "Super, mit diesem Vorschlag bin ich sofort einverstanden!",
+      exampleId: "Bagus sekali, aku langsung sepakat dengan usulan ini!"
+    }
+  ],
+
+  // Kamus Instan Klik-Kata (0ms Offline + diperkaya otomatis oleh AI untuk kata lainnya)
+  wordPopupBank: {
+    "erledigen": {
+      lemma: "erledigen (erledigt, hat erledigt)",
+      meaning: "menyelesaikan / membereskan urusan sampai tuntas",
+      usage: "Dipakai khusus untuk tugas (Aufgaben), pekerjaan kantor, atau urusan penting (Post/Einkäufe erledigen). Terdengar jauh lebih natural di level B1 daripada sekadar kata 'machen'!",
+      example: "Ich muss heute im Büro noch zwei wichtige Aufgaben erledigen.",
+      exampleId: "Hari ini di kantor aku masih harus menyelesaikan dua tugas penting."
+    },
+    "aufgabe": {
+      lemma: "die Aufgabe, -n",
+      meaning: "tugas / pekerjaan / soal",
+      usage: "Sering dipasangkan dengan 'erledigen' (menyelesaikan) atau 'übernehmen' (mengambil tugas). Jangan tertukar dengan 'die Ausgabe' (pengeluaran biaya)!",
+      example: "In meiner neuen Firma habe ich viele spannende Aufgaben.",
+      exampleId: "Di perusahaan baruku, aku punya banyak tugas yang menarik."
+    },
+    "aufgaben": { ref: "aufgabe" },
+    "ausgabe": {
+      lemma: "die Ausgabe, -n",
+      meaning: "pengeluaran uang / biaya",
+      usage: "Berasal dari kata kerja 'Geld ausgeben' (mengeluarkan uang).",
+      example: "Als Student muss man auf seine monatlichen Ausgaben achten.",
+      exampleId: "Sebagai mahasiswa kita harus memperhatikan pengeluaran bulanan."
+    },
+    "ausgaben": { ref: "ausgabe" },
+    "kümmern": {
+      lemma: "sich kümmern um (+ Akkusativ)",
+      meaning: "mengurus / menangani / merawat",
+      usage: "Wajib memakai kata ganti refleksif (ich kümmere mich um...). Sangat bagus dipakai di Sprechen Teil 1 saat membagi tugas dengan teman!",
+      example: "Ich kümmere mich um das Geschenk, und du kaufst die Getränke.",
+      exampleId: "Aku yang mengurus hadiahnya, dan kamu yang membeli minumannya."
+    },
+    "kümmere": { ref: "kümmern" },
+    "kümmerst": { ref: "kümmern" },
+    "übernehmen": {
+      lemma: "übernehmen (übernimmt, hat übernommen)",
+      meaning: "mengambil alih / memegang tanggung jawab tugas",
+      usage: "Digunakan saat menawarkan diri memegang suatu tugas (eine Aufgabe / die Kosten übernehmen).",
+      example: "Wer übernimmt welche Aufgabe beim Umzug?",
+      exampleId: "Siapa yang memegang tugas apa saat pindahan nanti?"
+    },
+    "übernimmt": { ref: "übernehmen" },
+    "verschieben": {
+      lemma: "verschieben (verschiebt, hat verschoben)",
+      meaning: "menggeser / menunda jadwal ke waktu lain",
+      usage: "Pasangan kata wajib untuk Schreiben Aufgabe 3: 'einen Termin auf + [Hari] verschieben'.",
+      example: "Wäre es möglich, unseren Termin auf Freitag zu verschieben?",
+      exampleId: "Apakah memungkinkan menggeser janji kita ke hari Jumat?"
+    },
+    "verlegen": { ref: "verschieben" },
+    "verhindert": {
+      lemma: "verhindert sein (Adjektiv/Partizip)",
+      meaning: "berhalangan hadir (bahasa formal & sopan)",
+      usage: "Cara paling elegan di surat resmi (Aufgabe 3) untuk mengatakan 'tidak bisa datang' (menggantikan 'ich kann nicht kommen').",
+      example: "Leider bin ich am Dienstag um 14 Uhr geschäftlich verhindert.",
+      exampleId: "Sayangnya hari Selasa jam 14 saya berhalangan hadir karena urusan kerja."
+    },
+    "überwiegen": {
+      lemma: "überwiegen (überwiegt, hat überwogen)",
+      meaning: "lebih dominan / lebih berat timbangannya",
+      usage: "Senjata pamungkas di penutup argumen Pro-Kontra: 'Meiner Meinung nach überwiegen die Vorteile.'",
+      example: "Trotz kleiner Nachteile überwiegen für mich die Vorteile.",
+      exampleId: "Meski ada kekurangan kecil, buatku kelebihannya tetap lebih dominan."
+    },
+    "vorschlagen": {
+      lemma: "vorschlagen (schlägt vor, hat vorgeschlagen)",
+      meaning: "mengusulkan / memberi saran rencana",
+      usage: "Kata kerja pisah (trennbares Verb): 'Ich schlage vor, dass wir...'",
+      example: "Ich schlage vor, dass wir uns am Bahnhof treffen.",
+      exampleId: "Aku mengusulkan agar kita bertemu di stasiun."
+    },
+    "schlage": { ref: "vorschlagen" },
+    "schlagen": { ref: "vorschlagen" },
+    "vorschlag": {
+      lemma: "der Vorschlag, -¨e",
+      meaning: "usulan / saran ide",
+      usage: "Bentuk kata benda dari 'vorschlagen'. Sering dipakai: 'Das ist ein guter Vorschlag!'",
+      example: "Was hältst du von meinem Vorschlag?",
+      exampleId: "Bagaimana pendapatmu tentang usulanku?"
+    },
+    "begründen": {
+      lemma: "begründen (begründet, hat begründet)",
+      meaning: "memberikan alasan / mendasari pendapat",
+      usage: "Sering muncul di instruksi soal Goethe ('Begründen Sie...') — artinya kamu wajib menulis kalimat alasan pakai 'weil', 'da', atau 'denn'!",
+      example: "Bitte begründen Sie Ihre Meinung mit einem Beispiel.",
+      exampleId: "Tolong berikan alasan atas pendapat Anda disertai contoh."
+    },
+    "äußern": {
+      lemma: "äußern / seine Meinung äußern",
+      meaning: "mengungkapkan / menyampaikan pendapat",
+      usage: "Lebih formal dan bernilai B1 dibanding 'sagen': 'Ich möchte meine Meinung zu diesem Thema äußern.'",
+      example: "Im Forum äußern viele Leser ihre Meinung zum Plastikverbot.",
+      exampleId: "Di forum, banyak pembaca menyampaikan pendapat mereka soal larangan plastik."
+    },
+    "einrichten": {
+      lemma: "einrichten (richtet ein, hat eingerichtet)",
+      meaning: "menata perabotan / mendekorasi ruangan",
+      usage: "Dipakai saat mengisi rumah atau apartemen baru dengan furnitur.",
+      example: "Am Samstag helfen wir ihr, die neue Wohnung gemütlich einzurichten.",
+      exampleId: "Hari Sabtu kami membantunya menata apartemen baru dengan nyaman."
+    },
+    "besorgen": {
+      lemma: "besorgen (besorgt, hat besorgt)",
+      meaning: "mencari & membelikan / mengupayakan barang",
+      usage: "Mirip 'kaufen', tapi bernuansa pergi mengurus/membeli sesuatu yang dibutuhkan untuk acara.",
+      example: "Ich kann vor der Party noch Getränke und Obst besorgen.",
+      exampleId: "Aku bisa membelikan minuman dan buah sebelum pestanya."
+    },
+    "heimlich": {
+      lemma: "heimlich (Adjektiv/Adverb)",
+      meaning: "diam-diam / secara rahasia",
+      usage: "Sering muncul di skenario kejutan ulang tahun atau pesta perpisahan (Überraschungsparty).",
+      example: "Wir laden alle Kollegen heimlich ein, damit Sarah nichts merkt.",
+      exampleId: "Kita mengundang semua rekan kerja diam-diam supaya Sarah tidak sadar."
+    },
+    "stattfinden": {
+      lemma: "stattfinden (findet statt, hat stattgefunden)",
+      meaning: "berlangsung / diadakan (untuk acara/ujian)",
+      usage: "Kata kerja pisah untuk jadwal acara: 'Die Party findet am Samstag statt.'",
+      example: "Wann und wo soll das Treffen stattfinden?",
+      exampleId: "Kapan dan di mana pertemuannya akan diadakan?"
+    },
+    "statt": { ref: "stattfinden" },
+    "gemütlich": {
+      lemma: "gemütlich (Adjektiv)",
+      meaning: "nyaman, hangat, bikin betah (untuk suasana/tempat)",
+      usage: "Dipakai untuk suasana kafe, ruang tamu, atau kumpul santai bersama teman. (Kalau nyaman secara fungsi/alat pakai 'bequem').",
+      example: "Wollen wir am Wochenende in einem gemütlichen Café plaudern?",
+      exampleId: "Mau nggak akhir pekan nanti ngobrol santai di kafe yang nyaman?"
+    },
+    "bequem": {
+      lemma: "bequem (Adjektiv)",
+      meaning: "praktis / tidak repot / empuk nyaman di badan",
+      usage: "Dipakai untuk belanja online dari sofa, sepatu, atau kursi.",
+      example: "Online-Shopping ist sehr bequem, weil man nicht aus dem Haus muss.",
+      exampleId: "Belanja online sangat praktis karena kita tidak perlu keluar rumah."
+    },
+    "plaudern": {
+      lemma: "plaudern (plaudert, hat geplaudert)",
+      meaning: "mengobrol santai / bercengkerama akrab",
+      usage: "Kata manis level B1 untuk email ke sahabat (Aufgabe 1), lebih hidup daripada sekadar 'sprechen'.",
+      example: "Lass uns bei einer Tasse Kaffee gemütlich miteinander plaudern!",
+      exampleId: "Yuk kita ngobrol akrab sambil minum secangkir kopi!"
+    },
+    "abschaffen": {
+      lemma: "abschaffen (schafft ab, hat abgeschafft)",
+      meaning: "menghapuskan / meniadakan aturan atau kebiasaan",
+      usage: "Sering keluar di soal debat B1 (Aufgabe 2): 'Bargeld abschaffen' (menghapus uang tunai) atau 'Plastiktüten abschaffen'.",
+      example: "Sollten Einweg-Plastiktüten im Supermarkt komplett abgeschafft werden?",
+      exampleId: "Apakah kantong plastik sekali pakai di supermarket sebaiknya dihapuskan total?"
+    },
+    "abgeschafft": { ref: "abschaffen" },
+    "vermeiden": {
+      lemma: "vermeiden (vermeidet, hat vermieden)",
+      meaning: "menghindari / mencegah",
+      usage: "Pasangan kata populer B1: 'Müll vermeiden' (menghindari sampah), 'Stress/Fehler vermeiden'.",
+      example: "Ich nutze eine Stofftasche, um unnötigen Plastikmüll zu vermeiden.",
+      exampleId: "Aku memakai tas kain untuk menghindari sampah plastik yang tidak perlu."
+    },
+    "ersatztermin": {
+      lemma: "der Ersatztermin, -e",
+      meaning: "jadwal pengganti",
+      usage: "Gabungan 'Ersatz' (pengganti) + 'Termin' (janji). Kata kunci emas untuk Schreiben Aufgabe 3!",
+      example: "Könnten Sie mir bitte einen Ersatztermin in der nächsten Woche geben?",
+      exampleId: "Bisakah Anda memberikan jadwal pengganti untuk saya minggu depan?"
+    },
+    "verständnis": {
+      lemma: "das Verständnis (um Verständnis bitten)",
+      meaning: "pengertian / permakluman",
+      usage: "Frasa sopan wajib di surat izin/pembatalan: 'Ich bitte Sie herzlich um Ihr Verständnis.'",
+      example: "Vielen Dank im Voraus für Ihr Verständnis!",
+      exampleId: "Terima kasih banyak sebelumnya atas pengertian Anda!"
+    },
+    "kurzfristig": {
+      lemma: "kurzfristig (Adjektiv/Adverb)",
+      meaning: "mendadak / dalam waktu dekat yang singkat",
+      usage: "Dipakai saat menjelaskan pembatalan janji karena ada urusan mendadak.",
+      example: "Leider habe ich kurzfristig einen wichtigen Geschäftstermin bekommen.",
+      exampleId: "Sayangnya saya mendadak mendapat jadwal urusan kantor yang penting."
+    },
+    "größtenteils": {
+      lemma: "größtenteils (Adverb)",
+      meaning: "sebagian besar / pada umumnya",
+      usage: "Membuat kalimat persetujuan di Opini Forum (Aufgabe 2) terdengar matang: 'Ich stimme ihm größtenteils zu.'",
+      example: "Ich bin größtenteils derselben Meinung wie Markus.",
+      exampleId: "Sebagian besar saya sependapat dengan Markus."
+    },
+    "aufmerksamkeit": {
+      lemma: "die Aufmerksamkeit",
+      meaning: "perhatian / atensi",
+      usage: "Kalimat penutup wajib presentasi Sprechen Teil 2: 'Vielen Dank für Ihre Aufmerksamkeit!'",
+      example: "Damit komme ich zum Schluss. Vielen Dank für Ihre Aufmerksamkeit!",
+      exampleId: "Dengan ini saya sampai di penghujung presentasi. Terima kasih banyak atas perhatian Anda!"
+    },
+    "einleitung": {
+      lemma: "die Einleitung, -en",
+      meaning: "pembukaan / pengantar",
+      usage: "Bagian pertama (Folie 1) saat membuka presentasi Sprechen Teil 2.",
+      example: "In der Einleitung nenne ich kurz das Thema meiner Präsentation.",
+      exampleId: "Di bagian pembukaan saya menyebutkan secara singkat topik presentasi saya."
+    },
+    "erfahrung": {
+      lemma: "die Erfahrung, -en",
+      meaning: "pengalaman",
+      usage: "Gunakan bentuk jamak 'gute Erfahrungen machen/sammeln' atau 'aus meiner eigenen Erfahrung'.",
+      example: "Aus meiner persönlichen Erfahrung kann ich sagen, dass Podcasts sehr helfen.",
+      exampleId: "Dari pengalaman pribadiku, aku bisa mengatakan bahwa podcast sangat membantu."
+    },
+    "erfahrungen": { ref: "erfahrung" }
+  }
 };
 
 (function () {
@@ -1905,7 +2623,8 @@ window.GOETHE_B1_DATA = {
       aufgabe3: "",
       sprechen: ""
     },
-    aiHistory: []
+    aiHistory: [],
+    customGlossary: []
   };
 
   let state = loadState();
@@ -1990,15 +2709,24 @@ window.GOETHE_B1_DATA = {
       }));
     }
 
+    if (Array.isArray(obj.customGlossary)) {
+      clean.customGlossary = obj.customGlossary.slice(0, 80).map((g) => ({
+        word: String(g.word || "").slice(0, 90),
+        theme: "custom",
+        meaning: String(g.meaning || "").slice(0, 160),
+        usage: String(g.usage || "").slice(0, 320),
+        example: String(g.example || "").slice(0, 240),
+        exampleId: String(g.exampleId || "").slice(0, 240)
+      })).filter((g) => g.word);
+    }
+
     return clean;
   }
 
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (_) {
-      // Ignore storage quota errors
-    }
+    } catch (_) {}
   }
 
   function getLocalAiKey() {
@@ -2033,7 +2761,273 @@ window.GOETHE_B1_DATA = {
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(showToast._tid);
-    showToast._tid = setTimeout(() => el.classList.remove("show"), 2500);
+    showToast._tid = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  // German Text-to-Speech Helper (de-DE)
+  function speakGerman(text) {
+    if (!("speechSynthesis" in window)) {
+      showToast("Browser ini belum mendukung suara otomatis.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const cleanText = String(text || "")
+      .replace(/\(\+.*?\)/g, "")
+      .replace(/\/.*$/g, "")
+      .trim();
+    const utter = new SpeechSynthesisUtterance(cleanText);
+    utter.lang = "de-DE";
+    utter.rate = 0.92;
+    const voices = window.speechSynthesis.getVoices();
+    const deVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("de"));
+    if (deVoice) utter.voice = deVoice;
+    window.speechSynthesis.speak(utter);
+  }
+
+  // =========================================================================
+  // INTERACTIVE CLICK-ANY-WORD POPUP ENGINE
+  // =========================================================================
+  const wpModal = document.getElementById("wordPopupModal");
+  const wpWordTitle = document.getElementById("wpWordTitle");
+  const wpMeaning = document.getElementById("wpMeaning");
+  const wpUsageBox = document.getElementById("wpUsageBox");
+  const wpExampleWrap = document.getElementById("wpExampleWrap");
+  const wpExampleDe = document.getElementById("wpExampleDe");
+  const wpExampleId = document.getElementById("wpExampleId");
+  const wpSaveBtn = document.getElementById("wpSaveGlossaryBtn");
+
+  let activePopupEntry = null;
+  const runtimeWordCache = {};
+
+  const nonGermanCommonWords = new Set([
+    "und", "mit", "für", "von", "aus", "bei", "nach", "seit", "zum", "zur",
+    "der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "einem", "einer",
+    "ich", "du", "er", "sie", "es", "wir", "ihr", "mir", "dir", "uns", "mich", "dich",
+    "ist", "sind", "war", "hat", "haben", "wird", "kann", "muss", "soll", "will",
+    "wie", "was", "wer", "wo", "wann", "oder", "aber", "auch", "noch", "schon", "sehr", "viel", "mehr",
+    "indonesien", "poula", "anna", "mia", "clara", "sarah", "lena", "markus", "julia", "uhr",
+    "vorteile", "nachteile", "idee", "bantuan", "contoh", "target", "poin", "slide"
+  ]);
+
+  function lookupLocalWord(rawWord) {
+    const lower = rawWord.toLowerCase();
+    const bank = DATA.wordPopupBank || {};
+
+    let hit = bank[lower];
+    if (!hit) {
+      const stripped = lower.replace(/(?:en|st|et|te|ten|em|er|es|e|n|s)$/, "");
+      if (stripped.length >= 4 && bank[stripped]) hit = bank[stripped];
+      else if (stripped.length >= 4 && bank[stripped + "en"]) hit = bank[stripped + "en"];
+    }
+    if (hit && hit.ref && bank[hit.ref]) {
+      hit = bank[hit.ref];
+    }
+    if (hit && hit.meaning) return hit;
+
+    const allGl = [...(state.customGlossary || []), ...(DATA.glossary || [])];
+    const glHit = allGl.find((g) => {
+      const gw = g.word.toLowerCase();
+      return gw === lower || gw.includes(lower);
+    });
+    if (glHit) {
+      return {
+        lemma: glHit.word,
+        meaning: glHit.meaning,
+        usage: glHit.usage,
+        example: glHit.example,
+        exampleId: glHit.exampleId || ""
+      };
+    }
+
+    if (runtimeWordCache[lower]) return runtimeWordCache[lower];
+    return null;
+  }
+
+  async function fetchWordExplanationDynamic(rawWord, sentenceContext) {
+    const apiKey = getLocalAiKey();
+    if (apiKey) {
+      const sys = [
+        "Anda adalah kamus kontekstual Goethe-Zertifikat B1 Bahasa Jerman -> Indonesia.",
+        "Jelaskan kata bahasa Jerman yang diklik pengguna sesuai konteks kalimatnya.",
+        "Balas HANYA dalam JSON murni:",
+        "{",
+        '  "lemma": "bentuk dasar kata (jika Nomen sertakan artikel der/die/das & jamak; jika Verb sertakan bentuk dasar)",',
+        '  "meaning": "arti Bahasa Indonesia yang paling pas di kalimat tersebut",',
+        '  "usage": "penjelasan singkat kenapa kata ini dipakai, nuansanya di level B1, dan pasangan kata (kolokasi) yang tepat",',
+        '  "example": "1 contoh kalimat sederhana level B1 memakai kata ini",',
+        '  "exampleId": "terjemahan bahasa Indonesia contoh kalimat tersebut"',
+        "}"
+      ].join("\n");
+
+      const prompt = `Kata yang diklik: "${rawWord}"\nKalimat konteks: "${sentenceContext}"`;
+
+      if (apiKey.startsWith("sk-or-")) {
+        const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${apiKey}`
+          },
+          body: JSON.stringify({
+            model: "google/gemini-2.5-flash",
+            messages: [
+              { role: "system", content: sys },
+              { role: "user", content: prompt }
+            ],
+            temperature: 0.2
+          })
+        });
+        if (r.ok) {
+          const d = await r.json();
+          return extractJsonBlock(d?.choices?.[0]?.message?.content || "");
+        }
+      } else {
+        for (const m of ["gemini-2.5-flash", "gemini-2.0-flash"]) {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const r = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: sys }] },
+              contents: [{ role: "user", parts: [{ text: prompt }] }],
+              generationConfig: { temperature: 0.2, responseMimeType: "application/json" }
+            })
+          });
+          if (r.ok) {
+            const d = await r.json();
+            return extractJsonBlock(d?.candidates?.[0]?.content?.parts?.[0]?.text || "");
+          }
+        }
+      }
+    }
+
+    // Free zero-key fallback via public MyMemory dictionary API
+    const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(rawWord)}&langpair=de|id`;
+    const mmResp = await fetch(mmUrl);
+    if (mmResp.ok) {
+      const mmData = await mmResp.json();
+      const translated = mmData?.responseData?.translatedText || rawWord;
+      return {
+        lemma: rawWord,
+        meaning: translated,
+        usage: "Aktifkan tombol '✨ AI' di pojok kanan atas untuk mendapatkan bedah mendalam kolokasi & alasan pemakaian kata ini di level B1 🌸",
+        example: sentenceContext,
+        exampleId: ""
+      };
+    }
+
+    throw new Error("Offline");
+  }
+
+  function populateWordModal(entry) {
+    activePopupEntry = entry;
+    wpWordTitle.textContent = entry.lemma || "";
+    wpMeaning.textContent = "🇮🇩 Arti: " + (entry.meaning || "");
+    wpUsageBox.textContent = "";
+    const b = document.createElement("strong");
+    b.textContent = "💡 Cara Pakai & Nuansa B1: ";
+    wpUsageBox.appendChild(b);
+    wpUsageBox.appendChild(document.createTextNode(entry.usage || ""));
+
+    if (entry.example) {
+      wpExampleWrap.style.display = "block";
+      wpExampleDe.textContent = "„" + entry.example + "“";
+      wpExampleId.textContent = entry.exampleId ? "→ " + entry.exampleId : "";
+    } else {
+      wpExampleWrap.style.display = "none";
+    }
+  }
+
+  async function openWordPopup(rawWord, sentenceContext) {
+    const cleanWord = rawWord.replace(/[^\p{L}-]/gu, "");
+    if (!cleanWord) return;
+
+    wpModal.classList.add("open");
+    const localHit = lookupLocalWord(cleanWord);
+    if (localHit) {
+      populateWordModal(localHit);
+      return;
+    }
+
+    wpWordTitle.textContent = cleanWord;
+    wpMeaning.textContent = "⏳ Mencari arti & cara pemakaian tepat...";
+    wpUsageBox.textContent = "Sebentar ya, sedang membedah konteks kalimatnya 🌸";
+    wpExampleWrap.style.display = "none";
+    activePopupEntry = null;
+
+    try {
+      const fetched = await fetchWordExplanationDynamic(cleanWord, sentenceContext);
+      const normalized = {
+        lemma: String(fetched.lemma || cleanWord).slice(0, 90),
+        meaning: String(fetched.meaning || "-").slice(0, 180),
+        usage: String(fetched.usage || "").slice(0, 360),
+        example: String(fetched.example || sentenceContext || "").slice(0, 240),
+        exampleId: String(fetched.exampleId || "").slice(0, 240)
+      };
+      runtimeWordCache[cleanWord.toLowerCase()] = normalized;
+      populateWordModal(normalized);
+    } catch (_) {
+      populateWordModal({
+        lemma: cleanWord,
+        meaning: "Hubungkan ke internet atau aktifkan ✨ AI untuk melihat arti kata ini.",
+        usage: "Ketuk tombol 🔊 Lafal di atas untuk mendengarkan cara pengucapan bahasa Jermannya.",
+        example: sentenceContext,
+        exampleId: ""
+      });
+    }
+  }
+
+  document.getElementById("wpCloseBtn").addEventListener("click", () => {
+    wpModal.classList.remove("open");
+  });
+  wpModal.addEventListener("click", (e) => {
+    if (e.target === wpModal) wpModal.classList.remove("open");
+  });
+
+  document.getElementById("wpSpeakBtn").addEventListener("click", () => {
+    const targetWord = activePopupEntry ? activePopupEntry.lemma.split("(")[0].split(",")[0] : wpWordTitle.textContent;
+    speakGerman(targetWord);
+  });
+
+  wpSaveBtn.addEventListener("click", () => {
+    if (!activePopupEntry) return;
+    const added = mergeVocabIntoCustomGlossary([
+      {
+        word: activePopupEntry.lemma,
+        theme: "custom",
+        meaning: activePopupEntry.meaning,
+        usage: activePopupEntry.usage,
+        example: activePopupEntry.example || "",
+        exampleId: activePopupEntry.exampleId || ""
+      }
+    ]);
+    showToast(
+      added > 0
+        ? "⭐ Tersimpan ke menu Glosarium → Dari Koreksiku!"
+        : "Kata ini sudah ada di Glosariummu 💕"
+    );
+  });
+
+  // Converts any German text string into safe interactive clickable word spans
+  function renderInteractiveGermanText(container, text) {
+    container.textContent = "";
+    const fullStr = String(text || "");
+    const parts = fullStr.split(/([\p{L}]{3,})/gu);
+
+    parts.forEach((part) => {
+      if (/^[\p{L}]{3,}$/u.test(part) && !nonGermanCommonWords.has(part.toLowerCase())) {
+        const span = document.createElement("span");
+        span.className = "de-word-token";
+        span.textContent = part;
+        span.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          openWordPopup(part, fullStr);
+        });
+        container.appendChild(span);
+      } else {
+        container.appendChild(document.createTextNode(part));
+      }
+    });
   }
 
   // Theme Setup
@@ -2440,7 +3434,7 @@ window.GOETHE_B1_DATA = {
   }
 
   // =========================================================================
-  // AI GOETHE B1 EXAMINER ENGINE + OFFLINE QUICK CHECKER
+  // DEEP PEDAGOGICAL AI EXAMINER (TEXT + MULTIMODAL REAL VOICE AUDIO)
   // =========================================================================
 
   function extractJsonBlock(rawText) {
@@ -2455,20 +3449,19 @@ window.GOETHE_B1_DATA = {
     return JSON.parse(candidate);
   }
 
-  async function callGoetheAiExaminer(mode, taskTitle, taskSituation, taskPoints, studentText) {
-    const apiKey = getLocalAiKey();
-    if (!apiKey) {
-      throw new Error("NO_API_KEY");
-    }
-
-    const systemInstruction = [
-      "Anda adalah penguji resmi Goethe-Zertifikat B1 yang ramah, hangat, suportif, tetapi akurat sesuai standar penilaian Goethe-Institut.",
-      "Nilai teks bahasa Jerman peserta (bernama Poula) dengan skala 0-100 berdasarkan 4 kriteria resmi masing-masing maksimal 25 poin:",
-      "1. erfuellung (0-25): Ketercapaian semua poin soal, kesesuaian sapaan du/Sie, dan panjang teks.",
-      "2. kohaerenz (0-25): Keruntutan alur kalimat dan ketepatan kata penghubung (weil, obwohl, deshalb, damit, trotzdem, dll).",
-      "3. wortschatz (0-25): Ketepatan kosakata B1, tidak tertukar kata mirip (misal Aufgaben vs Ausgaben, Geschichten vs Gesichter).",
-      "4. strukturen (0-25): Tata bahasa B1, konjugasi, kata kerja refleksif, posisi kata kerja di Nebensatz, dan huruf kapital Nomen.",
-      "Berikan penjelasan dalam Bahasa Indonesia yang lembut dan menyemangati.",
+  function buildExaminerSystemPrompt(isAudioSprechen) {
+    return [
+      "Anda adalah penguji resmi sekaligus mentor privat Goethe-Zertifikat B1 yang hangat, sabar, dan sangat detail menjelaskan ALASAN di balik setiap perbaikan bahasa Jerman.",
+      isAudioSprechen
+        ? "Peserta mengirimkan REKAMAN SUARA ASLI bahasa Jerman untuk modul Sprechen. Dengarkan rekaman audio ini dengan saksama: salin transkrip yang benar-benar diucapkan peserta, evaluasi pelafalan (Aussprache: vokal Umlaut ä/ö/ü, ch, sch, r, penekanan kata), intonasi kalimat, kelancaran/jeda, ketercapaian poin tugas, serta pilihan kosakata & tata bahasa."
+        : "Peserta mengirimkan teks latihan modul Schreiben/Sprechen. Evaluasi secara mendalam seperti guru privat terbaik.",
+      "PENTING — Peserta ingin benar-benar paham KENAPA tulisannya/ucapannya diperbaiki:",
+      "1. Jelaskan pada bagian 'whatWasSuboptimal': apa yang masih kurang maksimal dari kalimat asli peserta (misal: masih terdengar terjemahan harfiah Indonesia/Inggris, kurang spesifik menjawab kata kunci soal seperti 'genau', atau struktur kalimatnya masih patah-patah level A1/A2).",
+      "2. Pada setiap item 'corrections', WAJIB bedah terpisah:",
+      "   - 'structureWhy': Kenapa susunan kalimat / tata bahasanya diatur seperti versi perbaikan (misal posisi kata kerja ke-2 vs paling ujung sesudah weil/dass/damit, kata ganti refleksif mich/uns, atau akhiran kasus Akkusativ/Dativ).",
+      "   - 'wordChoiceWhy': Kenapa kosakata/frasa itu yang dipilih menggantikan kata lama, APA ARTI PERSISNYA dalam Bahasa Indonesia, dan bagaimana pasangan kata (kolokasi) pemakaian yang tepat.",
+      "3. Ekstrak 2-4 kosakata/frasa B1 terbaik dari saran perbaikan Anda ke dalam array 'vocabToSave' agar otomatis masuk ke Glosarium Pribadi peserta.",
+      "Nilai skala 0-100 dari 4 kriteria resmi masing-masing maksimal 25 poin (erfuellung, kohaerenz, wortschatz, strukturen; untuk audio Sprechen masukkan kualitas Aussprache & kelancaran ke dalam penilaian dan jelaskan khusus di 'pronunciationFeedback').",
       "WAJIB balas HANYA dalam format JSON murni dengan skema persis berikut:",
       "{",
       '  "erfuellung": 20,',
@@ -2478,27 +3471,66 @@ window.GOETHE_B1_DATA = {
       '  "wortschatz": 17,',
       '  "wortschatzNote": "penjelasan singkat ramah",',
       '  "strukturen": 16,',
-      '  "strukturenNote": "penjelasan singkat ramah",',
-      '  "praise": "1-2 kalimat pujian hangat atas hal spesifik yang sudah bagus",',
+      '  "strukturenNote": "penjelasan singkat ramah (atau Aussprache & Struktur untuk audio)",',
+      '  "praise": "pujian tulus atas hal spesifik yang sudah dilakukan dengan baik",',
+      '  "whatWasSuboptimal": "penjelasan jujur namun hangat tentang apa yang membuat kalimat asli belum maksimal di level B1 dan bagaimana cara meningkatkannya",',
+      '  "heardTranscript": "khusus jika input berupa audio: tulis transkrip persis ucapan bahasa Jerman yang Anda dengar dari audio (kosongkan jika input teks)",',
+      '  "pronunciationFeedback": "khusus jika input berupa audio: evaluasi detail pelafalan kata, intonasi, tempo, dan jeda suara peserta (kosongkan jika input teks)",',
       '  "corrections": [',
-      '    { "wrong": "potongan kalimat asli yang kurang tepat", "right": "perbaikan bahasa Jerman yang benar", "reason": "penjelasan singkat mudah dipahami" }',
+      "    {",
+      '      "wrong": "kalimat/potongan asli peserta",',
+      '      "right": "kalimat/potongan B1 alami yang disarankan",',
+      '      "structureWhy": "penjelasan mudah kenapa susunan kata & grammar-nya disusun seperti itu",',
+      '      "wordChoiceWhy": "penjelasan kenapa kosakata itu dipilih, apa arti persisnya, dan bedanya dengan kata yang dipakai peserta"',
+      "    }",
       "  ],",
-      '  "improvedText": "versi perbaikan utuh bahasa Jerman level B1 alami (skor 90+) yang tetap mempertahankan ide asli penulis"',
+      '  "improvedText": "versi utuh bahasa Jerman level B1 alami (skor 90+) yang tetap mempertahankan cerita/ide asli peserta",',
+      '  "vocabToSave": [',
+      "    {",
+      '      "word": "die Aufgabe, -n / sich kümmern um (+ Akk.)",',
+      '      "meaning": "arti bahasa Indonesia yang akurat",',
+      '      "usage": "cara pemakaian & pasangan kata yang tepat",',
+      '      "example": "contoh kalimat B1 alami",',
+      '      "exampleId": "terjemahan contoh kalimat"',
+      "    }",
+      "  ]",
       "}"
     ].join("\n");
+  }
 
-    const userPrompt = [
-      `Modul: Goethe-Zertifikat B1 ${mode}`,
+  async function callGoetheAiExaminer({ mode, taskTitle, taskSituation, taskPoints, studentText, audioBase64, audioMimeType }) {
+    const apiKey = getLocalAiKey();
+    if (!apiKey) {
+      throw new Error("NO_API_KEY");
+    }
+
+    const isAudio = Boolean(audioBase64);
+    const systemInstruction = buildExaminerSystemPrompt(isAudio);
+
+    const taskContext = [
+      `Modul Ujian: Goethe-Zertifikat B1 ${mode}`,
       `Judul Soal: ${taskTitle}`,
-      `Situasi: ${taskSituation}`,
-      `Poin Wajib: ${taskPoints.join(" | ")}`,
-      `Jumlah Kata Peserta: ${countWords(studentText)} kata`,
-      ``,
-      `Teks Bahasa Jerman Peserta:`,
-      studentText
+      `Situasi Soal: ${taskSituation}`,
+      `Poin Panduan Wajib: ${taskPoints.join(" | ")}`,
+      isAudio
+        ? `Instruksi: Dengarkan rekaman audio bahasa Jerman terlampir dari peserta, transkripsikan, dan nilai secara objektif sebagai penguji lisan Goethe B1.`
+        : `Jumlah Kata Peserta: ${countWords(studentText)} kata\n\nTeks Bahasa Jerman Peserta:\n${studentText}`
     ].join("\n");
 
     if (apiKey.startsWith("sk-or-")) {
+      const userContent = isAudio
+        ? [
+            { type: "text", text: taskContext },
+            {
+              type: "input_audio",
+              input_audio: {
+                data: audioBase64,
+                format: audioMimeType.includes("mp4") ? "mp4" : audioMimeType.includes("wav") ? "wav" : "mp3"
+              }
+            }
+          ]
+        : taskContext;
+
       const resp = await fetch("https://openrouter.ai/api/v1/chat/completions", {
         method: "POST",
         headers: {
@@ -2509,22 +3541,30 @@ window.GOETHE_B1_DATA = {
           model: "google/gemini-2.5-flash",
           messages: [
             { role: "system", content: systemInstruction },
-            { role: "user", content: userPrompt }
+            { role: "user", content: userContent }
           ],
           temperature: 0.25
         })
       });
-      if (!resp.ok) {
-        throw new Error(`OpenRouter HTTP ${resp.status}`);
-      }
+      if (!resp.ok) throw new Error(`OpenRouter HTTP ${resp.status}`);
       const data = await resp.json();
       const content = data?.choices?.[0]?.message?.content || "";
       return normalizeAiResult(extractJsonBlock(content));
     }
 
-    // Default: Official Google Gemini API with automatic model fallback
+    // Official Google Gemini Multimodal API (supports text & inline audio natively!)
     const geminiModels = ["gemini-2.5-flash", "gemini-2.0-flash"];
     let lastErr = null;
+
+    const userParts = [{ text: taskContext }];
+    if (isAudio) {
+      userParts.push({
+        inlineData: {
+          mimeType: audioMimeType || "audio/mp4",
+          data: audioBase64
+        }
+      });
+    }
 
     for (const modelName of geminiModels) {
       try {
@@ -2534,7 +3574,7 @@ window.GOETHE_B1_DATA = {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: systemInstruction }] },
-            contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+            contents: [{ role: "user", parts: userParts }],
             generationConfig: {
               temperature: 0.25,
               responseMimeType: "application/json"
@@ -2543,7 +3583,7 @@ window.GOETHE_B1_DATA = {
         });
         if (!resp.ok) {
           const errBody = await resp.text();
-          lastErr = new Error(`Gemini (${modelName}): ${resp.status} ${errBody.slice(0, 120)}`);
+          lastErr = new Error(`Gemini (${modelName}): ${resp.status} ${errBody.slice(0, 140)}`);
           continue;
         }
         const data = await resp.json();
@@ -2565,50 +3605,131 @@ window.GOETHE_B1_DATA = {
     const total = erf + koh + wor + str;
 
     const corrections = Array.isArray(raw.corrections)
-      ? raw.corrections.slice(0, 8).map((c) => ({
-          wrong: String(c.wrong || "").slice(0, 260),
-          right: String(c.right || "").slice(0, 260),
-          reason: String(c.reason || "").slice(0, 320)
+      ? raw.corrections.slice(0, 10).map((c) => ({
+          wrong: String(c.wrong || "").slice(0, 300),
+          right: String(c.right || "").slice(0, 300),
+          structureWhy: String(c.structureWhy || c.reason || "").slice(0, 450),
+          wordChoiceWhy: String(c.wordChoiceWhy || "").slice(0, 450)
         }))
+      : [];
+
+    const vocabToSave = Array.isArray(raw.vocabToSave)
+      ? raw.vocabToSave.slice(0, 6).map((v) => ({
+          word: String(v.word || "").slice(0, 90),
+          theme: "custom",
+          meaning: String(v.meaning || "").slice(0, 160),
+          usage: String(v.usage || "").slice(0, 320),
+          example: String(v.example || "").slice(0, 240),
+          exampleId: String(v.exampleId || "").slice(0, 240)
+        })).filter((v) => v.word && v.meaning)
       : [];
 
     return {
       totalScore: total,
       erfuellung: erf,
-      erfuellungNote: String(raw.erfuellungNote || "").slice(0, 260),
+      erfuellungNote: String(raw.erfuellungNote || "").slice(0, 280),
       kohaerenz: koh,
-      kohaerenzNote: String(raw.kohaerenzNote || "").slice(0, 260),
+      kohaerenzNote: String(raw.kohaerenzNote || "").slice(0, 280),
       wortschatz: wor,
-      wortschatzNote: String(raw.wortschatzNote || "").slice(0, 260),
+      wortschatzNote: String(raw.wortschatzNote || "").slice(0, 280),
       strukturen: str,
-      strukturenNote: String(raw.strukturenNote || "").slice(0, 260),
-      praise: String(raw.praise || "Kerja bagus! Terus pertahankan semangat menulisnya 🌸").slice(0, 400),
+      strukturenNote: String(raw.strukturenNote || "").slice(0, 280),
+      praise: String(raw.praise || "Kerja bagus! Terus pertahankan semangat belajarnya 🌸").slice(0, 450),
+      whatWasSuboptimal: String(raw.whatWasSuboptimal || "").slice(0, 650),
+      heardTranscript: String(raw.heardTranscript || "").slice(0, 2500),
+      pronunciationFeedback: String(raw.pronunciationFeedback || "").slice(0, 650),
       corrections,
-      improvedText: String(raw.improvedText || "").slice(0, 2500),
+      improvedText: String(raw.improvedText || "").slice(0, 2600),
+      vocabToSave,
       isOfflineEstimate: false
     };
   }
 
-  // Offline Instant Smart Analyzer (works even without API key / offline!)
+  function mergeVocabIntoCustomGlossary(vocabList) {
+    if (!Array.isArray(vocabList) || vocabList.length === 0) return 0;
+    let added = 0;
+    vocabList.forEach((item) => {
+      const exists = state.customGlossary.some(
+        (g) => g.word.toLowerCase() === item.word.toLowerCase()
+      );
+      if (!exists) {
+        state.customGlossary.unshift(item);
+        added++;
+      }
+    });
+    state.customGlossary = state.customGlossary.slice(0, 80);
+    saveState();
+    renderGlossary();
+    return added;
+  }
+
+  // Offline Instant Smart Analyzer (Deep Pedagogical Explanations!)
   function runOfflineQuickCheck(task, partKey, text) {
     const words = countWords(text);
     const corrections = [];
     const lower = text.toLowerCase();
 
     const rules = [
-      { re: /\bnight\b/i, wrong: "night", right: "nicht", reason: "Ejaan bahasa Jerman untuk 'tidak' adalah 'nicht' (bukan bahasa Inggris 'night')." },
-      { re: /\bausgaben\b/, wrong: "ausgaben / Ausgaben", right: "Aufgaben", reason: "'Ausgaben' artinya pengeluaran uang, sedangkan 'Aufgaben' artinya tugas pekerjaan." },
-      { re: /\bgesichte\b/i, wrong: "gesichte", right: "Geschichten", reason: "Untuk arti 'cerita-cerita', gunakan 'Geschichten' (misal: Geschichten erzählen)." },
-      { re: /\bhofe\b/i, wrong: "hofe", right: "hoffe", reason: "Kata kerja 'hoffen' memakai dua huruf f: 'ich hoffe'." },
-      { re: /\bgruße\b/i, wrong: "Gruße", right: "Grüße", reason: "Salam penutup memakai Umlaut ü: 'Liebe Grüße' atau 'Mit freundlichen Grüßen'." },
-      { re: /\bdu\s+(?:die\s+)?zeit\s+hat\b/i, wrong: "du ... hat", right: "du Zeit hast", reason: "Pasangan subjek 'du' adalah 'hast' (bukan 'hat')." },
-      { re: /\b(?:erfahrung|arbeite|arbeit|mittagessen|langepause|pause|wochenende|kollegen|zeit)\b/, wrong: "Kata benda huruf kecil", right: "Huruf depan Kapital (Erfahrung, Arbeit, Pause, Wochenende, Zeit)", reason: "Di bahasa Jerman, semua kata benda (Nomen) wajib diawali huruf kapital." }
+      {
+        re: /\bnight\b/i,
+        wrong: "night",
+        right: "nicht",
+        structureWhy: "Kata negasi 'nicht' diletakkan sebelum keterangan/kata sifat atau menjelang kata kerja Partizip II di akhir.",
+        wordChoiceWhy: "'night' adalah bahasa Inggris (malam). Dalam bahasa Jerman, kata 'tidak' adalah 'nicht' (misal: Wir haben uns lange nicht gesehen = Kita sudah lama tidak bertemu)."
+      },
+      {
+        re: /\bausgaben\b/,
+        wrong: "ausgaben / Ausgaben",
+        right: "Aufgaben",
+        structureWhy: "Sebagai kata benda jamak (Plural), 'Aufgaben' ditulis dengan huruf depan kapital.",
+        wordChoiceWhy: "'die Ausgabe' berarti pengeluaran uang/biaya, sedangkan 'die Aufgabe' berarti tugas pekerjaan! Pasangan kata alaminya: 'viele Aufgaben erledigen / haben'."
+      },
+      {
+        re: /\bgesichte\b/i,
+        wrong: "gesichte",
+        right: "Geschichten",
+        structureWhy: "Bentuk jamak dari 'die Geschichte' adalah 'Geschichten' dengan huruf depan kapital.",
+        wordChoiceWhy: "'Gesichter' artinya wajah-wajah, sedangkan 'Geschichten' artinya cerita/kisah. Untuk arti 'bercerita kepadaku', pasangan kata yang tepat adalah 'mir viele Geschichten erzählen'."
+      },
+      {
+        re: /\bdamit\s+(?:will|möchte|habe|kann|soll|muss)\b/i,
+        wrong: "damit + kata kerja posisi ke-2",
+        right: "deshalb + kata kerja (untuk arti 'makanya')",
+        structureWhy: "Jika memakai 'damit', kata kerja wajib di paling ujung kalimat. Namun jika ingin menyatakan akibat ('jadi/makanya'), gunakan 'deshalb' diikuti kata kerja.",
+        wordChoiceWhy: "'damit' artinya 'supaya/agar' (tujuan). Kalau maksudmu 'karena itu aku ingin bertemu', kata yang tepat adalah 'deshalb' (= oleh karena itu / makanya)."
+      },
+      {
+        re: /\bhofe\b/i,
+        wrong: "hofe",
+        right: "hoffe",
+        structureWhy: "Konjugasi orang pertama tunggal (ich) dari kata kerja 'hoffen' diikuti koma sebelum anak kalimat ', dass ...'.",
+        wordChoiceWhy: "'ich hoffe' (= aku berharap) ditulis memakai dua huruf 'f' supaya bunyi vokal 'o'-nya pendek dan tepat."
+      },
+      {
+        re: /\bgruße\b/i,
+        wrong: "Gruße",
+        right: "Grüße",
+        structureWhy: "Ungkapan salam penutup menggunakan bentuk jamak dari 'der Gruß'.",
+        wordChoiceWhy: "Bentuk jamaknya wajib memakai Umlaut ü: 'Liebe Grüße' (= Salam hangat/sayang, untuk teman akrab)."
+      },
+      {
+        re: /\bdu\s+(?:die\s+)?zeit\s+hat\b/i,
+        wrong: "du ... hat",
+        right: "du Zeit hast",
+        structureWhy: "Di dalam anak kalimat 'dass', kata kerja ditaruh di paling belakang dan tetap harus dikonjugasikan sesuai subjeknya ('du' -> 'hast').",
+        wordChoiceWhy: "'Zeit haben' (tanpa artikel 'die') artinya 'punya waktu luang'. Untuk subjek 'du', bentuknya adalah 'hast', sedangkan 'hat' hanya untuk er/sie/es."
+      },
+      {
+        re: /\b(?:erfahrung|arbeite|arbeit|mittagessen|langepause|pause|wochenende|kollegen|zeit)\b/,
+        wrong: "Kata benda ditulis huruf kecil",
+        right: "Erfahrung, Arbeit, Mittagspause, Wochenende, Kollegen, Zeit",
+        structureWhy: "Aturan baku ejaan bahasa Jerman (Großschreibung): semua kata benda (Nomen) di tengah kalimat sekalipun wajib memakai huruf depan kapital.",
+        wordChoiceWhy: "Penguji Goethe menghitung konsistensi huruf kapital Nomen dalam penilaian kriteria 'Strukturen'."
+      }
     ];
 
     rules.forEach((r) => {
-      if (r.re.test(text)) {
-        corrections.push({ wrong: r.wrong, right: r.right, reason: r.reason });
-      }
+      if (r.re.test(text)) corrections.push(r);
     });
 
     const connectors = ["weil", "obwohl", "deshalb", "trotzdem", "damit", "zwar", "einerseits", "wenn", "dass", "da", "denn"];
@@ -2616,9 +3737,10 @@ window.GOETHE_B1_DATA = {
 
     if (partKey === "aufgabe3" && !/\bsie\b/.test(text)) {
       corrections.push({
-        wrong: "Belum terlihat sapaan formal 'Sie'",
+        wrong: "Belum memakai sapaan sopan 'Sie'",
         right: "Sehr geehrte(r) ... / Ich bitte Sie ... / Mit freundlichen Grüßen",
-        reason: "Aufgabe 3 adalah pesan formal, wajib menggunakan bentuk sopan 'Sie' huruf besar."
+        structureWhy: "Kata ganti formal 'Sie' dan kepemilikannya 'Ihr/Ihre' selalu ditulis dengan huruf depan S/I kapital.",
+        wordChoiceWhy: "Aufgabe 3 ditujukan kepada pihak resmi (atasan, pengajar, pemilik apartemen), sehingga sapaan akrab 'du' dianggap kurang sopan."
       });
     }
 
@@ -2632,23 +3754,27 @@ window.GOETHE_B1_DATA = {
     return {
       totalScore: erf + koh + wor + str,
       erfuellung: erf,
-      erfuellungNote: `Jumlah kata: ${words} kata (target ${task.minWords}–${task.maxWords} kata).`,
+      erfuellungNote: `Jumlah kata: ${words} kata (target ideal ${task.minWords}–${task.maxWords} kata).`,
       kohaerenz: koh,
       kohaerenzNote: usedConn.length
-        ? `Kata hubung terdeteksi (${usedConn.length}): ${usedConn.join(", ")}.`
-        : "Tambahkan kata hubung B1 seperti weil, deshalb, obwohl, dass.",
+        ? `Kata hubung dipakai (${usedConn.length}): ${usedConn.join(", ")}.`
+        : "Tambahkan kata hubung B1 seperti weil, deshalb, obwohl, dass agar kalimat mengalir.",
       wortschatz: wor,
-      wortschatzNote: corrections.length === 0 ? "Pilihan kata dasar terlihat rapi." : `Ditemukan ${corrections.length} catatan ejaan/kata.`,
+      wortschatzNote: corrections.length === 0 ? "Pilihan kata dasar sudah rapi." : `Ada ${corrections.length} catatan pemilihan kata/ejaan di bawah.`,
       strukturen: str,
-      strukturenNote: "Cek kembali huruf besar Nomen & posisi kata kerja di ujung anak kalimat.",
-      praise: "⚡ Hasil Cek Kilat Offline selesai! Untuk koreksi mendalam per kalimat ala penguji asli, klik tombol '✨ Nilai Tulisan Saya Sekarang' ya 🌸",
+      strukturenNote: "Pastikan kata kerja berada di ujung setelah weil/dass/obwohl & huruf kapital Nomen.",
+      praise: "⚡ Cek Kilat Offline selesai! Untuk bedah penuh tiap kalimat oleh AI Penguji Goethe, ketuk tombol '✨ Nilai Tulisan Saya Sekarang' ya 🌸",
+      whatWasSuboptimal: "Pastikan setiap poin pada soal dijawab dengan minimal 1 detail konkret (contoh: sebut bidang pekerjaanmu, alasan spesifik, dan waktu/tempat ajakan bertemu) serta hindari menerjemahkan kata demi kata dari bahasa Indonesia/Inggris.",
+      heardTranscript: "",
+      pronunciationFeedback: "",
       corrections,
       improvedText: task.sampleAnswer || "",
+      vocabToSave: [],
       isOfflineEstimate: true
     };
   }
 
-  function renderAiResultCard(containerEl, resultObj, moduleLabel) {
+  function renderAiResultCard(containerEl, resultObj, moduleLabel, addedVocabCount) {
     containerEl.textContent = "";
 
     const wrap = document.createElement("div");
@@ -2663,7 +3789,7 @@ window.GOETHE_B1_DATA = {
     lbl.className = "kpi-label";
     lbl.textContent = resultObj.isOfflineEstimate
       ? `⚡ Estimasi Cek Kilat • ${moduleLabel}`
-      : `🌸 Hasil Penguji AI Goethe • ${moduleLabel}`;
+      : `🌸 Penilaian Penguji AI Goethe • ${moduleLabel}`;
     const big = document.createElement("div");
     big.className = "ai-score-big";
     big.textContent = `${resultObj.totalScore} / 100`;
@@ -2693,6 +3819,50 @@ window.GOETHE_B1_DATA = {
     praiseP.textContent = "💕 " + resultObj.praise;
     wrap.appendChild(praiseP);
 
+    // Audio Heard Transcript + Pronunciation Evaluation (for Sprechen Voice!)
+    if (resultObj.heardTranscript || resultObj.pronunciationFeedback) {
+      const audioBox = document.createElement("div");
+      audioBox.className = "diagnosis-banner";
+      if (resultObj.heardTranscript) {
+        const trHead = document.createElement("div");
+        trHead.className = "corr-detail-label";
+        trHead.textContent = "🎧 Apa yang Didengar Penguji dari Suaramu:";
+        const trBody = document.createElement("div");
+        trBody.style.fontStyle = "italic";
+        trBody.style.marginTop = "3px";
+        trBody.textContent = `„${resultObj.heardTranscript}“`;
+        audioBox.appendChild(trHead);
+        audioBox.appendChild(trBody);
+      }
+      if (resultObj.pronunciationFeedback) {
+        const prHead = document.createElement("div");
+        prHead.className = "corr-detail-label";
+        prHead.style.marginTop = resultObj.heardTranscript ? "8px" : "0";
+        prHead.textContent = "🗣️ Evaluasi Pelafalan (Aussprache), Intonasi & Kelancaran:";
+        const prBody = document.createElement("div");
+        prBody.style.marginTop = "3px";
+        prBody.textContent = resultObj.pronunciationFeedback;
+        audioBox.appendChild(prHead);
+        audioBox.appendChild(prBody);
+      }
+      wrap.appendChild(audioBox);
+    }
+
+    // What was suboptimal overall
+    if (resultObj.whatWasSuboptimal) {
+      const diag = document.createElement("div");
+      diag.className = "diagnosis-banner";
+      const dTitle = document.createElement("div");
+      dTitle.className = "corr-detail-label";
+      dTitle.textContent = "🧐 Apa yang Masih Kurang Maksimal & Cara Menaikkannya:";
+      const dBody = document.createElement("div");
+      dBody.style.marginTop = "4px";
+      dBody.textContent = resultObj.whatWasSuboptimal;
+      diag.appendChild(dTitle);
+      diag.appendChild(dBody);
+      wrap.appendChild(diag);
+    }
+
     // 4 Criteria Grid
     const grid = document.createElement("div");
     grid.className = "ai-criteria-grid";
@@ -2700,7 +3870,7 @@ window.GOETHE_B1_DATA = {
       { name: "Erfüllung (Isi)", val: resultObj.erfuellung, note: resultObj.erfuellungNote },
       { name: "Kohärenz (Alur)", val: resultObj.kohaerenz, note: resultObj.kohaerenzNote },
       { name: "Wortschatz (Kata)", val: resultObj.wortschatz, note: resultObj.wortschatzNote },
-      { name: "Strukturen (Grammar)", val: resultObj.strukturen, note: resultObj.strukturenNote }
+      { name: "Strukturen / Lafal", val: resultObj.strukturen, note: resultObj.strukturenNote }
     ];
     crits.forEach((c) => {
       const box = document.createElement("div");
@@ -2725,13 +3895,13 @@ window.GOETHE_B1_DATA = {
     });
     wrap.appendChild(grid);
 
-    // Line-by-line Corrections
+    // Deep 4-Layer Sentence Corrections
     if (resultObj.corrections && resultObj.corrections.length > 0) {
       const corrTitle = document.createElement("div");
       corrTitle.style.fontWeight = "800";
-      corrTitle.style.fontSize = "0.88rem";
-      corrTitle.style.marginTop = "14px";
-      corrTitle.textContent = "🔍 Saran Perbaikan Kalimat:";
+      corrTitle.style.fontSize = "0.9rem";
+      corrTitle.style.marginTop = "16px";
+      corrTitle.textContent = "🔍 Bedah Mendalam: Kenapa Susunan & Katanya Diperbaiki?";
       wrap.appendChild(corrTitle);
 
       resultObj.corrections.forEach((c) => {
@@ -2740,44 +3910,118 @@ window.GOETHE_B1_DATA = {
 
         const w = document.createElement("div");
         w.className = "corr-wrong";
-        w.textContent = "❌ " + c.wrong;
+        w.textContent = "❌ Kalimatmu: " + c.wrong;
+
+        const rRow = document.createElement("div");
+        rRow.style.display = "flex";
+        rRow.style.justifyContent = "space-between";
+        rRow.style.alignItems = "center";
+        rRow.style.gap = "8px";
+        rRow.style.marginTop = "4px";
 
         const r = document.createElement("div");
         r.className = "corr-right";
-        r.textContent = "✅ " + c.right;
+        const rPrefix = document.createElement("span");
+        rPrefix.textContent = "✅ Saran B1: ";
+        r.appendChild(rPrefix);
+        const rInteractive = document.createElement("span");
+        renderInteractiveGermanText(rInteractive, c.right);
+        r.appendChild(rInteractive);
 
-        const y = document.createElement("div");
-        y.className = "corr-why";
-        y.textContent = "💡 " + c.reason;
+        const tts = document.createElement("button");
+        tts.type = "button";
+        tts.className = "tts-btn";
+        tts.textContent = "🔊";
+        tts.title = "Dengarkan cara baca kalimat ini";
+        tts.addEventListener("click", () => speakGerman(c.right));
+
+        rRow.appendChild(r);
+        rRow.appendChild(tts);
 
         item.appendChild(w);
-        item.appendChild(r);
-        item.appendChild(y);
+        item.appendChild(rRow);
+
+        if (c.structureWhy) {
+          const sBox = document.createElement("div");
+          sBox.className = "corr-detail-box";
+          const sLbl = document.createElement("span");
+          sLbl.className = "corr-detail-label";
+          sLbl.textContent = "🧱 Kenapa susunannya begitu: ";
+          sBox.appendChild(sLbl);
+          sBox.appendChild(document.createTextNode(c.structureWhy));
+          item.appendChild(sBox);
+        }
+
+        if (c.wordChoiceWhy) {
+          const wBox = document.createElement("div");
+          wBox.className = "corr-detail-box";
+          const wLbl = document.createElement("span");
+          wLbl.className = "corr-detail-label";
+          wLbl.textContent = "📖 Pilihan kata & artinya: ";
+          wBox.appendChild(wLbl);
+          wBox.appendChild(document.createTextNode(c.wordChoiceWhy));
+          item.appendChild(wBox);
+        }
+
         wrap.appendChild(item);
       });
     }
 
-    // Improved Natural B1 Version
+    // Improved Natural B1 Version + Listen Button
     if (resultObj.improvedText) {
+      const impHead = document.createElement("div");
+      impHead.style.display = "flex";
+      impHead.style.justifyContent = "space-between";
+      impHead.style.alignItems = "center";
+      impHead.style.marginTop = "16px";
+
       const impTitle = document.createElement("div");
       impTitle.style.fontWeight = "800";
       impTitle.style.fontSize = "0.88rem";
-      impTitle.style.marginTop = "14px";
       impTitle.textContent = resultObj.isOfflineEstimate
         ? "✨ Contoh Jawaban Standar Skor 95+:"
-        : "✨ Versi Perbaikan Alami B1 (Tetap Gaya Bahasamu):";
-      wrap.appendChild(impTitle);
+        : "✨ Versi Utuh Alami B1 (Tetap Memakai Ide Ceritamu):";
+
+      const playAllBtn = document.createElement("button");
+      playAllBtn.type = "button";
+      playAllBtn.className = "tts-btn";
+      playAllBtn.textContent = "🔊 Dengarkan";
+      playAllBtn.addEventListener("click", () => speakGerman(resultObj.improvedText));
+
+      impHead.appendChild(impTitle);
+      impHead.appendChild(playAllBtn);
+      wrap.appendChild(impHead);
 
       const mbox = document.createElement("div");
       mbox.className = "model-box";
-      mbox.textContent = resultObj.improvedText;
+      renderInteractiveGermanText(mbox, resultObj.improvedText);
       wrap.appendChild(mbox);
+    }
+
+    // Saved Vocab Notification
+    if (addedVocabCount > 0) {
+      const vBanner = document.createElement("div");
+      vBanner.className = "kpi-target-banner";
+      vBanner.style.marginTop = "12px";
+      vBanner.style.cursor = "pointer";
+      vBanner.textContent = `⭐ ${addedVocabCount} kosakata penting dari koreksi ini sudah otomatis disimpan ke menu 📖 Glosarium → 'Dari Koreksiku'! (Ketuk untuk lihat)`;
+      vBanner.addEventListener("click", () => {
+        switchTab("toolkit");
+        activeGlTheme = "custom";
+        document.querySelectorAll("[data-gl-theme]").forEach((b) =>
+          b.classList.toggle("active", b.getAttribute("data-gl-theme") === "custom")
+        );
+        renderGlossary();
+      });
+      wrap.appendChild(vBanner);
     }
 
     containerEl.appendChild(wrap);
   }
 
-  // SPRECHEN MODULE
+  // =========================================================================
+  // SPRECHEN MODULE + REAL VOICE RECORDER (MediaRecorder iPad & Android/PC)
+  // =========================================================================
   createTimer("spTimer1Display", "spTimer1Start", "spTimer1Reset", 210);
   createTimer("spTimer2Display", "spTimer2Start", "spTimer2Reset", 210);
 
@@ -2787,22 +4031,22 @@ window.GOETHE_B1_DATA = {
 
   function renderSprechen1() {
     const item = DATA.sprechenTeil1[sp1Index];
-    document.getElementById("sp1Title").textContent = item.title;
-    document.getElementById("sp1Situation").textContent = item.situation;
+    renderInteractiveGermanText(document.getElementById("sp1Title"), item.title);
+    renderInteractiveGermanText(document.getElementById("sp1Situation"), item.situation);
     const ul = document.getElementById("sp1Points");
     ul.textContent = "";
     item.points.forEach((pt) => {
       const li = document.createElement("li");
-      li.textContent = pt;
+      renderInteractiveGermanText(li, pt);
       ul.appendChild(li);
     });
   }
 
   function renderSprechen2() {
     const item = DATA.sprechenTeil2[sp2Index];
-    document.getElementById("sp2Title").textContent = item.title;
-    document.getElementById("sp2Prompt").textContent = item.prompt;
-    document.getElementById("sp2Hints").textContent = "💡 Ide Bantuan: " + item.hints;
+    renderInteractiveGermanText(document.getElementById("sp2Title"), item.title);
+    renderInteractiveGermanText(document.getElementById("sp2Prompt"), item.prompt);
+    renderInteractiveGermanText(document.getElementById("sp2Hints"), "💡 Ide Bantuan: " + item.hints);
   }
 
   document.getElementById("sp1NextBtn").addEventListener("click", () => {
@@ -2828,6 +4072,207 @@ window.GOETHE_B1_DATA = {
     });
   });
 
+  // Live Audio Recording State
+  let mediaRecorder = null;
+  let recStream = null;
+  let recChunks = [];
+  let recSeconds = 0;
+  let recTimerId = null;
+  let recordedAudioBase64 = null;
+  let recordedAudioMime = "";
+  let currentAudioUrl = null;
+
+  const recToggleBtn = document.getElementById("recToggleBtn");
+  const recDot = document.getElementById("recDot");
+  const recTimeLabel = document.getElementById("recTimeLabel");
+  const recStatusText = document.getElementById("recStatusText");
+  const spAudioPlayer = document.getElementById("spAudioPlayer");
+  const gradeAudioBtn = document.getElementById("gradeSprechenAudioBtn");
+
+  function formatRecSec(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, "0");
+    const s = String(sec % 60).padStart(2, "0");
+    return `${m}:${s}`;
+  }
+
+  function stopMicStream() {
+    if (recStream) {
+      recStream.getTracks().forEach((t) => t.stop());
+      recStream = null;
+    }
+    if (recTimerId) {
+      clearInterval(recTimerId);
+      recTimerId = null;
+    }
+  }
+
+  function blobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const dataUrl = String(reader.result || "");
+        const commaIdx = dataUrl.indexOf(",");
+        resolve(commaIdx !== -1 ? dataUrl.slice(commaIdx + 1) : dataUrl);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  async function setReadyAudioBlob(blob, mimeHint) {
+    if (blob.size > 18 * 1024 * 1024) {
+      showToast("Ukuran audio terlalu besar (maksimal ~5 menit).");
+      return;
+    }
+    const cleanMime = (mimeHint || blob.type || "audio/mp4").split(";")[0].trim() || "audio/mp4";
+    recordedAudioMime = cleanMime;
+    recordedAudioBase64 = await blobToBase64(blob);
+
+    if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
+    currentAudioUrl = URL.createObjectURL(blob);
+    spAudioPlayer.src = currentAudioUrl;
+    spAudioPlayer.style.display = "block";
+    gradeAudioBtn.disabled = false;
+    recStatusText.textContent = "Rekaman siap dinilai AI ✨";
+  }
+
+  recToggleBtn.addEventListener("click", async () => {
+    if (mediaRecorder && mediaRecorder.state === "recording") {
+      mediaRecorder.stop();
+      return;
+    }
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+      showToast("Browser belum mendukung rekam langsung; gunakan tombol 📂 Pilih Audio ya.");
+      return;
+    }
+
+    try {
+      recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mimeCandidates = [
+        "audio/mp4",
+        "audio/webm;codecs=opus",
+        "audio/webm",
+        "audio/ogg;codecs=opus"
+      ];
+      const supportedMime = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || "";
+      mediaRecorder = supportedMime
+        ? new MediaRecorder(recStream, { mimeType: supportedMime })
+        : new MediaRecorder(recStream);
+
+      recChunks = [];
+      recSeconds = 0;
+      recTimeLabel.textContent = "00:00";
+      recDot.classList.add("recording");
+      recStatusText.textContent = "Sedang merekam suaramu...";
+      recToggleBtn.textContent = "⏹️ Selesai Rekam";
+
+      mediaRecorder.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) recChunks.push(ev.data);
+      };
+
+      mediaRecorder.onstop = async () => {
+        const finalMime = mediaRecorder.mimeType || supportedMime || "audio/mp4";
+        stopMicStream();
+        recDot.classList.remove("recording");
+        recToggleBtn.textContent = "🎙️ Rekam Ulang";
+        if (recChunks.length > 0) {
+          const blob = new Blob(recChunks, { type: finalMime });
+          await setReadyAudioBlob(blob, finalMime);
+          showToast("🎙️ Rekaman selesai! Klik tombol hijau untuk dinilai AI 🌸");
+        }
+      };
+
+      mediaRecorder.start(400);
+      recTimerId = setInterval(() => {
+        recSeconds++;
+        recTimeLabel.textContent = formatRecSec(recSeconds);
+        if (recSeconds >= 270 && mediaRecorder.state === "recording") {
+          mediaRecorder.stop();
+        }
+      }, 1000);
+    } catch (err) {
+      stopMicStream();
+      showToast("Izinkan akses Mikrofon di Safari/iPad dulu ya, atau pakai 📂 Pilih Audio.");
+    }
+  });
+
+  document.getElementById("audioUploadInput").addEventListener("change", async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    await setReadyAudioBlob(file, file.type || "audio/mp4");
+    recTimeLabel.textContent = "Audio";
+    showToast("📂 File rekaman siap didengar Penguji AI!");
+    e.target.value = "";
+  });
+
+  document.getElementById("clearSpAudioBtn").addEventListener("click", () => {
+    if (mediaRecorder && mediaRecorder.state === "recording") {
+      mediaRecorder.stop();
+    }
+    stopMicStream();
+    recordedAudioBase64 = null;
+    recordedAudioMime = "";
+    if (currentAudioUrl) {
+      URL.revokeObjectURL(currentAudioUrl);
+      currentAudioUrl = null;
+    }
+    spAudioPlayer.removeAttribute("src");
+    spAudioPlayer.style.display = "none";
+    gradeAudioBtn.disabled = true;
+    recTimeLabel.textContent = "00:00";
+    recStatusText.textContent = "Siap merekam";
+    recToggleBtn.textContent = "🎙️ Mulai Rekam Suara";
+    document.getElementById("spAiResultBox").textContent = "";
+  });
+
+  async function triggerSprechenAudioGrade() {
+    if (!recordedAudioBase64) {
+      showToast("Rekam suaramu dulu sebelum dikirim ke Penguji AI ya 🌸");
+      return;
+    }
+    if (!getLocalAiKey()) {
+      openAiModal(triggerSprechenAudioGrade);
+      return;
+    }
+
+    const box = document.getElementById("spAiResultBox");
+    gradeAudioBtn.disabled = true;
+    gradeAudioBtn.textContent = "🎧 Penguji AI sedang mendengarkan suaramu...";
+
+    try {
+      const isTeil1 = activeSpMode === "teil1";
+      const item = isTeil1 ? DATA.sprechenTeil1[sp1Index] : DATA.sprechenTeil2[sp2Index];
+      const pts = isTeil1
+        ? item.points
+        : ["Einleitung", "Persönliche Erfahrung", "Situation im Heimatland", "Vor- und Nachteile + Meinung", "Abschluss"];
+
+      const res = await callGoetheAiExaminer({
+        mode: isTeil1 ? "Sprechen Teil 1 (Gemeinsam planen)" : "Sprechen Teil 2 (Präsentation 5 Slide)",
+        taskTitle: item.title,
+        taskSituation: isTeil1 ? item.situation : item.prompt,
+        taskPoints: pts,
+        audioBase64: recordedAudioBase64,
+        audioMimeType: recordedAudioMime
+      });
+
+      state.scores.sprechen = res.totalScore;
+      const addedVocab = mergeVocabIntoCustomGlossary(res.vocabToSave);
+      saveState();
+      renderDashboard();
+      renderAiResultCard(box, res, "Sprechen (Audio Asli)", addedVocab);
+      showToast(`🌸 Rekaman suaramu selesai dinilai: ${res.totalScore}/100!`);
+    } catch (err) {
+      showToast("Gagal memproses audio. Pastikan internet lancar & kunci Gemini AI aktif.");
+    } finally {
+      gradeAudioBtn.disabled = false;
+      gradeAudioBtn.textContent = "✨ Kirim Rekaman Suara untuk Dinilai AI";
+    }
+  }
+
+  gradeAudioBtn.addEventListener("click", triggerSprechenAudioGrade);
+
+  // Optional Text Transcript Sprechen Grading
   const spEditor = document.getElementById("spTranscriptEditor");
   spEditor.value = state.drafts.sprechen || "";
   spEditor.addEventListener("input", () => {
@@ -2835,21 +4280,14 @@ window.GOETHE_B1_DATA = {
     saveState();
   });
 
-  document.getElementById("clearSpTranscriptBtn").addEventListener("click", () => {
-    spEditor.value = "";
-    state.drafts.sprechen = "";
-    document.getElementById("spAiResultBox").textContent = "";
-    saveState();
-  });
-
-  async function triggerSprechenAiGrade() {
+  async function triggerSprechenTextGrade() {
     const text = spEditor.value.trim();
     if (!text) {
-      showToast("Nyalakan mikrofon keyboard Jerman / ketik ucapanmu dulu ya 🌸");
+      showToast("Isi dulu transkrip teksnya atau gunakan tombol Rekam Suara di atas 🌸");
       return;
     }
     if (!getLocalAiKey()) {
-      openAiModal(triggerSprechenAiGrade);
+      openAiModal(triggerSprechenTextGrade);
       return;
     }
     const btn = document.getElementById("gradeSprechenAiBtn");
@@ -2863,27 +4301,28 @@ window.GOETHE_B1_DATA = {
       const pts = isTeil1
         ? item.points
         : ["Einleitung", "Persönliche Erfahrung", "Situation im Heimatland", "Vor- und Nachteile + Meinung", "Abschluss"];
-      const res = await callGoetheAiExaminer(
-        isTeil1 ? "Sprechen Teil 1 (Gemeinsam planen)" : "Sprechen Teil 2 (Präsentation 5 Slide)",
-        item.title,
-        isTeil1 ? item.situation : item.prompt,
-        pts,
-        text
-      );
+      const res = await callGoetheAiExaminer({
+        mode: isTeil1 ? "Sprechen Teil 1 (Gemeinsam planen)" : "Sprechen Teil 2 (Präsentation 5 Slide)",
+        taskTitle: item.title,
+        taskSituation: isTeil1 ? item.situation : item.prompt,
+        taskPoints: pts,
+        studentText: text
+      });
       state.scores.sprechen = res.totalScore;
+      const addedVocab = mergeVocabIntoCustomGlossary(res.vocabToSave);
       saveState();
       renderDashboard();
-      renderAiResultCard(box, res, "Sprechen");
+      renderAiResultCard(box, res, "Sprechen", addedVocab);
       showToast(`🌸 Skor Sprechen kamu: ${res.totalScore}/100!`);
     } catch (err) {
       showToast("Gagal menilai. Cek koneksi internet atau kode API Key di tombol ✨ AI.");
     } finally {
       btn.disabled = false;
-      btn.textContent = "✨ Nilai Ucapan Sprechen Saya";
+      btn.textContent = "✨ Nilai Transkrip Teks Ini";
     }
   }
 
-  document.getElementById("gradeSprechenAiBtn").addEventListener("click", triggerSprechenAiGrade);
+  document.getElementById("gradeSprechenAiBtn").addEventListener("click", triggerSprechenTextGrade);
 
   document.getElementById("saveSprechenScoreBtn").addEventListener("click", () => {
     let total = 0;
@@ -2893,10 +4332,12 @@ window.GOETHE_B1_DATA = {
     state.scores.sprechen = clamp(total, 0, 100);
     saveState();
     renderDashboard();
-    showToast(`🌸 Indikator Sprechen tersimpan: ${state.scores.sprechen}/100`);
+    showToast(`🌸 Estimasi Sprechen tersimpan: ${state.scores.sprechen}/100`);
   });
 
+  // =========================================================================
   // SCHREIBEN MODULE
+  // =========================================================================
   const schTimer = createTimer("schTimerDisplay", "schTimerStart", "schTimerReset", 1200);
   let activeSchPart = "aufgabe1";
   let schIndices = { aufgabe1: 0, aufgabe2: 0, aufgabe3: 0 };
@@ -2907,7 +4348,7 @@ window.GOETHE_B1_DATA = {
   }
 
   function countWords(str) {
-    const trimmed = str.trim();
+    const trimmed = String(str || "").trim();
     if (!trimmed) return 0;
     return trimmed.split(/\s+/).length;
   }
@@ -2973,18 +4414,18 @@ window.GOETHE_B1_DATA = {
     document.getElementById("schTimerLabel").textContent = `Waktu Nyaman: ${task.timeMinutes} Menit`;
     schTimer.setDuration(task.timeMinutes * 60);
 
-    document.getElementById("schSituation").textContent = task.situation;
+    renderInteractiveGermanText(document.getElementById("schSituation"), task.situation);
     const ul = document.getElementById("schPoints");
     ul.textContent = "";
     task.points.forEach((p) => {
       const li = document.createElement("li");
-      li.textContent = p;
+      renderInteractiveGermanText(li, p);
       ul.appendChild(li);
     });
 
     const sampleDetails = document.getElementById("schSampleDetails");
     sampleDetails.open = false;
-    document.getElementById("schSampleBox").textContent = task.sampleAnswer || "";
+    renderInteractiveGermanText(document.getElementById("schSampleBox"), task.sampleAnswer || "");
     document.getElementById("schAiResultBox").textContent = "";
 
     const editor = document.getElementById("schEditor");
@@ -3038,16 +4479,16 @@ window.GOETHE_B1_DATA = {
     const btn = document.getElementById("gradeSchreibenAiBtn");
     const box = document.getElementById("schAiResultBox");
     btn.disabled = true;
-    btn.textContent = "⏳ Menilai tulisanmu...";
+    btn.textContent = "⏳ Membedah pilihan kata & strukturmu...";
 
     try {
-      const res = await callGoetheAiExaminer(
-        "Schreiben",
-        task.title,
-        task.situation,
-        task.points,
-        answer
-      );
+      const res = await callGoetheAiExaminer({
+        mode: "Schreiben",
+        taskTitle: task.title,
+        taskSituation: task.situation,
+        taskPoints: task.points,
+        studentText: answer
+      });
       state.scores.schreiben = res.totalScore;
       state.aiHistory.unshift({
         date: getTodayLocalISO(),
@@ -3056,11 +4497,12 @@ window.GOETHE_B1_DATA = {
         words: countWords(answer)
       });
       state.aiHistory = state.aiHistory.slice(0, 10);
+      const addedVocab = mergeVocabIntoCustomGlossary(res.vocabToSave);
       saveState();
       renderDashboard();
       renderSchreibenHistory();
-      renderAiResultCard(box, res, task.title);
-      showToast(`💕 Selesai dinilai! Skor kamu: ${res.totalScore}/100`);
+      renderAiResultCard(box, res, task.title, addedVocab);
+      showToast(`💕 Selesai dibedah! Skor kamu: ${res.totalScore}/100`);
     } catch (err) {
       showToast("Koneksi AI gagal. Cek kode API Key di tombol ✨ AI atas ya.");
     } finally {
@@ -3080,7 +4522,7 @@ window.GOETHE_B1_DATA = {
     }
     const res = runOfflineQuickCheck(task, activeSchPart, answer);
     const box = document.getElementById("schAiResultBox");
-    renderAiResultCard(box, res, task.title);
+    renderAiResultCard(box, res, task.title, 0);
     showToast(`⚡ Cek Kilat selesai: Estimasi ${res.totalScore}/100`);
   });
 
@@ -3095,7 +4537,146 @@ window.GOETHE_B1_DATA = {
     showToast(`💌 Indikator Schreiben tersimpan: ${state.scores.schreiben}/100`);
   });
 
-  // TOOLKIT: FLASHCARDS & TRYOUT CALCULATOR
+  // =========================================================================
+  // INTERACTIVE GLOSSARY + FLASHCARDS + TRYOUT CALCULATOR
+  // =========================================================================
+  let activeGlTheme = "all";
+
+  const themeNames = {
+    custom: "⭐ Dari Koreksiku",
+    jebakan: "⚠️ Jebakan Kata Mirip",
+    arbeit: "💼 Kerja & Karier",
+    alltag: "🏠 Keseharian & Tempat Tinggal",
+    umwelt: "🌿 Lingkungan & Kesehatan",
+    meinung: "💬 Opini & Diskusi"
+  };
+
+  function renderGlossary() {
+    const query = (document.getElementById("glossarySearchInput").value || "").trim().toLowerCase();
+    const container = document.getElementById("glossaryListContainer");
+    const countSpan = document.getElementById("customGlCount");
+    if (countSpan) countSpan.textContent = String(state.customGlossary.length);
+
+    container.textContent = "";
+
+    const combined = [...state.customGlossary, ...(DATA.glossary || [])];
+    const filtered = combined.filter((item) => {
+      if (activeGlTheme !== "all" && item.theme !== activeGlTheme) return false;
+      if (!query) return true;
+      return (
+        item.word.toLowerCase().includes(query) ||
+        item.meaning.toLowerCase().includes(query) ||
+        item.usage.toLowerCase().includes(query) ||
+        item.example.toLowerCase().includes(query)
+      );
+    });
+
+    if (filtered.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "card";
+      empty.style.textAlign = "center";
+      empty.textContent =
+        activeGlTheme === "custom"
+          ? "Belum ada kosakata dari koreksi AI. Yuk coba nilai 1 latihan di menu Schreiben atau Sprechen, nanti kata-kata barunya otomatis masuk ke sini! 🌸"
+          : "Kata yang dicari belum ditemukan. Coba kata kunci lain ya 🌸";
+      container.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach((g) => {
+      const card = document.createElement("div");
+      card.className = "glossary-card";
+
+      const head = document.createElement("div");
+      head.className = "gl-header";
+
+      const left = document.createElement("div");
+      const tag = document.createElement("span");
+      tag.className = "task-tag";
+      tag.textContent = themeNames[g.theme] || "B1 Wortschatz";
+
+      const w = document.createElement("div");
+      w.className = "gl-word";
+      w.textContent = g.word;
+
+      const m = document.createElement("div");
+      m.className = "gl-meaning";
+      m.textContent = "🇮🇩 Arti: " + g.meaning;
+
+      left.appendChild(tag);
+      left.appendChild(w);
+      left.appendChild(m);
+
+      const tts = document.createElement("button");
+      tts.type = "button";
+      tts.className = "tts-btn";
+      tts.textContent = "🔊 Lafal";
+      tts.addEventListener("click", () => speakGerman(g.word));
+
+      head.appendChild(left);
+      head.appendChild(tts);
+      card.appendChild(head);
+
+      const usage = document.createElement("div");
+      usage.className = "gl-usage";
+      const uBold = document.createElement("strong");
+      uBold.textContent = "💡 Kapan & Cara Pakai yang Tepat: ";
+      usage.appendChild(uBold);
+      usage.appendChild(document.createTextNode(g.usage));
+      card.appendChild(usage);
+
+      if (g.example) {
+        const exWrap = document.createElement("div");
+        exWrap.className = "gl-example";
+
+        const exRow = document.createElement("div");
+        exRow.style.display = "flex";
+        exRow.style.justifyContent = "space-between";
+        exRow.style.alignItems = "center";
+        exRow.style.gap = "8px";
+
+        const exDe = document.createElement("span");
+        exDe.style.fontWeight = "600";
+        renderInteractiveGermanText(exDe, "„" + g.example + "“");
+
+        const exPlay = document.createElement("button");
+        exPlay.type = "button";
+        exPlay.className = "tts-btn";
+        exPlay.style.padding = "3px 8px";
+        exPlay.textContent = "🔊";
+        exPlay.title = "Dengarkan contoh kalimat";
+        exPlay.addEventListener("click", () => speakGerman(g.example));
+
+        exRow.appendChild(exDe);
+        exRow.appendChild(exPlay);
+        exWrap.appendChild(exRow);
+
+        if (g.exampleId) {
+          const exId = document.createElement("div");
+          exId.className = "gl-example-id";
+          exId.textContent = "→ " + g.exampleId;
+          exWrap.appendChild(exId);
+        }
+        card.appendChild(exWrap);
+      }
+
+      container.appendChild(card);
+    });
+  }
+
+  document.getElementById("glossarySearchInput").addEventListener("input", renderGlossary);
+
+  document.querySelectorAll("[data-gl-theme]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeGlTheme = btn.getAttribute("data-gl-theme");
+      document.querySelectorAll("[data-gl-theme]").forEach((b) =>
+        b.classList.toggle("active", b === btn)
+      );
+      renderGlossary();
+    });
+  });
+
+  // Flashcards
   let quizMode = false;
 
   function renderFlashcards() {
@@ -3108,9 +4689,27 @@ window.GOETHE_B1_DATA = {
       const card = document.createElement("div");
       card.className = "flashcard" + (quizMode ? " quiz-hidden" : "");
 
+      const topRow = document.createElement("div");
+      topRow.style.display = "flex";
+      topRow.style.justifyContent = "space-between";
+      topRow.style.alignItems = "flex-start";
+      topRow.style.gap = "8px";
+
       const de = document.createElement("div");
       de.className = "fc-de";
       de.textContent = fc.de;
+
+      const tts = document.createElement("button");
+      tts.type = "button";
+      tts.className = "tts-btn";
+      tts.textContent = "🔊";
+      tts.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        speakGerman(fc.ex);
+      });
+
+      topRow.appendChild(de);
+      topRow.appendChild(tts);
 
       const id = document.createElement("div");
       id.className = "fc-id";
@@ -3118,9 +4717,14 @@ window.GOETHE_B1_DATA = {
 
       const ex = document.createElement("div");
       ex.className = "fc-example";
-      ex.textContent = "💬 Contoh: " + fc.ex;
+      const exPref = document.createElement("span");
+      exPref.textContent = "💬 Contoh: ";
+      ex.appendChild(exPref);
+      const exBody = document.createElement("span");
+      renderInteractiveGermanText(exBody, fc.ex);
+      ex.appendChild(exBody);
 
-      card.appendChild(de);
+      card.appendChild(topRow);
       card.appendChild(id);
       card.appendChild(ex);
 
@@ -3153,6 +4757,8 @@ window.GOETHE_B1_DATA = {
       document.querySelectorAll("[data-toolkit-sub]").forEach((b) =>
         b.classList.toggle("active", b === btn)
       );
+      document.getElementById("toolkitGlossaryPanel").style.display =
+        sub === "glossary" ? "block" : "none";
       document.getElementById("toolkitRedemittelPanel").style.display =
         sub === "redemittel" ? "block" : "none";
       document.getElementById("toolkitTryoutPanel").style.display =
@@ -3244,6 +4850,7 @@ window.GOETHE_B1_DATA = {
         renderDashboard();
         renderRoadmap();
         renderSchreiben();
+        renderGlossary();
         showToast("⬆️ Cadangan progres berhasil dimuat 💕");
       } catch (_) {
         showToast("File cadangan belum sesuai format.");
@@ -3267,6 +4874,11 @@ window.GOETHE_B1_DATA = {
     }).catch(() => {});
   }
 
+  // Make static slide Redemittel phrases interactive too
+  document.querySelectorAll(".slide-step-phrase").forEach((el) => {
+    renderInteractiveGermanText(el, el.textContent);
+  });
+
   // Initial Boot
   applyTheme();
   updateAiStatusDot();
@@ -3276,6 +4888,7 @@ window.GOETHE_B1_DATA = {
   renderSprechen1();
   renderSprechen2();
   renderSchreiben();
+  renderGlossary();
   renderFlashcards();
   populateTryoutInputs();
 })();

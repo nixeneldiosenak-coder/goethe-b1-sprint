@@ -938,3 +938,203 @@ input.num-input {
   background: var(--mint);
 }
 
+/* Deep Correction Nuance Boxes */
+.corr-detail-box {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--bg-subtle);
+  font-size: 0.8rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.corr-detail-label {
+  font-weight: 800;
+  color: var(--accent-strong);
+}
+
+[data-theme="dark"] .corr-detail-label {
+  color: var(--accent);
+}
+
+.diagnosis-banner {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+/* Voice Recorder Studio */
+.recorder-studio {
+  background: linear-gradient(145deg, var(--accent-soft), var(--bg-subtle));
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-top: 10px;
+}
+
+.rec-live-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rec-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.rec-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.rec-dot.recording {
+  background: #e11d48;
+  box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.22);
+  animation: pulseRec 1s infinite ease-in-out;
+}
+
+@keyframes pulseRec {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.65; }
+}
+
+.audio-preview {
+  width: 100%;
+  margin-top: 10px;
+  height: 40px;
+  border-radius: 999px;
+}
+
+/* Interactive Glossary Cards */
+.search-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.2);
+}
+
+.glossary-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+}
+
+.gl-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gl-word {
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.gl-meaning {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--accent-strong);
+  margin-top: 3px;
+}
+
+[data-theme="dark"] .gl-meaning {
+  color: var(--accent);
+}
+
+.gl-usage {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.gl-example {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  color: var(--text);
+}
+
+.gl-example-id {
+  font-size: 0.79rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.tts-btn {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Interactive Clickable German Word Tokens */
+.de-word-token {
+  cursor: pointer;
+  border-bottom: 1.5px dotted rgba(219, 70, 131, 0.42);
+  border-radius: 4px;
+  padding: 0 1px;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.de-word-token:hover,
+.de-word-token:active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  border-bottom-style: solid;
+}
+
+.tap-word-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+[data-theme="dark"] .tap-word-hint {
+  color: var(--accent);
+}
+
+
+
