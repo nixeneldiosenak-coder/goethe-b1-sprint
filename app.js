@@ -1834,9 +1834,27 @@
   createTimer("spTimer1Display", "spTimer1Start", "spTimer1Reset", 210);
   createTimer("spTimer2Display", "spTimer2Start", "spTimer2Reset", 210);
 
+  const initialDayOffset = Math.max(0, getActiveRoadmapDay().day - 1);
   let activeSpMode = "teil1";
-  let sp1Index = 0;
-  let sp2Index = 0;
+  let activeSpEvalTarget = "exam"; // "exam" or "free"
+  let sp1Index = initialDayOffset % DATA.sprechenTeil1.length;
+  let sp2Index = initialDayOffset % DATA.sprechenTeil2.length;
+
+  function updateRecorderTopicBanner() {
+    const el = document.getElementById("recActiveTopicText");
+    if (!el) return;
+    if (activeSpEvalTarget === "free") {
+      el.textContent = "Cerita Bebas / Ringkasan Podcast Jerman (2–3 menit pakai kalimat sendiri, dinilai kelancaran, lafal & konektor B1).";
+      return;
+    }
+    if (activeSpMode === "teil1") {
+      const item = DATA.sprechenTeil1[sp1Index];
+      el.textContent = `[Teil 1 Diskusi] ${item.title} — (Gunakan tombol '🎲 Topik Lain' di kartu atas jika ingin ganti soal)`;
+    } else {
+      const item = DATA.sprechenTeil2[sp2Index];
+      el.textContent = `[Teil 2 Presentasi 5 Slide] ${item.title} — (Gunakan tombol '🎲 Ganti Topik' di kartu atas jika ingin ganti soal)`;
+    }
+  }
 
   function renderSprechen1() {
     const item = DATA.sprechenTeil1[sp1Index];
@@ -1849,6 +1867,7 @@
       renderInteractiveGermanText(li, pt);
       ul.appendChild(li);
     });
+    updateRecorderTopicBanner();
   }
 
   function renderSprechen2() {
@@ -1856,6 +1875,7 @@
     renderInteractiveGermanText(document.getElementById("sp2Title"), item.title);
     renderInteractiveGermanText(document.getElementById("sp2Prompt"), item.prompt);
     renderInteractiveGermanText(document.getElementById("sp2Hints"), "💡 Ide Bantuan: " + item.hints);
+    updateRecorderTopicBanner();
   }
 
   document.getElementById("sp1NextBtn").addEventListener("click", () => {
@@ -1878,6 +1898,17 @@
         activeSpMode === "teil1" ? "block" : "none";
       document.getElementById("sprechenTeil2Panel").style.display =
         activeSpMode === "teil2" ? "block" : "none";
+      updateRecorderTopicBanner();
+    });
+  });
+
+  document.querySelectorAll("[data-sp-eval-target]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeSpEvalTarget = btn.getAttribute("data-sp-eval-target");
+      document.querySelectorAll("[data-sp-eval-target]").forEach((b) =>
+        b.classList.toggle("active", b === btn)
+      );
+      updateRecorderTopicBanner();
     });
   });
 
@@ -2050,16 +2081,27 @@
     gradeAudioBtn.textContent = "🎧 Penguji AI sedang mendengarkan suaramu...";
 
     try {
+      const isFreeTalk = activeSpEvalTarget === "free";
       const isTeil1 = activeSpMode === "teil1";
       const item = isTeil1 ? DATA.sprechenTeil1[sp1Index] : DATA.sprechenTeil2[sp2Index];
-      const pts = isTeil1
+      const pts = isFreeTalk
+        ? ["Ceritakan isi/topik dengan runtut", "Gunakan kata hubung B1 (weil, obwohl, deshalb, dass)", "Pelafalan & intonasi jelas"]
+        : isTeil1
         ? item.points
         : ["Einleitung", "Persönliche Erfahrung", "Situation im Heimatland", "Vor- und Nachteile + Meinung", "Abschluss"];
 
       const res = await callGoetheAiExaminer({
-        mode: isTeil1 ? "Sprechen Teil 1 (Gemeinsam planen)" : "Sprechen Teil 2 (Präsentation 5 Slide)",
-        taskTitle: item.title,
-        taskSituation: isTeil1 ? item.situation : item.prompt,
+        mode: isFreeTalk
+          ? "Sprechen Freies Erzählen (Cerita Bebas / Podcast)"
+          : isTeil1
+          ? "Sprechen Teil 1 (Gemeinsam planen)"
+          : "Sprechen Teil 2 (Präsentation 5 Slide)",
+        taskTitle: isFreeTalk ? "Cerita Bebas / Podcast Jerman" : item.title,
+        taskSituation: isFreeTalk
+          ? "Peserta menceritakan kembali topik podcast Jerman atau pengalaman sehari-hari secara bebas selama 1-3 menit untuk melatih kelancaran B1."
+          : isTeil1
+          ? item.situation
+          : item.prompt,
         taskPoints: pts,
         audioBase64: recordedAudioBase64,
         audioMimeType: recordedAudioMime
@@ -2105,15 +2147,26 @@
     btn.textContent = "⏳ Sedang dinilai Penguji AI...";
 
     try {
+      const isFreeTalk = activeSpEvalTarget === "free";
       const isTeil1 = activeSpMode === "teil1";
       const item = isTeil1 ? DATA.sprechenTeil1[sp1Index] : DATA.sprechenTeil2[sp2Index];
-      const pts = isTeil1
+      const pts = isFreeTalk
+        ? ["Ceritakan isi/topik dengan runtut", "Gunakan kata hubung B1 (weil, obwohl, deshalb, dass)", "Tata bahasa & kosakata B1"]
+        : isTeil1
         ? item.points
         : ["Einleitung", "Persönliche Erfahrung", "Situation im Heimatland", "Vor- und Nachteile + Meinung", "Abschluss"];
       const res = await callGoetheAiExaminer({
-        mode: isTeil1 ? "Sprechen Teil 1 (Gemeinsam planen)" : "Sprechen Teil 2 (Präsentation 5 Slide)",
-        taskTitle: item.title,
-        taskSituation: isTeil1 ? item.situation : item.prompt,
+        mode: isFreeTalk
+          ? "Sprechen Freies Erzählen (Cerita Bebas / Podcast)"
+          : isTeil1
+          ? "Sprechen Teil 1 (Gemeinsam planen)"
+          : "Sprechen Teil 2 (Präsentation 5 Slide)",
+        taskTitle: isFreeTalk ? "Cerita Bebas / Podcast Jerman" : item.title,
+        taskSituation: isFreeTalk
+          ? "Peserta menceritakan kembali topik podcast Jerman atau pengalaman sehari-hari secara bebas."
+          : isTeil1
+          ? item.situation
+          : item.prompt,
         taskPoints: pts,
         studentText: text
       });
@@ -2145,11 +2198,15 @@
   });
 
   // =========================================================================
-  // SCHREIBEN MODULE
+  // SCHREIBEN MODULE (Auto-rotates default prompt each day + manual dice button)
   // =========================================================================
   const schTimer = createTimer("schTimerDisplay", "schTimerStart", "schTimerReset", 1200);
   let activeSchPart = "aufgabe1";
-  let schIndices = { aufgabe1: 0, aufgabe2: 0, aufgabe3: 0 };
+  let schIndices = {
+    aufgabe1: initialDayOffset % DATA.schreibenTasks.aufgabe1.length,
+    aufgabe2: initialDayOffset % DATA.schreibenTasks.aufgabe2.length,
+    aufgabe3: initialDayOffset % DATA.schreibenTasks.aufgabe3.length
+  };
 
   function getCurrentSchTask() {
     const list = DATA.schreibenTasks[activeSchPart];

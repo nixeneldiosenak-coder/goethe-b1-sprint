@@ -1,12 +1,12 @@
-const CACHE_NAME = "goethe-b1-blossom-v7";
+const CACHE_NAME = "goethe-b1-blossom-v8";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=7",
-  "./data.js?v=7",
-  "./practice.js?v=7",
-  "./app.js?v=7",
-  "./manifest.json?v=7",
+  "./styles.css?v=8",
+  "./data.js?v=8",
+  "./practice.js?v=8",
+  "./app.js?v=8",
+  "./manifest.json?v=8",
   "./apple-touch-icon.png",
   "./icon.svg"
 ];

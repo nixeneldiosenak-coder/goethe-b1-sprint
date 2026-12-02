@@ -10,8 +10,8 @@
   <title>Goethe B1 Blossom 🌸 — 12 Des</title>
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="apple-touch-icon.png" />
-  <link rel="manifest" href="manifest.json?v=7" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="manifest" href="manifest.json?v=8" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <div class="de-stripe"></div>
@@ -355,7 +355,17 @@
         <!-- Real Audio AI Examiner for Sprechen -->
         <div class="card">
           <h3 class="section-title">🎙️ Rekam Suaramu — Didengar &amp; Dinilai Langsung oleh AI!</h3>
-          <p class="subtext">Kamu tidak perlu menilai diri sendiri lagi! Tekan <strong>Mulai Rekam Suara</strong>, bicaralah menjawab soal di atas, lalu biarkan Penguji AI mendengarkan rekaman suara aslimu untuk menilai pelafalan (<em>Aussprache</em>), kelancaran, serta pilihan katamu 🌸</p>
+          <p class="subtext">Pilih mode di bawah: mau menjawab <strong>Soal Ujian di atas</strong> atau <strong>Cerita Bebas / Podcast</strong>, lalu tekan <strong>Mulai Rekam Suara</strong> 🌸</p>
+
+          <div class="pill-tabs" style="margin-top:10px; margin-bottom:8px;">
+            <button type="button" class="pill-btn active" data-sp-eval-target="exam">🎯 Jawab Soal Ujian Aktif</button>
+            <button type="button" class="pill-btn" data-sp-eval-target="free">💬 Cerita Bebas / Podcast</button>
+          </div>
+
+          <div id="recActiveTopicBanner" class="corr-detail-box" style="margin-bottom:10px; border:1px solid var(--border-strong);">
+            <span class="corr-detail-label">📌 Topik yang akan dinilai AI: </span>
+            <span id="recActiveTopicText"></span>
+          </div>
 
           <div class="recorder-studio">
             <div class="rec-live-bar">
@@ -676,8 +686,8 @@
     </div>
   </div>
 
-  <script src="data.js?v=7"></script>
-  <script src="practice.js?v=7"></script>
-  <script src="app.js?v=7"></script>
+  <script src="data.js?v=8"></script>
+  <script src="practice.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
