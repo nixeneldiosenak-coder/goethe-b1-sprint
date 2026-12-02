@@ -10,8 +10,8 @@
   <title>Goethe B1 Blossom 🌸 — 12 Des</title>
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="apple-touch-icon.png" />
-  <link rel="manifest" href="manifest.json?v=6" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="manifest" href="manifest.json?v=7" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <div class="de-stripe"></div>
@@ -56,23 +56,23 @@
           </div>
 
           <div class="kpi-grid">
-            <div class="kpi-box">
-              <div class="kpi-label">📖 Lesen (Lulus ≥60)</div>
+            <div class="kpi-box" style="cursor:pointer;" data-goto-tab="lesen" title="Klik untuk latihan Lesen">
+              <div class="kpi-label">📖 Lesen (Lulus ≥60) →</div>
               <div class="kpi-value" id="kpiLesenVal">—</div>
               <span class="kpi-status status-warn" id="kpiLesenStatus">Siap dicoba ✨</span>
             </div>
-            <div class="kpi-box">
-              <div class="kpi-label">🎧 Hören (Lulus ≥60)</div>
+            <div class="kpi-box" style="cursor:pointer;" data-goto-tab="hoeren" title="Klik untuk latihan Hören">
+              <div class="kpi-label">🎧 Hören (Lulus ≥60) →</div>
               <div class="kpi-value" id="kpiHoerenVal">—</div>
               <span class="kpi-status status-pass" id="kpiHoerenStatus">Modal Podcast 🎧</span>
             </div>
-            <div class="kpi-box">
-              <div class="kpi-label">✍️ Schreiben (Lulus ≥60)</div>
+            <div class="kpi-box" style="cursor:pointer;" data-goto-tab="schreiben" title="Klik untuk latihan Schreiben">
+              <div class="kpi-label">✍️ Schreiben (Lulus ≥60) →</div>
               <div class="kpi-value" id="kpiSchreibenVal">—</div>
               <span class="kpi-status status-warn" id="kpiSchreibenStatus">Siap dilatih ✨</span>
             </div>
-            <div class="kpi-box">
-              <div class="kpi-label">🎙️ Sprechen (Lulus ≥60)</div>
+            <div class="kpi-box" style="cursor:pointer;" data-goto-tab="sprechen" title="Klik untuk latihan Sprechen">
+              <div class="kpi-label">🎙️ Sprechen (Lulus ≥60) →</div>
               <div class="kpi-value" id="kpiSprechenVal">—</div>
               <span class="kpi-status status-warn" id="kpiSprechenStatus">Fokus Utama 🌸</span>
             </div>
@@ -124,6 +124,106 @@
               ⬆️ Muat Cadangan
               <input id="importDataInput" type="file" accept="application/json" style="display:none;" />
             </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB LESEN INTERAKTIF (TEIL 1 - 5) -->
+      <section id="tab-lesen" class="tab-panel">
+        <div class="pill-tabs">
+          <button type="button" class="pill-btn active" data-lesen-part="teil1">Teil 1: Blog</button>
+          <button type="button" class="pill-btn" data-lesen-part="teil2">Teil 2: Artikel</button>
+          <button type="button" class="pill-btn" data-lesen-part="teil3">Teil 3: Iklan</button>
+          <button type="button" class="pill-btn" data-lesen-part="teil4">Teil 4: Opini</button>
+          <button type="button" class="pill-btn" data-lesen-part="teil5">Teil 5: Aturan</button>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title" id="lesenPartTitle">📖 Lesen Teil 1</h2>
+              <p class="subtext" id="lesenPartDesc"></p>
+            </div>
+            <span id="lesenTimeBadge" class="badge-countdown">10 mnt</span>
+          </div>
+
+          <div class="tap-word-hint">👆 Ketuk kata Jerman mana saja pada bacaan / soal untuk lihat pop-up artinya!</div>
+
+          <div class="passage-card">
+            <strong id="lesenPassageTitle" style="display:block; margin-bottom:8px; color:var(--accent-strong);"></strong>
+            <div id="lesenPassageBody"></div>
+          </div>
+
+          <div id="lesenQuestionsBox"></div>
+
+          <div id="lesenScoreBanner" class="kpi-target-banner" style="display:none;"></div>
+
+          <div class="btn-row">
+            <button id="checkLesenBtn" type="button" class="btn btn-primary" style="flex:2;">✅ Periksa Jawaban &amp; Pembahasan</button>
+            <button id="resetLesenBtn" type="button" class="btn btn-secondary" style="flex:1;">↺ Ulangi</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">📄 Paket Soal Tambahan Resmi Goethe (PDF)</h3>
+          <p class="subtext">Untuk simulasi penuh 65 menit (Modellsatz 01 &amp; Übungssatz 02), buka naskah resmi Goethe lalu catat hasilnya di Kalkulator:</p>
+          <div class="btn-row">
+            <a href="https://www.goethe.de/ins/id/id/sta/jak/prf/gzb1/ueb.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block">🔗 Buka Modellsatz Resmi Goethe Jakarta</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB HÖREN INTERAKTIF (TEIL 1 - 4) -->
+      <section id="tab-hoeren" class="tab-panel">
+        <div class="pill-tabs">
+          <button type="button" class="pill-btn active" data-hoeren-part="teil1">Teil 1 (2x Putar)</button>
+          <button type="button" class="pill-btn" data-hoeren-part="teil2">Teil 2 (1x Putar!)</button>
+          <button type="button" class="pill-btn" data-hoeren-part="teil3">Teil 3 (1x Putar!)</button>
+          <button type="button" class="pill-btn" data-hoeren-part="teil4">Teil 4 (2x Putar)</button>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title" id="hoerenPartTitle">🎧 Hören Teil 1</h2>
+              <p class="subtext" id="hoerenPartDesc"></p>
+            </div>
+            <span id="hoerenPlaysBadge" class="badge-countdown">Sisa: 2x putar</span>
+          </div>
+
+          <div class="audio-exam-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div>
+                <div style="font-weight:800; font-size:0.9rem;" id="hoerenNowPlayingLabel">🔊 Audio Simulasi Ujian Goethe B1</div>
+                <div class="subtext" id="hoerenSpeakerStatus" style="margin-top:2px;">Baca dulu soal di bawah sebelum menekan Putar Audio 🌸</div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button id="hoerenPlayBtn" type="button" class="btn btn-primary">▶ Putar Audio</button>
+                <button id="hoerenStopBtn" type="button" class="btn btn-secondary">⏹️</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="hoerenQuestionsBox"></div>
+
+          <div id="hoerenScoreBanner" class="kpi-target-banner" style="display:none;"></div>
+
+          <div class="btn-row">
+            <button id="checkHoerenBtn" type="button" class="btn btn-primary" style="flex:2;">✅ Periksa Jawaban &amp; Buka Transkrip</button>
+            <button id="resetHoerenBtn" type="button" class="btn btn-secondary" style="flex:1;">↺ Ulangi</button>
+          </div>
+
+          <details id="hoerenTranscriptDetails" style="display:none; margin-top:14px;">
+            <summary style="cursor:pointer; font-weight:800; font-size:0.88rem; color:var(--accent-strong);">📜 Baca Transkrip Audio (Ketuk Kata untuk Lihat Arti!)</summary>
+            <div id="hoerenTranscriptBody" class="passage-card" style="margin-top:8px;"></div>
+          </details>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">🎧 Audio MP3 Modellsatz Resmi Goethe</h3>
+          <p class="subtext">Untuk latihan audio rekaman studio resmi Goethe-Institut (Modellsatz 01 &amp; 02):</p>
+          <div class="btn-row">
+            <a href="https://www.goethe.de/ins/id/id/sta/jak/prf/gzb1/ueb.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block">🔗 Buka Audio Resmi Goethe Jakarta</a>
           </div>
         </div>
       </section>
@@ -384,7 +484,8 @@
         <div class="pill-tabs">
           <button type="button" class="pill-btn active" data-toolkit-sub="glossary">📖 Glosarium B1</button>
           <button type="button" class="pill-btn" data-toolkit-sub="redemittel">🌷 Redemittel</button>
-          <button type="button" class="pill-btn" data-toolkit-sub="tryout">🧮 Skor Tryout</button>
+          <button type="button" class="pill-btn" data-toolkit-sub="tryout">🧮 Skor PDF</button>
+          <button type="button" class="pill-btn" data-goto-tab="roadmap">🗓️ Rencana 10 Hari</button>
         </div>
 
         <!-- Sub-panel Interactive Glossary -->
@@ -487,28 +588,32 @@
       </section>
     </main>
 
-    <!-- Bottom Navigation -->
+    <!-- Bottom Navigation (Lengkap 4 Modul Ujian + Beranda + Kamus) -->
     <nav class="bottom-nav" aria-label="Navigasi Utama">
       <div class="bottom-nav-inner">
         <button type="button" class="nav-item active" data-tab="dashboard">
           <span class="nav-icon">🌸</span>
           <span>Beranda</span>
         </button>
-        <button type="button" class="nav-item" data-tab="roadmap">
-          <span class="nav-icon">🗓️</span>
-          <span>Rencana</span>
+        <button type="button" class="nav-item" data-tab="lesen">
+          <span class="nav-icon">📖</span>
+          <span>Lesen</span>
         </button>
-        <button type="button" class="nav-item" data-tab="sprechen">
-          <span class="nav-icon">🎙️</span>
-          <span>Sprechen</span>
+        <button type="button" class="nav-item" data-tab="hoeren">
+          <span class="nav-icon">🎧</span>
+          <span>Hören</span>
         </button>
         <button type="button" class="nav-item" data-tab="schreiben">
           <span class="nav-icon">💌</span>
           <span>Schreiben</span>
         </button>
+        <button type="button" class="nav-item" data-tab="sprechen">
+          <span class="nav-icon">🎙️</span>
+          <span>Sprechen</span>
+        </button>
         <button type="button" class="nav-item" data-tab="toolkit">
-          <span class="nav-icon">📖</span>
-          <span>Glosarium</span>
+          <span class="nav-icon">📚</span>
+          <span>Kamus</span>
         </button>
       </div>
     </nav>
@@ -571,7 +676,8 @@
     </div>
   </div>
 
-  <script src="data.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="data.js?v=7"></script>
+  <script src="practice.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

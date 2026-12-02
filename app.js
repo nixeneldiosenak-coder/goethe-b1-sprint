@@ -27,7 +27,11 @@
       sprechen: ""
     },
     aiHistory: [],
-    customGlossary: []
+    customGlossary: [],
+    quizScores: {
+      lesen: {},
+      hoeren: {}
+    }
   };
 
   let state = loadState();
@@ -121,6 +125,21 @@
         example: String(g.example || "").slice(0, 240),
         exampleId: String(g.exampleId || "").slice(0, 240)
       })).filter((g) => g.word);
+    }
+
+    if (obj.quizScores && typeof obj.quizScores === "object") {
+      for (const mod of ["lesen", "hoeren"]) {
+        if (obj.quizScores[mod] && typeof obj.quizScores[mod] === "object") {
+          for (const [part, val] of Object.entries(obj.quizScores[mod])) {
+            if (typeof part === "string" && part.length < 16 && typeof val === "object" && val) {
+              clean.quizScores[mod][part] = {
+                correct: clamp(Math.round(Number(val.correct) || 0), 0, 20),
+                total: clamp(Math.round(Number(val.total) || 1), 1, 20)
+              };
+            }
+          }
+        }
+      }
     }
 
     return clean;
@@ -1423,6 +1442,393 @@
   }
 
   // =========================================================================
+  // LESEN (TEIL 1-5) & HÖREN (TEIL 1-4) INTERACTIVE EXAM ENGINE
+  // =========================================================================
+  const PRACTICE = window.GOETHE_B1_PRACTICE || { lesen: {}, hoeren: {} };
+
+  let activeLesenPart = "teil1";
+  const lesenSelections = {};
+  const lesenSubmitted = {};
+
+  function computeAggregateQuizScore(mod) {
+    const entries = Object.values(state.quizScores[mod] || {});
+    if (entries.length === 0) return null;
+    let corr = 0;
+    let tot = 0;
+    entries.forEach((e) => {
+      corr += e.correct;
+      tot += e.total;
+    });
+    return tot > 0 ? Math.round((corr / tot) * 100) : null;
+  }
+
+  function renderQuizQuestionList(boxEl, questions, selMap, isGraded, onSelect) {
+    boxEl.textContent = "";
+    questions.forEach((q) => {
+      const card = document.createElement("div");
+      card.className = "quiz-q-card";
+
+      const promptDiv = document.createElement("div");
+      promptDiv.className = "quiz-q-prompt";
+      renderInteractiveGermanText(promptDiv, q.prompt);
+      card.appendChild(promptDiv);
+
+      const optList = document.createElement("div");
+      optList.className = "quiz-opt-list";
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-opt-btn";
+
+        const chosen = selMap[q.id];
+        if (!isGraded) {
+          if (chosen === idx) btn.classList.add("selected");
+        } else {
+          if (idx === q.answer) btn.classList.add("correct");
+          else if (chosen === idx && chosen !== q.answer) btn.classList.add("wrong");
+        }
+
+        btn.textContent = optText;
+        btn.addEventListener("click", () => {
+          if (isGraded) return;
+          onSelect(q.id, idx);
+        });
+        optList.appendChild(btn);
+      });
+
+      card.appendChild(optList);
+
+      if (isGraded) {
+        const exp = document.createElement("div");
+        exp.className = "quiz-explain";
+        const isRight = selMap[q.id] === q.answer;
+        const statusPrefix = document.createElement("strong");
+        statusPrefix.style.color = isRight ? "var(--mint-text)" : "var(--coral)";
+        statusPrefix.textContent = isRight ? "✅ Tepat! " : "💡 Pembahasan: ";
+        exp.appendChild(statusPrefix);
+        exp.appendChild(document.createTextNode(q.explanation));
+        card.appendChild(exp);
+      }
+
+      boxEl.appendChild(card);
+    });
+  }
+
+  function renderLesen() {
+    const data = PRACTICE.lesen[activeLesenPart];
+    if (!data) return;
+
+    document.getElementById("lesenPartTitle").textContent = "📖 " + data.title;
+    document.getElementById("lesenPartDesc").textContent = data.instruction;
+    document.getElementById("lesenTimeBadge").textContent = data.timeHint.replace("Rekomendasi waktu: ", "");
+    renderInteractiveGermanText(document.getElementById("lesenPassageTitle"), data.passageTitle);
+
+    const bodyEl = document.getElementById("lesenPassageBody");
+    bodyEl.textContent = "";
+    data.passage.forEach((para) => {
+      const p = document.createElement("p");
+      p.className = "passage-para";
+      renderInteractiveGermanText(p, para);
+      bodyEl.appendChild(p);
+    });
+
+    if (!lesenSelections[activeLesenPart]) lesenSelections[activeLesenPart] = {};
+    const selMap = lesenSelections[activeLesenPart];
+    const isGraded = Boolean(lesenSubmitted[activeLesenPart]);
+
+    renderQuizQuestionList(
+      document.getElementById("lesenQuestionsBox"),
+      data.questions,
+      selMap,
+      isGraded,
+      (qId, idx) => {
+        selMap[qId] = idx;
+        renderLesen();
+      }
+    );
+
+    const banner = document.getElementById("lesenScoreBanner");
+    if (isGraded) {
+      const correctCount = data.questions.filter((q) => selMap[q.id] === q.answer).length;
+      const pct = Math.round((correctCount / data.questions.length) * 100);
+      banner.style.display = "block";
+      banner.textContent = `🌸 Skor Bagian Ini: ${correctCount}/${data.questions.length} benar (${pct}%) — ${
+        pct >= 60 ? "Sudah Lulus Standar B1 ✨" : "Pelajari pembahasan di atas lalu coba lagi ya 🌱"
+      }`;
+    } else {
+      banner.style.display = "none";
+    }
+  }
+
+  document.querySelectorAll("[data-lesen-part]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeLesenPart = btn.getAttribute("data-lesen-part");
+      document.querySelectorAll("[data-lesen-part]").forEach((b) =>
+        b.classList.toggle("active", b === btn)
+      );
+      renderLesen();
+    });
+  });
+
+  document.getElementById("checkLesenBtn").addEventListener("click", () => {
+    const data = PRACTICE.lesen[activeLesenPart];
+    const selMap = lesenSelections[activeLesenPart] || {};
+    const answered = data.questions.filter((q) => selMap[q.id] !== undefined).length;
+    if (answered < data.questions.length) {
+      showToast(`Jawab semua soal dulu ya (${answered}/${data.questions.length} terjawab) 🌸`);
+      return;
+    }
+    lesenSubmitted[activeLesenPart] = true;
+    const correctCount = data.questions.filter((q) => selMap[q.id] === q.answer).length;
+    state.quizScores.lesen[activeLesenPart] = {
+      correct: correctCount,
+      total: data.questions.length
+    };
+    const agg = computeAggregateQuizScore("lesen");
+    if (agg !== null) state.scores.lesen = agg;
+    saveState();
+    renderDashboard();
+    renderLesen();
+    showToast(`📖 Lesen diperiksa! Benar ${correctCount}/${data.questions.length}`);
+  });
+
+  document.getElementById("resetLesenBtn").addEventListener("click", () => {
+    lesenSelections[activeLesenPart] = {};
+    lesenSubmitted[activeLesenPart] = false;
+    renderLesen();
+  });
+
+  // HÖREN INTERACTIVE MULTI-SPEAKER PLAYER
+  let activeHoerenPart = "teil1";
+  const hoerenSelections = {};
+  const hoerenSubmitted = {};
+  const hoerenPlayCounts = { teil1: 0, teil2: 0, teil3: 0, teil4: 0 };
+  let isHoerenPlaying = false;
+  let hoerenStopRequested = false;
+
+  function stopHoerenAudio() {
+    hoerenStopRequested = true;
+    isHoerenPlaying = false;
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    const playBtn = document.getElementById("hoerenPlayBtn");
+    if (playBtn) playBtn.textContent = "▶ Putar Audio";
+    const st = document.getElementById("hoerenSpeakerStatus");
+    if (st) st.textContent = "Audio dihentikan.";
+  }
+
+  function speakSegmentAsync(seg) {
+    return new Promise((resolve) => {
+      if (hoerenStopRequested || !("speechSynthesis" in window)) {
+        resolve();
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(seg.text);
+      utter.lang = "de-DE";
+      utter.rate = 0.94;
+      utter.pitch = seg.gender === "male" ? 0.86 : 1.08;
+
+      const voices = window.speechSynthesis.getVoices().filter(
+        (v) => v.lang && v.lang.toLowerCase().startsWith("de")
+      );
+      if (voices.length > 1) {
+        utter.voice = seg.gender === "male" ? voices[voices.length - 1] : voices[0];
+      } else if (voices.length === 1) {
+        utter.voice = voices[0];
+      }
+
+      utter.onend = () => setTimeout(resolve, 450);
+      utter.onerror = () => resolve();
+      window.speechSynthesis.speak(utter);
+    });
+  }
+
+  async function playHoerenExamSequence() {
+    const data = PRACTICE.hoeren[activeHoerenPart];
+    if (!data) return;
+
+    if (isHoerenPlaying) {
+      stopHoerenAudio();
+      return;
+    }
+
+    const used = hoerenPlayCounts[activeHoerenPart] || 0;
+    const isGraded = Boolean(hoerenSubmitted[activeHoerenPart]);
+    if (!isGraded && used >= data.maxPlays) {
+      showToast(`Sesuai aturan ujian Goethe, bagian ini maksimal ${data.maxPlays}x putar! Periksa jawaban dulu untuk putar bebas 🌸`);
+      return;
+    }
+
+    if (!isGraded) {
+      hoerenPlayCounts[activeHoerenPart] = used + 1;
+    }
+    updateHoerenPlaysBadge();
+
+    isHoerenPlaying = true;
+    hoerenStopRequested = false;
+    document.getElementById("hoerenPlayBtn").textContent = "⏸ Sedang Memutar...";
+
+    for (let i = 0; i < data.segments.length; i++) {
+      if (hoerenStopRequested) break;
+      const seg = data.segments[i];
+      document.getElementById("hoerenSpeakerStatus").textContent =
+        `🎙️ Sedang berbicara: ${seg.speaker} (${i + 1}/${data.segments.length})`;
+      await speakSegmentAsync(seg);
+    }
+
+    if (!hoerenStopRequested) {
+      isHoerenPlaying = false;
+      document.getElementById("hoerenPlayBtn").textContent = "▶ Putar Audio";
+      document.getElementById("hoerenSpeakerStatus").textContent =
+        "Selesai diputar ✨ Pilih jawabanmu di bawah!";
+    }
+  }
+
+  function updateHoerenPlaysBadge() {
+    const data = PRACTICE.hoeren[activeHoerenPart];
+    if (!data) return;
+    const badge = document.getElementById("hoerenPlaysBadge");
+    if (hoerenSubmitted[activeHoerenPart]) {
+      badge.textContent = "Mode Review Bebas ✨";
+      return;
+    }
+    const left = Math.max(0, data.maxPlays - (hoerenPlayCounts[activeHoerenPart] || 0));
+    badge.textContent = `Sisa putar: ${left}x (Maks ${data.maxPlays}x)`;
+    badge.classList.toggle("urgent", left === 0);
+  }
+
+  function renderHoeren() {
+    stopHoerenAudio();
+    const data = PRACTICE.hoeren[activeHoerenPart];
+    if (!data) return;
+
+    document.getElementById("hoerenPartTitle").textContent = "🎧 " + data.title;
+    document.getElementById("hoerenPartDesc").textContent = data.instruction;
+    document.getElementById("hoerenSpeakerStatus").textContent =
+      "Baca dulu pertanyaan di bawah sebelum menekan Putar Audio 🌸";
+    updateHoerenPlaysBadge();
+
+    if (!hoerenSelections[activeHoerenPart]) hoerenSelections[activeHoerenPart] = {};
+    const selMap = hoerenSelections[activeHoerenPart];
+    const isGraded = Boolean(hoerenSubmitted[activeHoerenPart]);
+
+    renderQuizQuestionList(
+      document.getElementById("hoerenQuestionsBox"),
+      data.questions,
+      selMap,
+      isGraded,
+      (qId, idx) => {
+        selMap[qId] = idx;
+        renderHoerenQuestionsOnly();
+      }
+    );
+
+    renderHoerenTranscriptAndBanner();
+  }
+
+  function renderHoerenQuestionsOnly() {
+    const data = PRACTICE.hoeren[activeHoerenPart];
+    const selMap = hoerenSelections[activeHoerenPart] || {};
+    const isGraded = Boolean(hoerenSubmitted[activeHoerenPart]);
+    renderQuizQuestionList(
+      document.getElementById("hoerenQuestionsBox"),
+      data.questions,
+      selMap,
+      isGraded,
+      (qId, idx) => {
+        selMap[qId] = idx;
+        renderHoerenQuestionsOnly();
+      }
+    );
+  }
+
+  function renderHoerenTranscriptAndBanner() {
+    const data = PRACTICE.hoeren[activeHoerenPart];
+    const selMap = hoerenSelections[activeHoerenPart] || {};
+    const isGraded = Boolean(hoerenSubmitted[activeHoerenPart]);
+
+    const banner = document.getElementById("hoerenScoreBanner");
+    const trDetails = document.getElementById("hoerenTranscriptDetails");
+    const trBody = document.getElementById("hoerenTranscriptBody");
+
+    if (isGraded) {
+      const correctCount = data.questions.filter((q) => selMap[q.id] === q.answer).length;
+      const pct = Math.round((correctCount / data.questions.length) * 100);
+      banner.style.display = "block";
+      banner.textContent = `🌸 Skor Hören Bagian Ini: ${correctCount}/${data.questions.length} benar (${pct}%) — ${
+        pct >= 60 ? "Pendengaranmu tajam! ✨" : "Buka transkrip di bawah sambil putar ulang audionya ya 🌱"
+      }`;
+
+      trDetails.style.display = "block";
+      trBody.textContent = "";
+      data.segments.forEach((seg) => {
+        const p = document.createElement("p");
+        p.className = "passage-para";
+        const spk = document.createElement("strong");
+        spk.style.color = "var(--accent-strong)";
+        spk.textContent = seg.speaker + ": ";
+        p.appendChild(spk);
+        const spanTxt = document.createElement("span");
+        renderInteractiveGermanText(spanTxt, seg.text);
+        p.appendChild(spanTxt);
+        trBody.appendChild(p);
+      });
+    } else {
+      banner.style.display = "none";
+      trDetails.style.display = "none";
+      trDetails.open = false;
+    }
+  }
+
+  document.querySelectorAll("[data-hoeren-part]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeHoerenPart = btn.getAttribute("data-hoeren-part");
+      document.querySelectorAll("[data-hoeren-part]").forEach((b) =>
+        b.classList.toggle("active", b === btn)
+      );
+      renderHoeren();
+    });
+  });
+
+  document.getElementById("hoerenPlayBtn").addEventListener("click", playHoerenExamSequence);
+  document.getElementById("hoerenStopBtn").addEventListener("click", stopHoerenAudio);
+
+  document.getElementById("checkHoerenBtn").addEventListener("click", () => {
+    const data = PRACTICE.hoeren[activeHoerenPart];
+    const selMap = hoerenSelections[activeHoerenPart] || {};
+    const answered = data.questions.filter((q) => selMap[q.id] !== undefined).length;
+    if (answered < data.questions.length) {
+      showToast(`Jawab semua nomor dulu ya (${answered}/${data.questions.length} terjawab) 🌸`);
+      return;
+    }
+    stopHoerenAudio();
+    hoerenSubmitted[activeHoerenPart] = true;
+    const correctCount = data.questions.filter((q) => selMap[q.id] === q.answer).length;
+    state.quizScores.hoeren[activeHoerenPart] = {
+      correct: correctCount,
+      total: data.questions.length
+    };
+    const agg = computeAggregateQuizScore("hoeren");
+    if (agg !== null) state.scores.hoeren = agg;
+    saveState();
+    renderDashboard();
+    updateHoerenPlaysBadge();
+    renderHoerenQuestionsOnly();
+    renderHoerenTranscriptAndBanner();
+    showToast(`🎧 Hören diperiksa! Benar ${correctCount}/${data.questions.length} (Transkrip terbuka!)`);
+  });
+
+  document.getElementById("resetHoerenBtn").addEventListener("click", () => {
+    stopHoerenAudio();
+    hoerenSelections[activeHoerenPart] = {};
+    hoerenSubmitted[activeHoerenPart] = false;
+    hoerenPlayCounts[activeHoerenPart] = 0;
+    renderHoeren();
+  });
+
+  // =========================================================================
   // SPRECHEN MODULE + REAL VOICE RECORDER (MediaRecorder iPad & Android/PC)
   // =========================================================================
   createTimer("spTimer1Display", "spTimer1Start", "spTimer1Reset", 210);
@@ -2287,6 +2693,8 @@
   updateAiStatusDot();
   updateCountdown();
   renderDashboard();
+  renderLesen();
+  renderHoeren();
   renderRoadmap();
   renderSprechen1();
   renderSprechen2();
