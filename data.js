@@ -234,6 +234,36 @@ window.GOETHE_B1_DATA = {
         "Was brauchen Sie für den Stand (Tisch, Wechselgeld, Preisschilder)?",
         "Was machen Sie danach mit den Sachen, die übrig bleiben?"
       ]
+    },
+    {
+      title: "[GI Jakarta] Einen Konzertbesuch planen",
+      situation: "Sie und Ihr Gesprächspartner möchten am kommenden Wochenende gemeinsam ein Musikkonzert besuchen und planen den Abend.",
+      points: [
+        "Welche Musikrichtung / welches Konzert möchten Sie besuchen?",
+        "Wann genau gehen Sie hin und wer kauft die Eintrittskarten?",
+        "Wo und um wie viel Uhr treffen Sie sich vorher?",
+        "Wie informieren Sie andere Freunde aus dem Deutschkurs, ob sie mitkommen wollen?"
+      ]
+    },
+    {
+      title: "[GI Jakarta] Eine Theateraufführung im Deutschkurs planen",
+      situation: "Ihr Deutschkurs hat ein kurzes Theaterstück eingeübt. Sie sollen gemeinsam die Aufführung zum Kursabschluss organisieren.",
+      points: [
+        "Wo soll die Theateraufführung stattfinden (Kursraum, Aula, Garten)?",
+        "Wie informieren Sie die anderen Kurse und Lehrer darüber (Plakat, E-Mail)?",
+        "Wen möchten Sie noch herzlich dazu einladen?",
+        "Was organisieren Sie für Essen und Getränke nach der Aufführung?"
+      ]
+    },
+    {
+      title: "[GI Jakarta] Besuch einer Sportveranstaltung planen",
+      situation: "Am nächsten Wochenende findet in Ihrer Stadt ein großes Sportereignis statt. Sie möchten gemeinsam hingehen.",
+      points: [
+        "Welche Sportveranstaltung möchten Sie sich ansehen (Fußball, Badminton, Marathon)?",
+        "Wie fahren Sie dorthin (Anfahrt mit Bus, Bahn oder Fahrrad)?",
+        "Wo und wie besorgen Sie die Tickets?",
+        "Was sollten Sie für den Tag mitnehmen (Getränke, Regenjacke, Kamera)?"
+      ]
     }
   ],
 
@@ -277,6 +307,40 @@ window.GOETHE_B1_DATA = {
       title: "Urlaub im eigenen Land vs. Fernreisen ins Ausland",
       prompt: "Muss man für eine schöne Erholung weit wegfliegen?",
       hints: "Im eigenen Land: wunderschöne Natur direkt in der Nähe, günstiger, umweltfreundlich. | Ausland: spannende neue Kulturen und anderes Essen entdecken."
+    },
+    {
+      title: "[GI Jakarta] Soll man während der Mittagspause einkaufen gehen?",
+      prompt: "Viele Berufstätige nutzen ihre Mittagspause im Büro, um schnell im Supermarkt oder in der Stadt Einkäufe zu erledigen.",
+      hints: "Vorteile: man spart nach Feierabend Zeit und hat den Abend frei, man bewegt sich kurz draußen. | Nachteile: Hektik an der Kasse, keine echte Erholung in der Pause, man isst zu schnell."
+    },
+    {
+      title: "[GI Jakarta] Sollten Radfahrer eine Verkehrsprüfung machen?",
+      prompt: "In großen Städten gibt es immer mehr Radfahrer, aber auch mehr Unfälle. Sollte ein Führerschein / eine Prüfung für Radfahrer Pflicht sein?",
+      hints: "Vorteile: alle kennen die Verkehrsregeln genau, mehr Sicherheit im Straßenverkehr. | Nachteile: kostet Geld und Bürokratie, weniger Menschen würden dann umweltfreundlich Fahrrad fahren."
+    }
+  ],
+
+  sprechenTeil3: [
+    {
+      title: "[GI Jakarta] Sollten Kinder in den Kindergarten gehen?",
+      partnerName: "Mia",
+      partnerPresentation: "Ich habe heute über das Thema ‚Kindergarten‘ gesprochen. Als ich klein war, bin ich ab vier Jahren in den Kindergarten gegangen und habe dort viele Freunde gefunden. In meinem Heimatland gehen heute die meisten Kinder ab drei Jahren dorthin, weil beide Eltern arbeiten. Ein großer Vorteil ist, dass Kinder früh teilen lernen und soziale Kontakte knüpfen. Ein Nachteil ist manchmal, dass die Gruppen zu groß sind und Kinder sich oft erkälten. Meiner Meinung nach ist der Kindergarten aber sehr sinnvoll für die Entwicklung.",
+      examinerQuestionDe: "Ab welchem Alter gehen Kinder in Indonesien normalerweise in den Kindergarten, und ist der Besuch dort kostenlos?",
+      partnerQuestionToUserDe: "Glaubst du, dass Kinder im Kindergarten auch schon eine Fremdsprache lernen sollten?"
+    },
+    {
+      title: "[GI Jakarta] Sportangebote direkt am Arbeitsplatz",
+      partnerName: "Mia",
+      partnerPresentation: "Mein Thema war ‚Sport am Arbeitsplatz‘. In meiner alten Firma gab es einmal pro Woche einen kostenlosen Yogakurs nach Feierabend, daran habe ich sehr gern teilgenommen. Ein Vorteil von Firmensport ist, dass Büroangestellte weniger Rückenschmerzen haben und das Team sich besser kennenlernt. Ein Nachteil ist, dass nicht jeder mit seinen Kollegen Sport treiben möchte. Insgesamt finde ich solche Angebote aber großartig.",
+      examinerQuestionDe: "Was machen Berufstätige in Ihrem Heimatland normalerweise nach der Arbeit, um gesund zu bleiben?",
+      partnerQuestionToUserDe: "Würdest du lieber mit Kollegen im Büro trainieren oder alleine in ein Fitnessstudio gehen?"
+    },
+    {
+      title: "[GI Jakarta] Einkaufen während der Mittagspause",
+      partnerName: "Mia",
+      partnerPresentation: "Ich habe das Thema ‚Einkaufen in der Mittagspause‘ vorgestellt. Früher habe ich in der Pause oft Lebensmittel eingekauft, damit ich abends schneller zu Hause bin. Der Vorteil ist natürlich die Zeitersparnis nach der Arbeit. Aber der große Nachteil ist, dass man in der Pause überhaupt nicht zur Ruhe kommt und gestresst ins Büro zurückkehrt. Deshalb gehe ich heute lieber samstags in Ruhe einkaufen.",
+      examinerQuestionDe: "Wie lange dauert die Mittagspause normalerweise in den Firmen in Indonesien?",
+      partnerQuestionToUserDe: "Was machst du persönlich am liebsten in deiner Pause, um dich gut zu erholen?"
     }
   ],
 
@@ -320,6 +384,32 @@ window.GOETHE_B1_DATA = {
           "Fragen Sie lieb, ob Sie einmal zusammen per Video-Anruf auf Deutsch plaudern könnten."
         ],
         sampleAnswer: "Liebe Clara,\n\nich hoffe, bei dir ist alles bestens! Momentan bereite ich mich intensiv auf meine B1-Prüfung am 12. Dezember vor. Jeden Tag höre ich deutsche Podcasts, lerne wichtige Redemittel und schreibe kurze Texte.\n\nDieses Zertifikat ist mir sehr wichtig, weil ich in Zukunft gern in Deutschland arbeiten und mich im Alltag sicher unterhalten möchte.\n\nHättest du vielleicht am Sonntag kurz Zeit, damit wir per Video-Anruf ein bisschen auf Deutsch plaudern könnten? Das würde mir riesig helfen!\n\nHerzliche Grüße\nPoula"
+      },
+      {
+        title: "[GI Jakarta] Aufgabe 1 • Autofabrik mit Führung besucht",
+        timeMinutes: 20,
+        minWords: 75,
+        maxWords: 95,
+        situation: "Sie haben gestern eine bekannte Autofabrik mit einer Führung besucht. Ihre gute Freundin wollte eigentlich mitkommen, hat aber leider den Bus verpasst.",
+        points: [
+          "Beschreiben Sie: Wie war die Führung durch die Autofabrik?",
+          "Begründen Sie: Was fanden Sie dort besonders interessant und warum?",
+          "Schlagen Sie vor, bald gemeinsam eine andere interessante Führung zu besuchen."
+        ],
+        sampleAnswer: "Liebe Lena,\n\nschade, dass du gestern den Bus verpasst hast und nicht mitkommen konntest! Die Führung durch die Autofabrik war wirklich beeindruckend und dauerte fast zwei Stunden.\n\nAm interessantesten fand ich die riesige Halle mit den modernen Robotern, weil man dort genau sehen konnte, wie schnell ein Elektroauto zusammengebaut wird. Am Ende durften wir uns sogar in das neueste Modell setzen!\n\nHast du nächsten Samstag schon etwas vor? Wie wäre es, wenn wir zusammen die Führung im Schokoladenmuseum machen würden?\n\nLiebe Grüße\nPoula"
+      },
+      {
+        title: "[GI Jakarta] Aufgabe 1 • Eröffnungsfeier eines Sportzentrums",
+        timeMinutes: 20,
+        minWords: 75,
+        maxWords: 95,
+        situation: "In Ihrem Stadtviertel gab es am Wochenende die Eröffnungsfeier eines neuen Sportzentrums. Ihr Freund musste lange im Büro arbeiten und konnte nicht mitkommen.",
+        points: [
+          "Beschreiben Sie: Wie ist das neue Sportzentrum ausgestattet?",
+          "Begründen Sie: Was hat Ihnen bei der Eröffnungsfeier besonders gut gefallen?",
+          "Machen Sie einen Vorschlag für einen gemeinsamen Besuch in den nächsten Tagen."
+        ],
+        sampleAnswer: "Lieber Lukas,\n\nwie geht es dir nach deiner langen Arbeitswoche? Gestern war ich bei der Eröffnungsfeier des neuen Sportzentrums in unserer Nähe. Das Gebäude ist sehr modern, hell und hat neben großen Fitnessräumen sogar ein Hallenbad!\n\nBesonders gut hat mir gefallen, dass man viele Kurse kostenlos ausprobieren konnte, weil die Trainer alle super freundlich und motivierend waren.\n\nWollen wir am Mittwochabend nach der Arbeit zusammen hingehen und eine Probestunde Yoga oder Schwimmen machen? Sag mir einfach Bescheid!\n\nLiebe Grüße\nPoula"
       }
     ],
     aufgabe2: [
@@ -361,6 +451,32 @@ window.GOETHE_B1_DATA = {
           "Berichten Sie, was Sie selbst beim Einkaufen schon für die Umwelt tun."
         ],
         sampleAnswer: "Ich finde den Vorschlag von Frau Weber sehr sinnvoll, denn Plastikmüll schadet unserer Natur und den Meeren extrem. Wenn Supermärkte keine Einweg-Plastiktüten mehr anbieten, gewöhnen sich die Kunden schnell an umweltfreundliche Alternativen.\n\nZwar ist es am Anfang etwas ungewohnt, wenn man bei spontanen Einkäufen seine Tasche vergisst, aber auf Dauer überwiegen die Vorteile klar.\n\nIch selbst nehme zum Einkaufen immer eine Stofftasche und eine eigene Trinkflasche mit, um im Alltag möglichst wenig Müll zu produzieren."
+      },
+      {
+        title: "[GI Jakarta] Aufgabe 2 • Forum: Studieren in einer Kleinstadt?",
+        timeMinutes: 25,
+        minWords: 75,
+        maxWords: 100,
+        situation: "Im Online-Forum diskutiert Kati (19): „Nach dem Schulabschluss möchte ich lieber an einer kleinen Universität in einer ruhigen Kleinstadt studieren als in einer teuren Metropole!“ (Ingat: Jangan menyalin kalimat soal mentah-mentah!)",
+        points: [
+          "Äußern Sie Ihre Meinung zu Katis Überlegung.",
+          "Nennen Sie Vor- und Nachteile eines Studiums in einer Kleinstadt.",
+          "Erklären Sie, wo Sie selbst am liebsten studieren oder lernen würden."
+        ],
+        sampleAnswer: "Meiner Meinung nach trifft Kati eine sehr kluge Entscheidung. Ein großer Vorteil in einer kleineren Stadt ist nicht nur die bezahlbare Miete, sondern auch der engere Kontakt zu den Lehrenden und Mitstudierenden. Außerdem kommt man überall schnell mit dem Fahrrad hin.\n\nDagegen spricht allerdings, dass es dort abends weniger kulturelle Angebote und seltener gute Nebenjobs gibt als in einer Großstadt.\n\nIch persönlich würde trotzdem lieber in einer ruhigen Universitätsstadt lernen, weil ich mich dort viel besser auf mein Studium konzentrieren kann."
+      },
+      {
+        title: "[GI Jakarta] Aufgabe 2 • Forum: Sport am Arbeitsplatz",
+        timeMinutes: 25,
+        minWords: 75,
+        maxWords: 100,
+        situation: "Im Internet schreibt Franziska (33): „Große Firmen sollten ihren Mitarbeitern während oder direkt nach der Arbeitszeit kostenlose Sportkurse im Büro anbieten!“",
+        points: [
+          "Schreiben Sie Ihre Meinung zu diesem Vorschlag.",
+          "Begründen Sie, welche Vor- und Nachteile Firmensport für Angestellte hat.",
+          "Berichten Sie von Ihren eigenen Erfahrungen mit Bewegung im Arbeitsalltag."
+        ],
+        sampleAnswer: "Ich bin mit Franziskas Meinung vollkommen einverstanden. Da viele Angestellte den ganzen Tag vor dem Bildschirm sitzen, hilft ein gemeinsamer Sportkurs im Büro sehr dabei, Rückenschmerzen zu vermeiden und Stress abzubauen. Ein weiterer Vorteil ist, dass sich die Kollegen aus verschiedenen Abteilungen besser kennenlernen.\n\nNicht so gut ist jedoch, dass manche Menschen Arbeit und Freizeit lieber klar trennen möchten.\n\nIn meiner Firma gibt es leider noch keinen Sportraum, deshalb gehe ich in der Mittagspause oft zwanzig Minuten an der frischen Luft spazieren."
       }
     ],
     aufgabe3: [
@@ -401,7 +517,33 @@ window.GOETHE_B1_DATA = {
           "Erklären Sie höflich, warum Sie am Dienstag um 14:00 Uhr nicht kommen können.",
           "Bitten Sie um einen Ersatztermin am Mittwoch oder Donnerstag."
         ],
-        sampleAnswer: "Sehr geehrte Frau Berger,\n\nvielen Dank für Ihre freundliche Einladung zum persönlichen Gespräch! Leider bin ich am Dienstag um 14:00 Uhr verhindert, da ich genau zu dieser Zeit meine offizielle Deutschprüfung ablege.\n\nWäre ein Ersatztermin am Mittwoch oder Donnerstag für Sie möglich?\n\nMit freundlichen Grüßen\nPoula"
+        sampleAnswer: "Sehr geehrte Frau Berger,\n\nvielen Dank für Ihre freundliche Einladung zum persönlichen Gespräch! Leider bin ich am Dienstag um 14:00 Uhr verhindert, da ich genau zu dieser Zeit meine offizielle Deutschprüfung ablege.\n\nWäre ein Ersatztermin am Mittwoch oder Donnerstag für Sie möglich?\n\nMit freundlichen Grüßen\nPoula Lestari"
+      },
+      {
+        title: "[GI Jakarta] Aufgabe 3 • Heizung reparieren (E-Mail an Chef Herrn Heinze)",
+        timeMinutes: 15,
+        minWords: 35,
+        maxWords: 55,
+        situation: "Am Donnerstagmorgen muss dringend der Handwerker kommen, um die kaputte Heizung in Ihrer Wohnung zu reparieren. Deshalb können Sie nicht pünktlich zur Besprechung bei Ihrem Chef Herrn Heinze erscheinen.",
+        points: [
+          "Entschuldigen Sie sich höflich bei Herrn Heinze (Sie-Form, huruf kecil sesudah koma sapaan!).",
+          "Begründen Sie kurz, warum Sie am Donnerstagmorgen später ins Büro kommen.",
+          "Schlagen Sie einen neuen Termin für Ihr Gespräch vor (tulis Nama Depan & Belakang di penutup!)."
+        ],
+        sampleAnswer: "Sehr geehrter Herr Heinze,\n\nich möchte mich herzlich bei Ihnen entschuldigen, aber ich kann an unserer Besprechung am Donnerstagmorgen leider nicht teilnehmen, weil der Handwerker dringend meine kaputte Heizung reparieren muss.\n\nHätten Sie vielleicht am Donnerstagnachmittag ab 14:00 Uhr Zeit für unser Gespräch?\n\nMit freundlichen Grüßen\nPoula Lestari"
+      },
+      {
+        title: "[GI Jakarta] Aufgabe 3 • Abgabe verschieben (E-Mail an Vorgesetzte Frau Winter)",
+        timeMinutes: 15,
+        minWords: 35,
+        maxWords: 55,
+        situation: "Sie sollen am kommenden Dienstag eine Präsentation bei Ihrer Vorgesetzten Frau Winter abgeben, sind aber krank geworden und schaffen es erst bis Freitag.",
+        points: [
+          "Schreiben Sie Frau Winter höflich und bitten Sie um Entschuldigung.",
+          "Erklären Sie den Grund für die Verzögerung.",
+          "Fragen Sie höflich im Konjunktiv II, ob Sie die Präsentation am Freitag abgeben könnten."
+        ],
+        sampleAnswer: "Sehr geehrte Frau Winter,\n\nich bitte Sie vielmals um Entschuldigung, aber ich kann den Abgabetermin am Dienstag leider nicht einhalten, da ich seit gestern mit starkem Fieber im Bett liege.\n\nKönnte ich Ihnen die fertige Präsentation vielleicht am Freitagvormittag per E-Mail schicken?\n\nMit freundlichen Grüßen\nPoula Lestari"
       }
     ]
   },
@@ -437,7 +579,17 @@ window.GOETHE_B1_DATA = {
     { cat: "schreiben", de: "Sehr geehrte Frau ... / Sehr geehrter Herr ...,", id: "Yang terhormat Ibu ... / Bapak ..., (Pembuka wajib Pesan Formal)", ex: "Sehr geehrte Frau Müller, ich schreibe Ihnen wegen des Deutschkurses morgen Abend." },
     { cat: "schreiben", de: "Ich bitte Sie herzlich um Ihr Verständnis, da ...", id: "Saya mohon sekali pengertian Anda, karena ...", ex: "Ich bitte Sie herzlich um Ihr Verständnis, da ich leider stark erkältet bin." },
     { cat: "schreiben", de: "Wäre es möglich, unseren Termin auf ... zu verschieben?", id: "Apakah memungkinkan menggeser jadwal kita ke ...?", ex: "Wäre es möglich, unseren Termin auf nächsten Mittwochvormittag zu verschieben?" },
-    { cat: "schreiben", de: "Mit freundlichen Grüßen (tanpa tanda koma setelahnya)", id: "Salam hormat (Penutup wajib Pesan Formal)", ex: "Vielen Dank im Voraus für Ihre Mühe.\nMit freundlichen Grüßen\n[Nama Lengkap]" }
+    { cat: "schreiben", de: "Mit freundlichen Grüßen (tanpa tanda koma setelahnya)", id: "Salam hormat (Penutup wajib Pesan Formal)", ex: "Vielen Dank im Voraus für Ihre Mühe.\nMit freundlichen Grüßen\n[Nama Depan & Belakang]" },
+    { cat: "konnektoren", de: "weder ... noch ... (Doppelkonjunktion)", id: "tidak ... maupun ... (keduanya negatif)", ex: "Er achtet beim Einkaufen weder auf die Qualität noch auf die Preise." },
+    { cat: "konnektoren", de: "sowohl ... als auch ...", id: "baik ... maupun ... (keduanya positif)", ex: "Mir gefallen sowohl die ruhige Lage als auch die netten Nachbarn." },
+    { cat: "konnektoren", de: "nämlich (di tengah kalimat sesudah kata kerja)", id: "soalnya / karena", ex: "Ich kann morgen leider nicht kommen, ich bin nämlich stark erkältet." },
+    { cat: "konnektoren", de: "wegen (+ Genitiv/Dativ)", id: "karena / gara-gara (+ Kata Benda)", ex: "Wegen meiner Krankheit kann ich den Termin am Dienstag nicht einhalten." },
+    { cat: "sprechen1", de: "Ist es in Ordnung, wenn wir uns duzen?", id: "Apakah tidak apa-apa kalau kita bicara akrab pakai 'du'? (Tips GI Jakarta pembuka Teil 1!)", ex: "Bevor wir anfangen: Ist es in Ordnung, wenn wir uns duzen? – Ja, natürlich!" },
+    { cat: "sprechen1", de: "Also, ich weiß nicht, vielleicht sollten wir lieber ...", id: "Hmm, entahlah, mungkin sebaiknya kita lebih baik ... (Menolak halus GI Jakarta)", ex: "Also, ich weiß nicht, bei Regen sollten wir lieber in der Halle feiern." },
+    { cat: "sprechen2", de: "Dafür / Dagegen spricht, dass ...", id: "Argumen yang mendukung / menentang hal itu adalah bahwa ...", ex: "Dafür spricht, dass man viel Zeit spart. Dagegen spricht der hohe Preis." },
+    { cat: "sprechen2", de: "Vielen Dank für deine interessante Präsentation! (Sprechen 3)", id: "Terima kasih atas presentasimu yang menarik! (Wajib pujian positif di Teil 3)", ex: "Deine Präsentation hat mir sehr gut gefallen! Besonders das Beispiel aus deinem Alltag fand ich spannend." },
+    { cat: "sprechen2", de: "Ich hätte noch eine Frage: Mich würde interessieren, ob / warum ...", id: "Aku masih punya 1 pertanyaan: Aku penasaran apakah / kenapa ... (Indirekte Frage Teil 3!)", ex: "Ich hätte noch eine Frage: Kannst du mir noch sagen, wie viel so ein Kurs ungefähr kostet?" },
+    { cat: "schreiben", de: "Ich kann den Termin leider nicht einhalten, weil ...", id: "Sayangnya saya tidak bisa menepati jadwal janji tersebut, karena ... (GI Jakarta Schreiben 3)", ex: "Sehr geehrter Herr Heinze, leider kann ich unseren Termin nicht einhalten, weil der Handwerker kommt." }
   ],
 
   glossary: [
@@ -665,6 +817,74 @@ window.GOETHE_B1_DATA = {
       usage: "Andalan utama di Sprechen Teil 1 saat menerima ide dari pasangan bicara.",
       example: "Super, mit diesem Vorschlag bin ich sofort einverstanden!",
       exampleId: "Bagus sekali, aku langsung sepakat dengan usulan ini!"
+    },
+    {
+      word: "die Studierenden / der/die Angestellte",
+      theme: "arbeit",
+      meaning: "para mahasiswa / karyawan (Kata Benda dari Partizip I & II)",
+      usage: "[Materi GI Jakarta Lesen 2] Dibentuk dari kata kerja (studierend -> die Studierenden, angestellt -> die Angestellten, lehrend -> die Lehrenden). Sangat sering muncul di artikel koran!",
+      example: "Sowohl die Lehrenden als auch die Studierenden sind mit dem Kurs zufrieden.",
+      exampleId: "Baik para pengajar maupun para mahasiswa puas dengan kursus tersebut."
+    },
+    {
+      word: "einen Termin einhalten vs. absagen",
+      theme: "arbeit",
+      meaning: "menepati jadwal janji vs. membatalkan janji",
+      usage: "[Materi GI Jakarta Schreiben 3] 'nicht einhalten können' terdengar jauh lebih sopan dan dewasa dibanding 'nicht kommen können'.",
+      example: "Leider kann ich den Abgabetermin am Dienstag nicht einhalten.",
+      exampleId: "Sayangnya saya tidak bisa menepati batas waktu pengumpulan hari Selasa."
+    }
+  ],
+
+  giStrategyGuide: [
+    {
+      badge: "📖 Strategi Lesen GI Jakarta",
+      title: "Waspada 4 Variasi Pertanyaan Lesen Teil 4 & Kalimat Tersirat!",
+      items: [
+        "Baca instruksi atas Lesen Teil 4 dengan ekstra teliti! Pertanyaannya bisa 4 macam: (1) für ...? (setuju?), (2) gegen ...? (menolak?), (3) für das Verbot von ...? (setuju PELARANGAN?), atau (4) gegen das Verbot von ...? (menolak PELARANGAN?).",
+        "Tidak ada komentar netral di Lesen 4! Kenali opini tersirat (implizite Aussagen) seperti: „Warum denn nicht?“ (= Ja/Setuju) atau „Wer entscheidet denn darüber?“ / „Das ist doch sinnlos.“ (= Nein/Menolak).",
+        "Di Lesen 3 (Anzeigen), selalu ada 1 orang yang TIDAK punya iklan cocok (jawab 0). Di Lesen 5 (Hausordnung), soal tidak urut paragraf—cari lewat subjudul!"
+      ]
+    },
+    {
+      badge: "🎧 Strategi Hören GI Jakarta",
+      title: "Taktik '2 Soal Sekaligus' & Membedakan Suara di Diskusi Radio",
+      items: [
+        "Saat Hören 2 (1x putar) & Hören 4, selalu baca dan pantau 2 NOMOR BERURUTAN sekaligus! Kalau 1 soal terlewat, jangan panik—langsung tangkap kalimat untuk nomor berikutnya.",
+        "Di Hören 4 (Diskusi 3 Orang), begitu audio mulai langsung tulis kode di kertas soal: siapa suara pria, siapa wanita, siapa moderator—perhatikan saat nama mereka disapa ('Herr Kaya, wie sehen Sie das?').",
+        "Jangan pernah mengosongkan lembar Antwortbogen! Jawaban salah tidak mengurangi nilai (0 poin minus), jadi wajib tebak jika ragu."
+      ]
+    },
+    {
+      badge: "💌 Aturan Ketat Tutor Schreiben GI Jakarta",
+      title: "Detail Kecil yang Menyelamatkan Poin Strukturen & Erfüllung",
+      items: [
+        "ATURAN KOMA SAPAAN: Sesudah koma sapaan ('Liebe Anna,' atau 'Sehr geehrte Frau Winter,'), kata pertama di baris bawahnya WAJIB HURUF KECIL (kecuali kata benda atau 'Sie')! Contoh benar: 'Liebe Anna, vielen Dank...'",
+        "JANGAN SELALU AWALI KALIMAT DENGAN 'Ich': Variasikan posisi depan kalimat dengan waktu/konektor, misal: 'Am Samstag war ich...' atau 'Deshalb möchte ich...'",
+        "SCHREIBEN 2: Panjang tulisan ~80 kata (2x panjang kutipan soal), dan DILARANG menyalin kalimat mentah dari teks soal.",
+        "SCHREIBEN 3 (Halbformell ~40 kata): Wajib konsisten 'Sie', TIDAK perlu menulis tanggal & alamat pengirim, dan di bawah 'Mit freundlichen Grüßen' wajib tulis Nama Depan + Nama Belakang lengkap!"
+      ]
+    },
+    {
+      badge: "🎙️ Strategi Sprechen 1, 2 & 3 GI Jakarta",
+      title: "Manajemen 15 Menit Persiapan & Aturan Emas Teil 3",
+      items: [
+        "Bagi 15 menit persiapan menjadi: 5 menit untuk Teil 1 + 10 menit untuk Teil 2. DILARANG menulis kalimat utuh di kertas coretan—tulis kata kunci & simbol saja (+, -, ->, !).",
+        "Fase Kennenlernen di awal ujian (ditanya nama, asal, lama belajar Jerman) TIDAK dinilai, fungsinya supaya rileks. Tawarkan bicara akrab ke partner sebelum Teil 1: „Ist es in Ordnung, wenn wir uns duzen?“",
+        "Jika salah ucap saat bicara, langsung koreksi sendiri ('Entschuldigung, ich meine...') — penguji Goethe justru memberi nilai POSITIF untuk koreksi mandiri!",
+        "Di Teil 3: Berikan HANYA pujian positif atas presentasi partner, lalu ajukan 1 pertanyaan yang belum terjawab di presentasinya. Ingat: ke partner pakai 'du', tapi saat menjawab penguji tetap wajib 'Sie'!"
+      ]
+    },
+    {
+      badge: "🧱 Ringkasan Grammatik Ujian GI Jakarta",
+      title: "5 Rumus Fokus dari Modul Prüfungsvorbereitung",
+      items: [
+        "1. Cerita Masa Lalu (Schreiben 1): Pakai Präteritum untuk sein/haben/Modalverben ('Wir waren...', 'Ich konnte...'), dan Perfekt untuk kata kerja lain ('hat stattgefunden', 'bin gefahren').",
+        "2. 3 Rumus Passiv di Hausordnung (Lesen 5): Proses = 'werden + Part. II' (wird gereinigt) | Hasil = 'sein + Part. II' (ist geschlossen) | Aturan = 'Modalverb + Part. II + werden' (muss bezahlt werden).",
+        "3. Nomen aus Partizipien (Lesen 2): lehrend -> die Lehrenden (pengajar), studierend -> die Studierenden (mahasiswa), angestellt -> der/die Angestellte (karyawan).",
+        "4. 5 Variasi Alasan Kausal: 'weil/da ... Verb-ujung' | 'denn + Subjek + Verb' | 'Subjek + Verb + nämlich ...' | 'Wegen meiner Krankheit + Verb + Subjek' | 'deshalb + Verb + Subjek'.",
+        "5. 5 Doppelkonjunktionen: 'nicht nur ... sondern auch', 'sowohl ... als auch', 'entweder ... oder', 'weder ... noch' (tidak keduanya), 'zwar ... aber'."
+      ]
     }
   ],
 

@@ -565,5 +565,541 @@ window.GOETHE_B1_PRACTICE = {
         }
       ]
     }
+  },
+
+  // ===========================================================================
+  // ÜBUNGSSET 2 — DISESUAIKAN PERSIS DENGAN MODUL GI JAKARTA (ONLINEKURSE)
+  // ===========================================================================
+  lesenSet2: {
+    teil1: {
+      title: "[GI Set 2] Lesen Teil 1 • Erlebnisbericht im Präteritum (6 Soal)",
+      instruction: "Latihan khas GI Jakarta Lesen 1: Perhatikan kata kerja bentuk lampau (Präteritum seperti fuhr weg, nahm teil, blieb) dan sinonim!",
+      timeHint: "Rekomendasi waktu: 10 menit",
+      passageTitle: "Mein digitales freies Wochenende in den Bergen — Bericht von Hannah (29)",
+      passage: [
+        "Letzten Freitag fuhr ich direkt nach der Arbeit allein in eine kleine Berghütte nach Bayern weg, weil ich mich nach vielen stressigen Projekten im Büro einfach erschöpft fühlte. Mein wichtigstes Ziel für dieses Wochenende lautete: Das Smartphone bleibt komplett ausgeschaltet im Rucksack!",
+        "Am Freitagabend fiel es mir ehrlich gesagt noch ziemlich schwer, nicht ständig auf den Bildschirm zu schauen. Ich griff aus Gewohnheit immer wieder nach meiner Tasche. Doch am Samstagmorgen nahm ich an einer geführten Wanderung mit einer kleinen Gruppe teil und kam sofort mit netten Leuten ins Gespräch.",
+        "Nachmittags saß ich bei Sonnenschein auf der Holzterrasse, trank Tee und las endlich meinen Roman zu Ende, der schon seit Monaten im Regal lag. Abends kochten alle Gäste gemeinsam in der großen Hüttenküche, statt schweigend auf ihre Handys zu starren.",
+        "Als ich am Sonntagabend mit dem Zug zurück in die Stadt kam, fühlte ich mich so erholt wie nach zwei Wochen Urlaub. Seitdem schalte ich mein Handy jeden Sonntag konsequent aus."
+      ],
+      questions: [
+        {
+          id: "l2t1q1",
+          prompt: "1. Hannah reiste gemeinsam mit ihren Bürokollegen in die Berge.",
+          options: ["Richtig", "Falsch"],
+          answer: 1,
+          explanation: "Falsch — Di kalimat pertama tertulis 'fuhr ich direkt nach der Arbeit ALLEIN in eine kleine Berghütte weg' (berangkat sendirian, bukan bersama rekan kantor)."
+        },
+        {
+          id: "l2t1q2",
+          prompt: "2. Schon am ersten Abend war es für Hannah ganz leicht, auf ihr Handy zu verzichten.",
+          options: ["Richtig", "Falsch"],
+          answer: 1,
+          explanation: "Falsch — Perhatikan bentuk Präteritum dari 'schwerfallen': 'Am Freitagabend fiel es mir ... noch ziemlich schwer' (masih terasa cukup sulit)."
+        },
+        {
+          id: "l2t1q3",
+          prompt: "3. Während der Wanderung am Samstag lernte Hannah andere Menschen kennen.",
+          options: ["Richtig", "Falsch"],
+          answer: 0,
+          explanation: "Richtig — 'nahm ich an einer geführten Wanderung ... teil und kam sofort mit netten Leuten ins Gespräch' (langsung mengobrol akrab dengan orang-orang ramah)."
+        },
+        {
+          id: "l2t1q4",
+          prompt: "4. Am Samstagnachmittag hat es in den Bergen stark geregnet.",
+          options: ["Richtig", "Falsch"],
+          answer: 1,
+          explanation: "Falsch — 'saß ich bei Sonnenschein auf der Holzterrasse' (duduk di bawah sinar matahari cerah)."
+        },
+        {
+          id: "l2t1q5",
+          prompt: "5. Die Gäste der Hütte bereiteten das Abendessen zusammen zu.",
+          options: ["Richtig", "Falsch"],
+          answer: 0,
+          explanation: "Richtig — Sinonim B1: 'Essen zubereiten' = 'kochten alle Gäste gemeinsam in der großen Hüttenküche'."
+        },
+        {
+          id: "l2t1q6",
+          prompt: "6. Hannah hat nach dieser Reise eine feste Gewohnheit für ihren Alltag übernommen.",
+          options: ["Richtig", "Falsch"],
+          answer: 0,
+          explanation: "Richtig — 'Seitdem schalte ich mein Handy jeden Sonntag konsequent aus' (sejak saat itu dia rutin mematikan HP setiap hari Minggu)."
+        }
+      ]
+    },
+
+    teil2: {
+      title: "[GI Set 2] Lesen Teil 2 • Klimaschutz & Ausbildung vs. Studium (6 Soal)",
+      instruction: "Tema resmi GI Jakarta Lesen 2: Perhatikan juga kata benda dari Partizip (die Studierenden, die Teilnehmenden, die Auszubildenden)!",
+      timeHint: "Rekomendasi waktu: 15 menit",
+      passageTitle: "Teks A: Grüne Schuldächer gegen Hitze | Teks B: Duale Ausbildung immer gefragter",
+      passage: [
+        "【TEKS A — Soal 7–9: Umweltschutz in der Stadt】 Um steigende Temperaturen im Sommer zu senken, bepflanzt die Stadt Frankfurt immer mehr flache Dächer von Schulen und öffentlichen Gebäuden mit Gras und Wildblumen. Klimaforscher erklären, dass solche grünen Dächer nicht nur Regenwasser wie ein Schwamm speichern, sondern auch die Räume darunter auf natürliche Weise kühlen. Dadurch verbrauchen die Schulen deutlich weniger Strom für Klimaanlagen. Gleichzeitig finden Bienen und Schmetterlinge mitten in der Großstadt neuen Lebensraum.",
+        "【TEKS B — Soal 10–12: Ausbildung oder Studium?】 Viele Jugendliche glauben nach dem Abitur noch immer, dass man nur mit einem Universitätsstudium gute Karrierechancen hat. Aktuelle Zahlen zeigen jedoch ein anderes Bild: Immer mehr Schulabgänger entscheiden sich bewusst für eine praktische duale Ausbildung im Handwerk oder in der IT-Branche. Anders als Studierende verdienen Auszubildende vom ersten Monat an eigenes Geld und sammeln direkte Berufserfahrung im Betrieb. Nach erfolgreichem Abschluss übernehmen die meisten Firmen ihre Nachwuchskräfte sofort unbefristet."
+      ],
+      questions: [
+        {
+          id: "l2t2q1",
+          prompt: "7. Welchen Effekt haben die bepflanzten Schuldächer im Sommer?",
+          options: [
+            "a) Die Klassenzimmer unter dem Dach bleiben angenehm kühl.",
+            "b) Die Schüler können auf dem Dach ihren Sportunterricht machen.",
+            "c) Die Schulen verkaufen dort eigenes Gemüse auf dem Markt."
+          ],
+          answer: 0,
+          explanation: "Jawaban a) benar: 'sondern auch die Räume darunter auf natürliche Weise kühlen' (mendinginkan ruangan di bawahnya secara alami)."
+        },
+        {
+          id: "l2t2q2",
+          prompt: "8. Was sparen die Schulen durch dieses Umweltprojekt?",
+          options: [
+            "a) Kosten für Gärtner und Reinigung.",
+            "b) Elektrische Energie für die Kühlung.",
+            "c) Platz auf dem Schulhof."
+          ],
+          answer: 1,
+          explanation: "Jawaban b) benar: 'verbrauchen die Schulen deutlich weniger Strom für Klimaanlagen' (Strom = energi listrik)."
+        },
+        {
+          id: "l2t2q3",
+          prompt: "9. Wer profitiert neben den Menschen noch von den grünen Dächern?",
+          options: [
+            "a) Autofahrer in der Innenstadt.",
+            "b) Insekten in der Stadt.",
+            "c) Bauunternehmen aus dem Ausland."
+          ],
+          answer: 1,
+          explanation: "Jawaban b) benar: 'Bienen und Schmetterlinge' (lebah dan kupu-kupu = serangga/Insekten)."
+        },
+        {
+          id: "l2t2q4",
+          prompt: "10. Was zeigt die aktuelle Entwicklung bei Schulabgängern?",
+          options: [
+            "a) Fast niemand möchte mehr in der IT-Branche arbeiten.",
+            "b) Praktische Berufsausbildungen gewinnen wieder an Beliebtheit.",
+            "c) Ein Studium dauert heute kürzer als eine Ausbildung."
+          ],
+          answer: 1,
+          explanation: "Jawaban b) benar: 'Immer mehr Schulabgänger entscheiden sich bewusst für eine praktische duale Ausbildung.'"
+        },
+        {
+          id: "l2t2q5",
+          prompt: "11. Welchen Vorteil haben Auszubildende im Vergleich zu Studierenden?",
+          options: [
+            "a) Sie haben doppelt so viele Urlaubstage im Jahr.",
+            "b) Sie müssen keine Prüfungen ablegen.",
+            "c) Sie erhalten von Beginn an ein monatliches Gehalt."
+          ],
+          answer: 2,
+          explanation: "Jawaban c) benar: 'Anders als Studierende verdienen Auszubildende vom ersten Monat an eigenes Geld' (sejak bulan pertama sudah mendapat penghasilan)."
+        },
+        {
+          id: "l2t2q6",
+          prompt: "12. Wie sind die Aussichten nach dem Ende der dualen Ausbildung?",
+          options: [
+            "a) Man bekommt meistens direkt eine feste Stelle im selben Betrieb.",
+            "b) Man muss danach noch mindestens zwei Jahre studieren.",
+            "c) Man muss sich immer in einer anderen Stadt bewerben."
+          ],
+          answer: 0,
+          explanation: "Jawaban a) benar: 'übernehmen die meisten Firmen ihre Nachwuchskräfte sofort unbefristet' (langsung diangkat menjadi karyawan tetap)."
+        }
+      ]
+    },
+
+    teil3: {
+      title: "[GI Set 2] Lesen Teil 3 • Stellenanzeigen & Weiterbildung (5 Soal)",
+      instruction: "Tema resmi GI Jakarta Lesen 3: Lowongan kerja & kursus pengembangan diri. Ingat cek 2 syarat setiap orang, dan pilih 0 jika tidak ada yang cocok!",
+      timeHint: "Rekomendasi waktu: 10 menit",
+      passageTitle: "Anzeigen A – F (Beruf & Weiterbildung)",
+      passage: [
+        "【Anzeige A — Volkshochschule: Rhetorik & Präsentieren】 Sicher sprechen vor Gruppen! Wochenendseminar am Samstag & Sonntag (jeweils 10–16 Uhr). Ideal für Berufstätige mit Lampenfieber.",
+        "【Anzeige B — Buchhandlung Leseglück】 Freundliche Aushilfe für den Verkauf ab sofort gesucht! Arbeitszeit: montags und mittwochs von 14 bis 18 Uhr. Gute Literaturkenntnisse erwünscht.",
+        "【Anzeige C — Hotel Rheinblick】 Rezeptionist/in in Vollzeit (40 Std./Woche) gesucht. Voraussetzung: fließendes Deutsch und Englisch sowie Bereitschaft zum Schichtdienst am Wochenende.",
+        "【Anzeige D — Online-Akademie Digital】 Excel- und Buchhaltungskurs bequem von zu Hause! Jeden Dienstagabend live per Video (19:00–21:00 Uhr), inklusive Zertifikat.",
+        "【Anzeige E — Fitnessclub Vital】 Zertifizierte/r Yogalehrer/in für zwei Vormittagskurse (Dienstag & Donnerstag 9–11 Uhr) auf Honorarbasis gesucht.",
+        "【Anzeige F — Grafikstudio Kreativ】 Praktikumsplatz im Bereich Webdesign für sechs Monate ab Oktober! Auch für Studienanfänger ohne Berufserfahrung geeignet."
+      ],
+      questions: [
+        {
+          id: "l2t3q1",
+          prompt: "13. Karin arbeitet tagsüber im Büro und möchte abends von zu Hause aus ihre Computerkenntnisse für die Büroarbeit verbessern.",
+          options: ["Anzeige A", "Anzeige D", "Anzeige F", "0 (Tidak ada yang cocok)"],
+          answer: 1,
+          explanation: "Anzeige D tepat! Kursus Excel dari rumah ('von zu Hause') pada Selasa malam jam 19–21."
+        },
+        {
+          id: "l2t3q2",
+          prompt: "14. Herr Schulz ist nervös, wenn er in der Firma Vorträge halten muss, und sucht ein Training am Wochenende.",
+          options: ["Anzeige A", "Anzeige C", "Anzeige D", "0 (Tidak ada yang cocok)"],
+          answer: 0,
+          explanation: "Anzeige A tepat! 'Lampenfieber' = grogi tampil di depan umum, dan seminarnya berlangsung Sabtu & Minggu."
+        },
+        {
+          id: "l2t3q3",
+          prompt: "15. Sonja spricht sehr gut Englisch und sucht eine feste Vollzeitstelle im Hotel, möchte aber am Wochenende grundsätzlich frei haben.",
+          options: ["Anzeige B", "Anzeige C", "Anzeige E", "0 (Tidak ada yang cocok)"],
+          answer: 3,
+          explanation: "Jawabannya 0! Iklan C memang Vollzeit di hotel, TAPI mewajibkan kerja shift di akhir pekan ('Bereitschaft zum Schichtdienst am Wochenende'), sedangkan Sonja ingin libur tiap akhir pekan!"
+        },
+        {
+          id: "l2t3q4",
+          prompt: "16. Leon liest leidenschaftlich gern Romane und sucht neben seinem Vormittagsstudium einen Nebenjob an zwei Nachmittagen.",
+          options: ["Anzeige B", "Anzeige C", "Anzeige F", "0 (Tidak ada yang cocok)"],
+          answer: 0,
+          explanation: "Anzeige B tepat! Kerja paruh waktu di toko buku pada Senin & Rabu sore (14–18 Uhr) untuk pencinta sastra."
+        },
+        {
+          id: "l2t3q5",
+          prompt: "17. Tari hat gerade ihr Designstudium begonnen und sucht ein halbjähriges Praktikum, obwohl sie noch keine Arbeitserfahrung hat.",
+          options: ["Anzeige D", "Anzeige E", "Anzeige F", "0 (Tidak ada yang cocok)"],
+          answer: 2,
+          explanation: "Anzeige F tepat! 'sechs Monate' = setengah tahun ('halbjährig'), dan cocok tanpa pengalaman kerja."
+        }
+      ]
+    },
+
+    teil4: {
+      title: "[GI Set 2] Lesen Teil 4 • JEBAKAN 'FÜR DAS VERBOT' & Opini Tersirat!",
+      instruction: "AWAS JEBAKAN INSTRUKSI GI JAKARTA! Pertanyaannya adalah: „Ist die Person FÜR DAS VERBOT von verkaufsoffenen Sonntagen?“ (Apakah orang ini SETUJU PELARANGAN toko buka di hari Minggu?). Jadi kalau dia ingin hari Minggu toko TUTUP = Ja! Kalau dia senang belanja hari Minggu = Nein!",
+      timeHint: "Rekomendasi waktu: 12 menit",
+      passageTitle: "Soll das Einkaufen am Sonntag komplett verboten werden?",
+      passage: [
+        "【18 • Petra, 49】 Ich arbeite selbst seit zwanzig Jahren als Verkäuferin im Modegeschäft. Zumindest an einem Tag in der Woche sollten alle Familien gemeinsam frei haben! Wer unter der Woche keine Zeit hat, kann schließlich samstags bis 20 Uhr einkaufen.",
+        "【19 • Dennis, 27】 Warum sollte man den Leuten vorschreiben, wann sie bummeln dürfen? Wenn ich sonntags mit meiner Freundin in der Innenstadt spazieren gehe und dabei gemütlich Schuhe kaufen kann, belebt das doch die ganze Stadt!",
+        "【20 • Mirko, 38】 Man kann ja sowieso rund um die Uhr im Internet bestellen. Wenn die Geschäfte vor Ort nicht einmal an vier Sonntagen im Jahr öffnen dürfen, gehen bald noch mehr kleine Läden pleite. Ein komplettes Verbot wäre völlig sinnlos!",
+        "【21 • Hannah, 33】 Früher fand ich Sonntags-Shopping auch toll. Aber seit mein Mann im Kaufhaus arbeitet, sehe ich, wie kaputt das Personal ist. Es muss endlich wieder einen geschützten Ruhetag ohne Konsumstress für alle geben!",
+        "【22 • Bastian, 44】 Wer entscheidet denn darüber, dass Erholung nur auf dem Sofa stattfinden darf? Für mich ist ein Ausflug ins Möbelhaus am Sonntag pure Entspannung, weil ich von Montag bis Samstag auf Montage bin.",
+        "【23 • Frau Albrecht, 62】 Eine ruhige Stadt am Sonntag ohne Lieferwagen, Parkplatzsuche und Hektik ist ein großes Stück Lebensqualität. Diese Tradition darf auf keinen Fall verloren gehen, deshalb unterstütze ich eine klare Verbotsregelung."
+      ],
+      questions: [
+        {
+          id: "l2t4q1",
+          prompt: "18. Ist Petra FÜR DAS VERBOT von verkaufsoffenen Sonntagen?",
+          options: ["Ja (Setuju dilarang/tutup)", "Nein (Menolak larangan)"],
+          answer: 0,
+          explanation: "Ja! Petra adalah pramuniaga yang ingin hari Minggu libur bersama keluarga—jadi dia MENDUKUNG pelarangan toko buka hari Minggu."
+        },
+        {
+          id: "l2t4q2",
+          prompt: "19. Ist Dennis FÜR DAS VERBOT von verkaufsoffenen Sonntagen?",
+          options: ["Ja (Setuju dilarang/tutup)", "Nein (Menolak larangan)"],
+          answer: 1,
+          explanation: "Nein! Kalimat tersirat (implizite Aussage) Dennis: 'Warum sollte man den Leuten vorschreiben...?' — dia suka belanja hari Minggu, jadi dia MENOLAK larangan!"
+        },
+        {
+          id: "l2t4q3",
+          prompt: "20. Ist Mirko FÜR DAS VERBOT von verkaufsoffenen Sonntagen?",
+          options: ["Ja (Setuju dilarang/tutup)", "Nein (Menolak larangan)"],
+          answer: 1,
+          explanation: "Nein! Mirko eksplisit berkata: 'Ein komplettes Verbot wäre völlig sinnlos!' (larangan total itu konyol karena toko kecil bisa bangkrut)."
+        },
+        {
+          id: "l2t4q4",
+          prompt: "21. Ist Hannah FÜR DAS VERBOT von verkaufsoffenen Sonntagen?",
+          options: ["Ja (Setuju dilarang/tutup)", "Nein (Menolak larangan)"],
+          answer: 0,
+          explanation: "Ja! Jebakan perubahan opini GI Jakarta ('Früher fand ich... Aber seit...'): opini lamanya tidak dihitung; opini SEKARANG dia menuntut hari istirahat tanpa belanja!"
+        },
+        {
+          id: "l2t4q5",
+          prompt: "22. Ist Bastian FÜR DAS VERBOT von verkaufsoffenen Sonntagen?",
+          options: ["Ja (Setuju dilarang/tutup)", "Nein (Menolak larangan)"],
+          answer: 1,
+          explanation: "Nein! Kalimat retoris implisit 'Wer entscheidet denn darüber...?' menunjukkan dia ingin toko furnitur tetap buka hari Minggu."
+        },
+        {
+          id: "l2t4q6",
+          prompt: "23. Ist Frau Albrecht FÜR DAS VERBOT von verkaufsoffenen Sonntagen?",
+          options: ["Ja (Setuju dilarang/tutup)", "Nein (Menolak larangan)"],
+          answer: 0,
+          explanation: "Ja! Eksplisit: 'deshalb unterstütze ich eine klare Verbotsregelung' (mendukung aturan larangan yang tegas)."
+        }
+      ]
+    },
+
+    teil5: {
+      title: "[GI Set 2] Lesen Teil 5 • Hausordnung dalam Bentuk Passiv (4 Soal)",
+      instruction: "Tema resmi GI Jakarta Lesen 5: Perhatikan bentuk Passiv (wird gereinigt, ist geschlossen, dürfen nicht abgestellt werden) dan Modalverben!",
+      timeHint: "Rekomendasi waktu: 8 menit",
+      passageTitle: "Hausordnung der Wohnanlage „Sonnenhof“",
+      passage: [
+        "§ 1 Ruhezeiten: Zwischen 22:00 Uhr und 06:00 Uhr sowie sonntags ganztägig ist im gesamten Gebäude Zimmerlautstärke einzuhalten. Das Bohren und Hämmern an Wänden darf werktags nur bis 19:00 Uhr durchgeführt werden.",
+        "§ 2 Treppenhaus & Flure: Aus Gründen des Brandschutzes müssen sämtliche Flure und Notausgänge jederzeit freigehalten werden. Fahrräder, Kinderwagen und Schuhschränke dürfen dort nicht abgestellt werden; hierfür ist der abgeschlossene Fahrradkeller im Untergeschoss vorgesehen.",
+        "§ 3 Mülltrennung & Reinigung: Papier, Glas und Bioabfall müssen getrennt in den entsprechenden Tonnen im Hof entsorgt werden. Sperrmüll wie alte Matratzen oder Möbel wird nicht von der Hausverwaltung abgeholt, sondern muss von den Mietern selbst zum Wertstoffhof gebracht werden. Das Treppenhaus wird jeden Donnerstagmorgen von einer Reinigungsfirma geputzt.",
+        "§ 4 Gemeinschaftsgarten: Der Grillplatz im Garten ist ab Oktober über den Winter geschlossen. In den Sommermonaten kann er nach vorheriger Eintragung in die Liste beim Hausmeister kostenlos genutzt werden."
+      ],
+      questions: [
+        {
+          id: "l2t5q1",
+          prompt: "24. Wann ist es erlaubt, ein Regal mit der Bohrmaschine an der Wand zu befestigen?",
+          options: [
+            "a) Am Sonntagvormittag zwischen 10 und 12 Uhr.",
+            "b) Am Dienstagabend um 18:00 Uhr.",
+            "c) Jeden Tag bis 22:00 Uhr."
+          ],
+          answer: 1,
+          explanation: "Jawaban b) benar: 'werktags nur bis 19:00 Uhr durchgeführt werden' (Selasa jam 18:00 adalah hari kerja sebelum jam 19:00; hari Minggu dilarang penuh)."
+        },
+        {
+          id: "l2t5q2",
+          prompt: "25. Wo sollen die Bewohner ihre Fahrräder parken?",
+          options: [
+            "a) Direkt neben der eigenen Wohnungstür im Flur.",
+            "b) In einem speziellen Raum im Keller.",
+            "c) Im Gemeinschaftsgarten hinter dem Haus."
+          ],
+          answer: 1,
+          explanation: "Jawaban b) benar (Passiv): 'dürfen dort [im Flur] nicht abgestellt werden; hierfür ist der abgeschlossene Fahrradkeller im Untergeschoss vorgesehen.'"
+        },
+        {
+          id: "l2t5q3",
+          prompt: "26. Was müssen Mieter tun, wenn sie ein altes Sofa wegwerfen möchten?",
+          options: [
+            "a) Es selbst zur Sammelstelle (Wertstoffhof) transportieren.",
+            "b) Es am Donnerstagmorgen für die Reinigungsfirma in den Hof stellen.",
+            "c) Die Hausverwaltung anrufen, damit es kostenlos abgeholt wird."
+          ],
+          answer: 0,
+          explanation: "Jawaban a) benar (Passiv): 'Sperrmüll ... wird NICHT von der Hausverwaltung abgeholt, sondern muss von den Mietern selbst zum Wertstoffhof gebracht werden.'"
+        },
+        {
+          id: "l2t5q4",
+          prompt: "27. Welche Regel gilt im Juli für den Grillplatz im Garten?",
+          options: [
+            "a) Man muss dafür eine Gebühr von 10 Euro zahlen.",
+            "b) Er ist das ganze Jahr über gesperrt.",
+            "c) Man darf ihn gratis nutzen, wenn man sich vorher beim Hausmeister anmeldet."
+          ],
+          answer: 2,
+          explanation: "Jawaban c) benar: Juli adalah musim panas ('Sommermonaten') -> 'nach vorheriger Eintragung in die Liste beim Hausmeister kostenlos genutzt werden.'"
+        }
+      ]
+    }
+  },
+
+  hoerenSet2: {
+    teil1: {
+      title: "[GI Set 2] Hören Teil 1 • Wetter, Flughafen & Reklamation (2x Putar)",
+      instruction: "Tema resmi GI Jakarta Hören 1: Laporan cuaca berubah-ubah (wechselhaftes Wetter), pengumuman bandara, dan pesan toko. Maksimal 2x putar!",
+      maxPlays: 2,
+      segments: [
+        { speaker: "Ansage 1 (Wetterbericht im Radio)", gender: "male", text: "Und hier das Wetter für den morgigen Samstag in Süddeutschland: Am Vormittag beginnt der Tag noch freundlich und trocken bei bis zu zwanzig Grad. Packen Sie für Ihren Nachmittagsausflug aber unbedingt einen Regenschirm ein! Ab vierzehn Uhr ziehen von Westen her dichte Wolken und kräftige Gewitter auf. Erst am Montag wird es wieder sonnig." },
+        { speaker: "Ansage 2 (Durchsage am Flughafen)", gender: "female", text: "Fluggäste, gebucht auf Flug LH vier-null-zwei nach Wien, planmäßiger Abflug elf Uhr fünfzehn: Wegen starken Nebels am Zielflughafen verzögert sich das Einsteigen um voraussichtlich vierzig Minuten. Außerdem ändert sich Ihr Ausgang: Bitte begeben Sie sich jetzt nicht mehr zu Gate B-zwölf, sondern zu Gate A-sieben im Erdgeschoss!" },
+        { speaker: "Ansage 3 (Kundenservice Möbelhaus)", gender: "male", text: "Guten Tag Frau König, hier spricht Berger vom Kundenservice Möbelhaus Wohnwelt. Sie hatten ja gestern reklamiert, dass bei Ihrem neuen Kleiderschrank leider zwei Glastüren einen Kratzer haben. Die neuen Ersatztüren sind heute schon bei uns im Lager angekommen! Unser Fahrer liefert sie Ihnen am Freitag zwischen neun und zwölf Uhr kostenlos nach Hause." }
+      ],
+      questions: [
+        {
+          id: "h2t1q1",
+          prompt: "1. (Teks 1) Am Samstag bleibt es den ganzen Tag über sonnig und trocken.",
+          options: ["Richtig", "Falsch"],
+          answer: 1,
+          explanation: "Falsch — Cuaca berubah-ubah: pagi memang kering, tapi mulai jam 14:00 datang awan tebal & badai petir ('kräftige Gewitter')."
+        },
+        {
+          id: "h2t1q2",
+          prompt: "2. (Teks 1) Wann kehrt das sonnige Wetter zurück?",
+          options: ["a) Am Samstagabend.", "b) Am Sonntagmorgen.", "c) Zu Beginn der neuen Woche (Montag)."],
+          answer: 2,
+          explanation: "Jawaban c) benar: 'Erst am Montag wird es wieder sonnig.'"
+        },
+        {
+          id: "h2t1q3",
+          prompt: "3. (Teks 2) Der Flug nach Wien verspätet sich wegen schlechten Wetters.",
+          options: ["Richtig", "Falsch"],
+          answer: 0,
+          explanation: "Richtig — 'Wegen starken Nebels am Zielflughafen' (kabut tebal = cuaca buruk)."
+        },
+        {
+          id: "h2t1q4",
+          prompt: "4. (Teks 2) Wohin sollen die Passagiere jetzt gehen?",
+          options: ["a) Zu Gate B-12.", "b) Zu Gate A-7 im Erdgeschoss.", "c) Zum Informationsschalter am Ausgang."],
+          answer: 1,
+          explanation: "Jawaban b) benar: 'nicht mehr zu Gate B-zwölf, sondern zu Gate A-sieben im Erdgeschoss!'"
+        },
+        {
+          id: "h2t1q5",
+          prompt: "5. (Teks 3) Frau König muss die neuen Schranktüren selbst im Möbelhaus abholen.",
+          options: ["Richtig", "Falsch"],
+          answer: 1,
+          explanation: "Falsch — Sopir toko akan mengantarkannya gratis ke rumah ('liefert sie Ihnen ... kostenlos nach Hause')."
+        },
+        {
+          id: "h2t1q6",
+          prompt: "6. (Teks 3) Was war das Problem mit dem gelieferten Schrank?",
+          options: ["a) Er hatte die falsche Farbe.", "b) Zwei Türen waren beschädigt.", "c) Er wurde zu spät geliefert."],
+          answer: 1,
+          explanation: "Jawaban b) benar: 'dass ... zwei Glastüren einen Kratzer haben' (ada goresan = rusak/beschädigt)."
+        }
+      ]
+    },
+
+    teil2: {
+      title: "[GI Set 2] Hören Teil 2 • Sportverein in Deutschland (HANYA 1x Putar!)",
+      instruction: "Taktik GI Jakarta Hören 2: Pantau selalu 2 nomor berurutan sekaligus! Audio perkenalan Klub Olahraga ini HANYA DIPUTAR 1 KALI.",
+      maxPlays: 1,
+      segments: [
+        {
+          speaker: "Vereinsleiter Herr Hoffmann",
+          gender: "male",
+          text: "Guten Abend zusammen und herzlich willkommen beim Infoabend unseres Sportvereins Blau-Weiß! Es freut mich sehr, dass heute so viele neue Gesichter aus unserem Stadtteil da sind. Ich erkläre Ihnen kurz, wie unser Verein funktioniert. Mit einem einzigen Mitgliedsbeitrag von achtzehn Euro im Monat können Erwachsene fast alle unsere zwölf Sportarten nutzen, von Badminton und Tischtennis bis hin zu Lauftreffs im Park. Nur für das Schwimmtraining im städtischen Hallenbad müssen wir zusätzlich fünf Euro pro Monat berechnen, weil wir dort die Bahnen mieten. Wenn Sie sich noch nicht sicher sind, welche Sportart zu Ihnen passt: Sie können jede Gruppe bis zu dreimal völlig unverbindlich und kostenlos als Gast besuchen, bevor Sie das Anmeldeformular unterschreiben! Den aktuellen Trainingsplan finden Sie nicht mehr auf Papier am Eingang, sondern immer aktuell in unserer kostenlosen Vereins-App. Und noch ein Tipp zum Schluss: Jeden ersten Samstag im Monat veranstalten wir ab fünfzehn Uhr ein Familien-Turnier mit anschließendem Grillen auf unserem Sportplatz."
+        }
+      ],
+      questions: [
+        {
+          id: "h2t2q1",
+          prompt: "1. Wie viel zahlen erwachsene Mitglieder regulär pro Monat für das Grundangebot?",
+          options: ["a) 5 Euro.", "b) 12 Euro.", "c) 18 Euro."],
+          answer: 2,
+          explanation: "Jawaban c) benar: 'Mit einem einzigen Mitgliedsbeitrag von achtzehn Euro im Monat...' (12 adalah jumlah cabang olahraganya, 5 Euro adalah biaya tambahan renang)."
+        },
+        {
+          id: "h2t2q2",
+          prompt: "2. Für welches Angebot muss man einen kleinen Aufpreis bezahlen?",
+          options: ["a) Für Badminton in der Halle.", "b) Für das Training im Schwimmbad.", "c) Für den Lauftreff im Park."],
+          answer: 1,
+          explanation: "Jawaban b) benar: 'Nur für das Schwimmtraining im städtischen Hallenbad müssen wir zusätzlich fünf Euro pro Monat berechnen.'"
+        },
+        {
+          id: "h2t2q3",
+          prompt: "3. Wie oft darf man ein Training kostenlos ausprobieren, bevor man Mitglied wird?",
+          options: ["a) Ein einziges Mal.", "b) Bis zu dreimal.", "c) Einen ganzen Monat lang unbegrenzt."],
+          answer: 1,
+          explanation: "Jawaban b) benar: 'bis zu dreimal völlig unverbindlich und kostenlos als Gast besuchen.'"
+        },
+        {
+          id: "h2t2q4",
+          prompt: "4. Wo findet man heute die aktuellen Trainingszeiten?",
+          options: ["a) Auf Zetteln am Eingang.", "b) Nur in der Lokalzeitung.", "c) Digital in der App des Vereins."],
+          answer: 2,
+          explanation: "Jawaban c) benar: 'nicht mehr auf Papier am Eingang, sondern immer aktuell in unserer kostenlosen Vereins-App.'"
+        },
+        {
+          id: "h2t2q5",
+          prompt: "5. Was findet am ersten Samstag jedes Monats statt?",
+          options: ["a) Ein Sportevent für Familien mit gemeinsamem Essen.", "b) Eine Pflichtversammlung für alle Trainer.", "c) Ein Flohmarkt für gebrauchte Sportschuhe."],
+          answer: 0,
+          explanation: "Jawaban a) benar: 'ein Familien-Turnier mit anschließendem Grillen auf unserem Sportplatz.'"
+        }
+      ]
+    },
+
+    teil3: {
+      title: "[GI Set 2] Hören Teil 3 • Beim Arzt & Fit bleiben (HANYA 1x Putar!)",
+      instruction: "Tema resmi GI Jakarta Hören 3: Obrolan sehari-hari seputar kesehatan & kunjungan dokter (urutan soal kronologis dari awal ke akhir!). HANYA 1x PUTAR.",
+      maxPlays: 1,
+      segments: [
+        { speaker: "Nora", gender: "female", text: "Hallo Tim! Ich habe dich heute Morgen gar nicht im Großraumbüro gesehen. Warst du beim Kunden?" },
+        { speaker: "Tim", gender: "male", text: "Hallo Nora! Nein, ich hatte um acht Uhr dreißig einen Termin bei meiner Hausärztin, weil ich seit zwei Wochen ständig starke Rückenschmerzen und Kopfschmerzen habe." },
+        { speaker: "Nora", gender: "female", text: "Oh je, das klingt nicht gut! Hat die Ärztin dir Schmerztabletten verschrieben?" },
+        { speaker: "Tim", gender: "male", text: "Sie meinte, Tabletten helfen da nur kurzfristig. Das Hauptproblem ist, dass ich acht Stunden am Tag krumm vor dem Laptop sitze und mich viel zu wenig bewege. Sie hat mir jetzt ein Rezept für sechsmal Physiotherapie gegeben." },
+        { speaker: "Nora", gender: "female", text: "Physiotherapie hat meinem Bruder letztes Jahr auch super geholfen! Außerdem solltest du bei uns in der Firma einen höhenverstellbaren Schreibtisch beantragen, an dem man auch im Stehen arbeiten kann." },
+        { speaker: "Tim", gender: "male", text: "Gute Idee! Bekommt man den denn so einfach?" },
+        { speaker: "Nora", gender: "female", text: "Wenn du ein kurzes Attest von deiner Ärztin vorlegst, übernimmt die Firma die Kosten sofort. Und falls du Lust hast: Ich gehe jeden Dienstag und Donnerstag nach Feierabend eine Runde schwimmen. Komm doch morgen einfach mit!" },
+        { speaker: "Tim", gender: "male", text: "Morgen Abend passen wir leider auf die Katze unserer Nachbarin auf, aber ab nächster Woche Dienstag bin ich sehr gern dabei!" }
+      ],
+      questions: [
+        {
+          id: "h2t3q1",
+          prompt: "1. Tim war heute Vormittag bei einem Geschäftskunden außerhalb der Firma.",
+          options: ["Richtig", "Falsch"],
+          answer: 1,
+          explanation: "Falsch — Tim pergi ke dokter umum ('Termin bei meiner Hausärztin'), bukan ke klien."
+        },
+        {
+          id: "h2t3q2",
+          prompt: "2. Die Ärztin hält tägliche Schmerztabletten für die beste dauerhafte Lösung.",
+          options: ["Richtig", "Falsch"],
+          answer: 1,
+          explanation: "Falsch — Dokter bilang obat pereda nyeri hanya membantu jangka pendek ('helfen da nur kurzfristig') dan memberi resep fisioterapi."
+        },
+        {
+          id: "h2t3q3",
+          prompt: "3. Tims Beschwerden kommen vor allem vom langen Sitzen am Computer.",
+          options: ["Richtig", "Falsch"],
+          answer: 0,
+          explanation: "Richtig — 'acht Stunden am Tag krumm vor dem Laptop sitze und mich viel zu wenig bewege.'"
+        },
+        {
+          id: "h2t3q4",
+          prompt: "4. Mit einer ärztlichen Bescheinigung bezahlt die Firma einen Steh-Schreibtisch.",
+          options: ["Richtig", "Falsch"],
+          answer: 0,
+          explanation: "Richtig — Sinonim B1: 'Attest von deiner Ärztin' = 'ärztliche Bescheinigung' (surat keterangan dokter)."
+        },
+        {
+          id: "h2t3q5",
+          prompt: "5. Nora geht zweimal pro Woche morgens vor der Arbeit schwimmen.",
+          options: ["Richtig", "Falsch"],
+          answer: 1,
+          explanation: "Falsch — Dia berenang *setelah pulang kerja* ('nach Feierabend'), bukan pagi sebelum kerja."
+        },
+        {
+          id: "h2t3q6",
+          prompt: "6. Tim kommt erst ab nächster Woche zum Schwimmen mit.",
+          options: ["Richtig", "Falsch"],
+          answer: 0,
+          explanation: "Richtig — Besok malam dia belum bisa, tapi mulai Selasa minggu depan dia ikut ('ab nächster Woche Dienstag bin ich sehr gern dabei')."
+        }
+      ]
+    },
+
+    teil4: {
+      title: "[GI Set 2] Hören Teil 4 • Online-Shopping, Werbung & Doppelkonjunktionen (2x Putar)",
+      instruction: "Tema resmi GI Jakarta Hören 4: Perhatikan konjungsi ganda (weder...noch, nicht nur...sondern auch, zwar...aber) dan bedakan 3 pembicara!",
+      maxPlays: 2,
+      segments: [
+        { speaker: "Moderator", gender: "male", text: "Herzlich willkommen zu unserem Verbrauchermagazin! Überall im Internet locken Rabattaktionen und Influencer-Werbung zum schnellen Kauf. Ich begrüße im Studio die Konsumberaterin Frau Dr. Scholz und den Online-Händler Herrn Brandt. Frau Scholz, kaufen wir heute zu unüberlegt ein?" },
+        { speaker: "Frau Scholz", gender: "female", text: "Leider ja. Gerade junge Erwachsene bestellen durch Werbung in sozialen Medien oft Kleidung, die sie weder wirklich brauchen noch lange tragen. Weil das Bezahlen per Klick auf dem Handy so mühelos funktioniert, verlieren viele den Überblick über ihr Konto und geraten unnötig in Schulden." },
+        { speaker: "Herr Brandt", gender: "male", text: "Man darf den Online-Handel aber nicht pauschal schlechtreden, Frau Scholz! Für Menschen auf dem Land oder Berufstätige ist unser Angebot ein riesiger Gewinn: Man kann im Netz nicht nur Preise transparent vergleichen, sondern findet auch Spezialprodukte, die es im kleinen Laden vor Ort gar nicht gibt." },
+        { speaker: "Moderator", gender: "male", text: "Ein großes Streitthema sind allerdings die Millionen kostenlosen Rücksendungen jedes Jahr, die sowohl der Umwelt schaden als auch enorme Kosten verursachen." },
+        { speaker: "Herr Brandt", gender: "male", text: "Das sehe ich genauso! Deshalb testen wir in unserem Online-Shop jetzt digitale Größenberater mit genauen Maßen. Seitdem bestellen die Kunden viel seltener drei Größen gleichzeitig zur Auswahl, und unsere Rücksendequote ist schon um dreißig Prozent gesunken." },
+        { speaker: "Frau Scholz", gender: "female", text: "Das ist zwar ein guter technischer Schritt, Herr Brandt, aber noch wichtiger ist das eigene Verhalten. Mein Rat an alle Verbraucher lautet: Legen Sie Wunschprodukte im Warenkorb erst einmal vierundzwanzig Stunden zur Seite! Am nächsten Tag merkt man meistens, dass man die Hälfte davon gar nicht kaufen möchte." }
+      ],
+      questions: [
+        {
+          id: "h2t4q1",
+          prompt: "1. Durch Werbung im Internet kaufen viele Menschen Dinge, die sie gar nicht benötigen.",
+          options: ["a) Moderator", "b) Frau Dr. Scholz (Beraterin)", "c) Herr Brandt (Händler)"],
+          answer: 1,
+          explanation: "Frau Scholz memakai Doppelkonjunktion: 'Kleidung, die sie WEDER wirklich brauchen NOCH lange tragen.'"
+        },
+        {
+          id: "h2t4q2",
+          prompt: "2. Online findet man leicht Waren, die in normalen Geschäften auf dem Land fehlen.",
+          options: ["a) Moderator", "b) Frau Dr. Scholz (Beraterin)", "c) Herr Brandt (Händler)"],
+          answer: 2,
+          explanation: "Herr Brandt memakai 'nicht nur ... sondern auch': menemukan produk khusus yang tidak ada di toko kecil lokal."
+        },
+        {
+          id: "h2t4q3",
+          prompt: "3. Viele zurückgeschickte Pakete belasten die Natur und sind teuer.",
+          options: ["a) Moderator", "b) Frau Dr. Scholz (Beraterin)", "c) Herr Brandt (Händler)"],
+          answer: 0,
+          explanation: "Moderator mengatakan: 'die sowohl der Umwelt schaden als auch enorme Kosten verursachen.'"
+        },
+        {
+          id: "h2t4q4",
+          prompt: "4. Bessere Online-Informationen über Kleidergrößen reduzieren Rücksendungen deutlich.",
+          options: ["a) Moderator", "b) Frau Dr. Scholz (Beraterin)", "c) Herr Brandt (Händler)"],
+          answer: 2,
+          explanation: "Herr Brandt menjelaskan fitur penasihat ukuran digital di tokonya menurunkan retur sebesar 30%."
+        },
+        {
+          id: "h2t4q5",
+          prompt: "5. Man sollte vor dem Bezahlen im Online-Shop lieber eine Nacht abwarten.",
+          options: ["a) Moderator", "b) Frau Dr. Scholz (Beraterin)", "c) Herr Brandt (Händler)"],
+          answer: 1,
+          explanation: "Frau Scholz menyarankan menunda barang di keranjang belanja selama 24 jam ('vierundzwanzig Stunden zur Seite')."
+        },
+        {
+          id: "h2t4q6",
+          prompt: "6. Schnelles digitales Bezahlen führt dazu, dass manche die Kontrolle über ihre Ausgaben verlieren.",
+          options: ["a) Moderator", "b) Frau Dr. Scholz (Beraterin)", "c) Herr Brandt (Händler)"],
+          answer: 1,
+          explanation: "Frau Scholz mengatakan: 'verlieren viele den Überblick über ihr Konto und geraten unnötig in Schulden.'"
+        }
+      ]
+    }
   }
 };

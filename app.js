@@ -131,7 +131,7 @@
       for (const mod of ["lesen", "hoeren"]) {
         if (obj.quizScores[mod] && typeof obj.quizScores[mod] === "object") {
           for (const [part, val] of Object.entries(obj.quizScores[mod])) {
-            if (typeof part === "string" && part.length < 16 && typeof val === "object" && val) {
+            if (typeof part === "string" && part.length < 24 && typeof val === "object" && val) {
               clean.quizScores[mod][part] = {
                 correct: clamp(Math.round(Number(val.correct) || 0), 0, 20),
                 total: clamp(Math.round(Number(val.total) || 1), 1, 20)
@@ -1026,6 +1026,12 @@
       "   - 'structureWhy': Kenapa susunan kalimat / tata bahasanya diatur seperti versi perbaikan (misal posisi kata kerja ke-2 vs paling ujung sesudah weil/dass/damit, kata ganti refleksif mich/uns, atau akhiran kasus Akkusativ/Dativ).",
       "   - 'wordChoiceWhy': Kenapa kosakata/frasa itu yang dipilih menggantikan kata lama, APA ARTI PERSISNYA dalam Bahasa Indonesia, dan bagaimana pasangan kata (kolokasi) pemakaian yang tepat.",
       "3. Ekstrak 2-4 kosakata/frasa B1 terbaik dari saran perbaikan Anda ke dalam array 'vocabToSave' agar otomatis masuk ke Glosarium Pribadi peserta.",
+      "4. ATURAN KHUSUS TUTOR GOETHE-INSTITUT JAKARTA (wajib dicek pada Schreiben):",
+      "   - Sesudah koma sapaan ('Liebe Anna,' atau 'Sehr geehrte Frau Winter,'), kata pertama pada kalimat pembuka di bawahnya WAJIB diawali huruf kecil (kecuali Nomen atau 'Sie').",
+      "   - Perhatikan variasi awal kalimat (Vorfeld): ingatkan jika terlalu banyak kalimat selalu diawali 'Ich ...' (sarankan variasi seperti 'Am Samstag...', 'Deshalb...', 'Außerdem...').",
+      "   - Untuk Schreiben Aufgabe 1, sarankan Präteritum untuk sein/haben/Modalverben (war, hatte, konnte) dan Perfekt untuk kata kerja lainnya.",
+      "   - Untuk Schreiben Aufgabe 2, pastikan peserta tidak menyalin mentah kalimat soal.",
+      "   - Untuk Schreiben Aufgabe 3, wajib konsisten Sie-Form, tidak perlu tanggal/alamat pengirim, dan di bawah 'Mit freundlichen Grüßen' (tanpa koma) disarankan menulis Nama Depan & Belakang.",
       "Nilai skala 0-100 dari 4 kriteria resmi masing-masing maksimal 25 poin (erfuellung, kohaerenz, wortschatz, strukturen; untuk audio Sprechen masukkan kualitas Aussprache & kelancaran ke dalam penilaian dan jelaskan khusus di 'pronunciationFeedback').",
       "WAJIB balas HANYA dalam format JSON murni dengan skema persis berikut:",
       "{",
@@ -1297,8 +1303,35 @@
       if (r.re.test(text)) corrections.push(r);
     });
 
-    const connectors = ["weil", "obwohl", "deshalb", "trotzdem", "damit", "zwar", "einerseits", "wenn", "dass", "da", "denn"];
+    const connectors = ["weil", "obwohl", "deshalb", "trotzdem", "damit", "zwar", "einerseits", "wenn", "dass", "da", "denn", "nämlich", "wegen", "sowohl", "weder"];
     const usedConn = connectors.filter((c) => new RegExp(`\\b${c}\\b`, "i").test(lower));
+
+    // GI Jakarta Rule 1: Comma after salutation -> next word must be lowercase (unless Sie or Noun)
+    const salutationUpperMatch = text.match(/^(?:Liebe[r]?|Hallo|Sehr geehrte[r]?)\s+[^\n,]+,\s*\n+\s*([A-ZÄÖÜ][a-zäöüß]+)/);
+    if (salutationUpperMatch) {
+      const firstWord = salutationUpperMatch[1];
+      const allowedCap = new Set(["Sie", "Ihr", "Ihre", "Ihnen", "Ich"]);
+      if (firstWord === "Ich" || !allowedCap.has(firstWord)) {
+        corrections.push({
+          wrong: `Huruf besar '${firstWord}' sesudah koma sapaan`,
+          right: `${firstWord.toLowerCase()}... (huruf depan kecil sesudah koma sapaan)`,
+          structureWhy: "Aturan resmi ejaan surat Jerman (modul GI Jakarta): karena sapaan diakhiri tanda koma (,), kalimat di baris bawahnya masih lanjutan kalimat sehingga wajib diawali huruf kecil (kecuali kata benda atau sapaan formal 'Sie').",
+          wordChoiceWhy: `Contoh benar: 'Liebe Anna, wie geht es dir?' atau 'Sehr geehrte Frau Winter, ich bitte Sie...'`
+        });
+      }
+    }
+
+    // GI Jakarta Rule 2: Repetitive 'Ich ' sentence starters
+    const sentences = text.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean);
+    const ichStarters = sentences.filter((s) => /^Ich\b/.test(s)).length;
+    if (ichStarters >= 4) {
+      corrections.push({
+        wrong: `${ichStarters} kalimat diawali kata 'Ich' berturut-turut`,
+        right: "Variasikan awal kalimat (Am Wochenende habe ich... / Außerdem möchte ich...)",
+        structureWhy: "Tips 'Besser formulieren' GI Jakarta: jika menaruh keterangan waktu atau konektor di posisi 1, kata kerja tetap di posisi 2 diikuti subjek 'ich' (Inversi).",
+        wordChoiceWhy: "Teks dengan pembuka kalimat bervariasi mendapat poin Kohärenz & Strukturen jauh lebih tinggi daripada mengulang 'Ich...' di setiap kalimat."
+      });
+    }
 
     if (partKey === "aufgabe3" && !/\bsie\b/.test(text)) {
       corrections.push({
@@ -1585,13 +1618,23 @@
   }
 
   // =========================================================================
-  // LESEN (TEIL 1-5) & HÖREN (TEIL 1-4) INTERACTIVE EXAM ENGINE
+  // LESEN (SET 1 & SET 2 GI JAKARTA) & HÖREN (SET 1 & SET 2 GI JAKARTA)
   // =========================================================================
-  const PRACTICE = window.GOETHE_B1_PRACTICE || { lesen: {}, hoeren: {} };
+  const PRACTICE = window.GOETHE_B1_PRACTICE || { lesen: {}, hoeren: {}, lesenSet2: {}, hoerenSet2: {} };
 
+  let activeLesenSet = "lesen";
   let activeLesenPart = "teil1";
   const lesenSelections = {};
   const lesenSubmitted = {};
+
+  function getLesenStateKey() {
+    return activeLesenSet === "lesen" ? activeLesenPart : "set2_" + activeLesenPart;
+  }
+
+  function getActiveLesenData() {
+    const setObj = PRACTICE[activeLesenSet] || PRACTICE.lesen || {};
+    return setObj[activeLesenPart];
+  }
 
   function computeAggregateQuizScore(mod) {
     const entries = Object.values(state.quizScores[mod] || {});
@@ -1659,8 +1702,9 @@
   }
 
   function renderLesen() {
-    const data = PRACTICE.lesen[activeLesenPart];
+    const data = getActiveLesenData();
     if (!data) return;
+    const sKey = getLesenStateKey();
 
     document.getElementById("lesenPartTitle").textContent = "📖 " + data.title;
     document.getElementById("lesenPartDesc").textContent = data.instruction;
@@ -1676,9 +1720,9 @@
       bodyEl.appendChild(p);
     });
 
-    if (!lesenSelections[activeLesenPart]) lesenSelections[activeLesenPart] = {};
-    const selMap = lesenSelections[activeLesenPart];
-    const isGraded = Boolean(lesenSubmitted[activeLesenPart]);
+    if (!lesenSelections[sKey]) lesenSelections[sKey] = {};
+    const selMap = lesenSelections[sKey];
+    const isGraded = Boolean(lesenSubmitted[sKey]);
 
     renderQuizQuestionList(
       document.getElementById("lesenQuestionsBox"),
@@ -1704,6 +1748,16 @@
     }
   }
 
+  document.querySelectorAll("[data-lesen-set]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeLesenSet = btn.getAttribute("data-lesen-set");
+      document.querySelectorAll("[data-lesen-set]").forEach((b) =>
+        b.classList.toggle("active", b === btn)
+      );
+      renderLesen();
+    });
+  });
+
   document.querySelectorAll("[data-lesen-part]").forEach((btn) => {
     btn.addEventListener("click", () => {
       activeLesenPart = btn.getAttribute("data-lesen-part");
@@ -1715,16 +1769,17 @@
   });
 
   document.getElementById("checkLesenBtn").addEventListener("click", () => {
-    const data = PRACTICE.lesen[activeLesenPart];
-    const selMap = lesenSelections[activeLesenPart] || {};
+    const data = getActiveLesenData();
+    const sKey = getLesenStateKey();
+    const selMap = lesenSelections[sKey] || {};
     const answered = data.questions.filter((q) => selMap[q.id] !== undefined).length;
     if (answered < data.questions.length) {
       showToast(`Jawab semua soal dulu ya (${answered}/${data.questions.length} terjawab) 🌸`);
       return;
     }
-    lesenSubmitted[activeLesenPart] = true;
+    lesenSubmitted[sKey] = true;
     const correctCount = data.questions.filter((q) => selMap[q.id] === q.answer).length;
-    state.quizScores.lesen[activeLesenPart] = {
+    state.quizScores.lesen[sKey] = {
       correct: correctCount,
       total: data.questions.length
     };
@@ -1737,18 +1792,29 @@
   });
 
   document.getElementById("resetLesenBtn").addEventListener("click", () => {
-    lesenSelections[activeLesenPart] = {};
-    lesenSubmitted[activeLesenPart] = false;
+    const sKey = getLesenStateKey();
+    lesenSelections[sKey] = {};
+    lesenSubmitted[sKey] = false;
     renderLesen();
   });
 
-  // HÖREN INTERACTIVE MULTI-SPEAKER PLAYER
+  // HÖREN INTERACTIVE MULTI-SPEAKER PLAYER (SET 1 & SET 2 GI JAKARTA)
+  let activeHoerenSet = "hoeren";
   let activeHoerenPart = "teil1";
   const hoerenSelections = {};
   const hoerenSubmitted = {};
-  const hoerenPlayCounts = { teil1: 0, teil2: 0, teil3: 0, teil4: 0 };
+  const hoerenPlayCounts = {};
   let isHoerenPlaying = false;
   let hoerenStopRequested = false;
+
+  function getHoerenStateKey() {
+    return activeHoerenSet === "hoeren" ? activeHoerenPart : "set2_" + activeHoerenPart;
+  }
+
+  function getActiveHoerenData() {
+    const setObj = PRACTICE[activeHoerenSet] || PRACTICE.hoeren || {};
+    return setObj[activeHoerenPart];
+  }
 
   function stopHoerenAudio() {
     hoerenStopRequested = true;
@@ -1771,23 +1837,24 @@
   }
 
   async function playHoerenExamSequence() {
-    const data = PRACTICE.hoeren[activeHoerenPart];
+    const data = getActiveHoerenData();
     if (!data) return;
+    const hKey = getHoerenStateKey();
 
     if (isHoerenPlaying) {
       stopHoerenAudio();
       return;
     }
 
-    const used = hoerenPlayCounts[activeHoerenPart] || 0;
-    const isGraded = Boolean(hoerenSubmitted[activeHoerenPart]);
+    const used = hoerenPlayCounts[hKey] || 0;
+    const isGraded = Boolean(hoerenSubmitted[hKey]);
     if (!isGraded && used >= data.maxPlays) {
       showToast(`Sesuai aturan ujian Goethe, bagian ini maksimal ${data.maxPlays}x putar! Periksa jawaban dulu untuk putar bebas 🌸`);
       return;
     }
 
     if (!isGraded) {
-      hoerenPlayCounts[activeHoerenPart] = used + 1;
+      hoerenPlayCounts[hKey] = used + 1;
     }
     updateHoerenPlaysBadge();
 
@@ -1812,22 +1879,24 @@
   }
 
   function updateHoerenPlaysBadge() {
-    const data = PRACTICE.hoeren[activeHoerenPart];
+    const data = getActiveHoerenData();
     if (!data) return;
+    const hKey = getHoerenStateKey();
     const badge = document.getElementById("hoerenPlaysBadge");
-    if (hoerenSubmitted[activeHoerenPart]) {
+    if (hoerenSubmitted[hKey]) {
       badge.textContent = "Mode Review Bebas ✨";
       return;
     }
-    const left = Math.max(0, data.maxPlays - (hoerenPlayCounts[activeHoerenPart] || 0));
+    const left = Math.max(0, data.maxPlays - (hoerenPlayCounts[hKey] || 0));
     badge.textContent = `Sisa putar: ${left}x (Maks ${data.maxPlays}x)`;
     badge.classList.toggle("urgent", left === 0);
   }
 
   function renderHoeren() {
     stopHoerenAudio();
-    const data = PRACTICE.hoeren[activeHoerenPart];
+    const data = getActiveHoerenData();
     if (!data) return;
+    const hKey = getHoerenStateKey();
 
     document.getElementById("hoerenPartTitle").textContent = "🎧 " + data.title;
     document.getElementById("hoerenPartDesc").textContent = data.instruction;
@@ -1835,9 +1904,9 @@
       "Baca dulu pertanyaan di bawah sebelum menekan Putar Audio 🌸";
     updateHoerenPlaysBadge();
 
-    if (!hoerenSelections[activeHoerenPart]) hoerenSelections[activeHoerenPart] = {};
-    const selMap = hoerenSelections[activeHoerenPart];
-    const isGraded = Boolean(hoerenSubmitted[activeHoerenPart]);
+    if (!hoerenSelections[hKey]) hoerenSelections[hKey] = {};
+    const selMap = hoerenSelections[hKey];
+    const isGraded = Boolean(hoerenSubmitted[hKey]);
 
     renderQuizQuestionList(
       document.getElementById("hoerenQuestionsBox"),
@@ -1854,9 +1923,10 @@
   }
 
   function renderHoerenQuestionsOnly() {
-    const data = PRACTICE.hoeren[activeHoerenPart];
-    const selMap = hoerenSelections[activeHoerenPart] || {};
-    const isGraded = Boolean(hoerenSubmitted[activeHoerenPart]);
+    const data = getActiveHoerenData();
+    const hKey = getHoerenStateKey();
+    const selMap = hoerenSelections[hKey] || {};
+    const isGraded = Boolean(hoerenSubmitted[hKey]);
     renderQuizQuestionList(
       document.getElementById("hoerenQuestionsBox"),
       data.questions,
@@ -1870,9 +1940,10 @@
   }
 
   function renderHoerenTranscriptAndBanner() {
-    const data = PRACTICE.hoeren[activeHoerenPart];
-    const selMap = hoerenSelections[activeHoerenPart] || {};
-    const isGraded = Boolean(hoerenSubmitted[activeHoerenPart]);
+    const data = getActiveHoerenData();
+    const hKey = getHoerenStateKey();
+    const selMap = hoerenSelections[hKey] || {};
+    const isGraded = Boolean(hoerenSubmitted[hKey]);
 
     const banner = document.getElementById("hoerenScoreBanner");
     const trDetails = document.getElementById("hoerenTranscriptDetails");
@@ -1907,6 +1978,16 @@
     }
   }
 
+  document.querySelectorAll("[data-hoeren-set]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeHoerenSet = btn.getAttribute("data-hoeren-set");
+      document.querySelectorAll("[data-hoeren-set]").forEach((b) =>
+        b.classList.toggle("active", b === btn)
+      );
+      renderHoeren();
+    });
+  });
+
   document.querySelectorAll("[data-hoeren-part]").forEach((btn) => {
     btn.addEventListener("click", () => {
       activeHoerenPart = btn.getAttribute("data-hoeren-part");
@@ -1921,17 +2002,18 @@
   document.getElementById("hoerenStopBtn").addEventListener("click", stopHoerenAudio);
 
   document.getElementById("checkHoerenBtn").addEventListener("click", () => {
-    const data = PRACTICE.hoeren[activeHoerenPart];
-    const selMap = hoerenSelections[activeHoerenPart] || {};
+    const data = getActiveHoerenData();
+    const hKey = getHoerenStateKey();
+    const selMap = hoerenSelections[hKey] || {};
     const answered = data.questions.filter((q) => selMap[q.id] !== undefined).length;
     if (answered < data.questions.length) {
       showToast(`Jawab semua nomor dulu ya (${answered}/${data.questions.length} terjawab) 🌸`);
       return;
     }
     stopHoerenAudio();
-    hoerenSubmitted[activeHoerenPart] = true;
+    hoerenSubmitted[hKey] = true;
     const correctCount = data.questions.filter((q) => selMap[q.id] === q.answer).length;
-    state.quizScores.hoeren[activeHoerenPart] = {
+    state.quizScores.hoeren[hKey] = {
       correct: correctCount,
       total: data.questions.length
     };
@@ -1947,9 +2029,10 @@
 
   document.getElementById("resetHoerenBtn").addEventListener("click", () => {
     stopHoerenAudio();
-    hoerenSelections[activeHoerenPart] = {};
-    hoerenSubmitted[activeHoerenPart] = false;
-    hoerenPlayCounts[activeHoerenPart] = 0;
+    const hKey = getHoerenStateKey();
+    hoerenSelections[hKey] = {};
+    hoerenSubmitted[hKey] = false;
+    hoerenPlayCounts[hKey] = 0;
     renderHoeren();
   });
 
@@ -1964,6 +2047,7 @@
   let activeSpEvalTarget = "exam"; // "exam" or "free"
   let sp1Index = initialDayOffset % DATA.sprechenTeil1.length;
   let sp2Index = initialDayOffset % DATA.sprechenTeil2.length;
+  let sp3Index = initialDayOffset % (DATA.sprechenTeil3 ? DATA.sprechenTeil3.length : 1);
 
   function updateRecorderTopicBanner() {
     const el = document.getElementById("recActiveTopicText");
@@ -1974,10 +2058,13 @@
     }
     if (activeSpMode === "teil1") {
       const item = DATA.sprechenTeil1[sp1Index];
-      el.textContent = `[Teil 1 Diskusi] ${item.title} — (Gunakan tombol '🎲 Topik Lain' di kartu atas jika ingin ganti soal)`;
-    } else {
+      el.textContent = `[Teil 1 Diskusi] ${item.title}`;
+    } else if (activeSpMode === "teil2") {
       const item = DATA.sprechenTeil2[sp2Index];
-      el.textContent = `[Teil 2 Presentasi 5 Slide] ${item.title} — (Gunakan tombol '🎲 Ganti Topik' di kartu atas jika ingin ganti soal)`;
+      el.textContent = `[Teil 2 Presentasi 5 Slide] ${item.title}`;
+    } else {
+      const item = DATA.sprechenTeil3[sp3Index];
+      el.textContent = `[Teil 3 Feedback & Q&A] ${item.title} — Berikan pujian positif + 1 Indirekte Frage + jawab pertanyaan Partner (du) & Penguji (Sie)!`;
     }
   }
 
@@ -2376,9 +2463,38 @@
     }
   });
 
+  function renderSprechen3() {
+    if (!DATA.sprechenTeil3 || DATA.sprechenTeil3.length === 0) return;
+    const item = DATA.sprechenTeil3[sp3Index % DATA.sprechenTeil3.length];
+    renderInteractiveGermanText(document.getElementById("sp3Title"), item.title);
+    renderInteractiveGermanText(document.getElementById("sp3PartnerText"), item.partnerPresentation);
+    renderInteractiveGermanText(document.getElementById("sp3PartnerQ"), item.partnerQuestionToUserDe);
+    renderInteractiveGermanText(document.getElementById("sp3ExaminerQ"), item.examinerQuestionDe);
+    updateRecorderTopicBanner();
+  }
+
   document.getElementById("sp2NextBtn").addEventListener("click", () => {
     sp2Index = (sp2Index + 1) % DATA.sprechenTeil2.length;
     renderSprechen2();
+  });
+
+  document.getElementById("sp3NextBtn").addEventListener("click", () => {
+    sp3Index = (sp3Index + 1) % DATA.sprechenTeil3.length;
+    stopAllGermanSpeech();
+    renderSprechen3();
+  });
+
+  document.getElementById("sp3PlayMiaBtn").addEventListener("click", () => {
+    const item = DATA.sprechenTeil3[sp3Index % DATA.sprechenTeil3.length];
+    speakGerman(item.partnerPresentation);
+  });
+
+  document.getElementById("sp3PlayQuestionsBtn").addEventListener("click", async () => {
+    const item = DATA.sprechenTeil3[sp3Index % DATA.sprechenTeil3.length];
+    await speakGermanAsync(
+      `Frage von deiner Partnerin: ${item.partnerQuestionToUserDe} Und Frage von der Prüferin: ${item.examinerQuestionDe}`,
+      { rate: 0.95 }
+    );
   });
 
   document.querySelectorAll("[data-sprechen-mode]").forEach((btn) => {
@@ -2391,6 +2507,8 @@
         activeSpMode === "teil1" ? "block" : "none";
       document.getElementById("sprechenTeil2Panel").style.display =
         activeSpMode === "teil2" ? "block" : "none";
+      document.getElementById("sprechenTeil3Panel").style.display =
+        activeSpMode === "teil3" ? "block" : "none";
       updateRecorderTopicBanner();
     });
   });
@@ -2559,6 +2677,46 @@
     document.getElementById("spAiResultBox").textContent = "";
   });
 
+  function buildCurrentSprechenTaskMeta() {
+    if (activeSpEvalTarget === "free") {
+      return {
+        mode: "Sprechen Freies Erzählen (Cerita Bebas / Podcast)",
+        taskTitle: "Cerita Bebas / Podcast Jerman",
+        taskSituation: "Peserta menceritakan kembali topik podcast Jerman atau pengalaman sehari-hari secara bebas selama 1-3 menit untuk melatih kelancaran B1.",
+        taskPoints: ["Ceritakan isi/topik dengan runtut", "Gunakan kata hubung B1 (weil, obwohl, deshalb, dass)", "Pelafalan & intonasi jelas"]
+      };
+    }
+    if (activeSpMode === "teil1") {
+      const item = DATA.sprechenTeil1[sp1Index];
+      return {
+        mode: "Sprechen Teil 1 (Gemeinsam planen)",
+        taskTitle: item.title,
+        taskSituation: item.situation,
+        taskPoints: item.points
+      };
+    }
+    if (activeSpMode === "teil3") {
+      const item = DATA.sprechenTeil3[sp3Index % DATA.sprechenTeil3.length];
+      return {
+        mode: "Sprechen Teil 3 (Rückmeldung geben, Indirekte Frage stellen & auf Fragen reagieren)",
+        taskTitle: item.title,
+        taskSituation: `Presentasi Partner: "${item.partnerPresentation}" | Pertanyaan Partner (du): "${item.partnerQuestionToUserDe}" | Pertanyaan Penguji (Sie): "${item.examinerQuestionDe}"`,
+        taskPoints: [
+          "Berikan pujian/Rückmeldung positif atas presentasi partner (du-Form)",
+          "Ajukan 1 pertanyaan relevan (diutamakan Indirekte Frage seperti Kannst du mir sagen, ob/warum...)",
+          "Jawab pertanyaan dari Partner (du-Form) & dari Penguji (wajib sopan Sie-Form!)"
+        ]
+      };
+    }
+    const item = DATA.sprechenTeil2[sp2Index];
+    return {
+      mode: "Sprechen Teil 2 (Präsentation 5 Slide)",
+      taskTitle: item.title,
+      taskSituation: item.prompt,
+      taskPoints: ["Einleitung", "Persönliche Erfahrung", "Situation im Heimatland", "Vor- und Nachteile + Meinung", "Abschluss"]
+    };
+  }
+
   async function triggerSprechenAudioGrade() {
     if (!recordedAudioBase64) {
       showToast("Rekam suaramu dulu sebelum dikirim ke Penguji AI ya 🌸");
@@ -2574,28 +2732,9 @@
     gradeAudioBtn.textContent = "🎧 Penguji AI sedang mendengarkan suaramu...";
 
     try {
-      const isFreeTalk = activeSpEvalTarget === "free";
-      const isTeil1 = activeSpMode === "teil1";
-      const item = isTeil1 ? DATA.sprechenTeil1[sp1Index] : DATA.sprechenTeil2[sp2Index];
-      const pts = isFreeTalk
-        ? ["Ceritakan isi/topik dengan runtut", "Gunakan kata hubung B1 (weil, obwohl, deshalb, dass)", "Pelafalan & intonasi jelas"]
-        : isTeil1
-        ? item.points
-        : ["Einleitung", "Persönliche Erfahrung", "Situation im Heimatland", "Vor- und Nachteile + Meinung", "Abschluss"];
-
+      const meta = buildCurrentSprechenTaskMeta();
       const res = await callGoetheAiExaminer({
-        mode: isFreeTalk
-          ? "Sprechen Freies Erzählen (Cerita Bebas / Podcast)"
-          : isTeil1
-          ? "Sprechen Teil 1 (Gemeinsam planen)"
-          : "Sprechen Teil 2 (Präsentation 5 Slide)",
-        taskTitle: isFreeTalk ? "Cerita Bebas / Podcast Jerman" : item.title,
-        taskSituation: isFreeTalk
-          ? "Peserta menceritakan kembali topik podcast Jerman atau pengalaman sehari-hari secara bebas selama 1-3 menit untuk melatih kelancaran B1."
-          : isTeil1
-          ? item.situation
-          : item.prompt,
-        taskPoints: pts,
+        ...meta,
         audioBase64: recordedAudioBase64,
         audioMimeType: recordedAudioMime
       });
@@ -2640,27 +2779,9 @@
     btn.textContent = "⏳ Sedang dinilai Penguji AI...";
 
     try {
-      const isFreeTalk = activeSpEvalTarget === "free";
-      const isTeil1 = activeSpMode === "teil1";
-      const item = isTeil1 ? DATA.sprechenTeil1[sp1Index] : DATA.sprechenTeil2[sp2Index];
-      const pts = isFreeTalk
-        ? ["Ceritakan isi/topik dengan runtut", "Gunakan kata hubung B1 (weil, obwohl, deshalb, dass)", "Tata bahasa & kosakata B1"]
-        : isTeil1
-        ? item.points
-        : ["Einleitung", "Persönliche Erfahrung", "Situation im Heimatland", "Vor- und Nachteile + Meinung", "Abschluss"];
+      const meta = buildCurrentSprechenTaskMeta();
       const res = await callGoetheAiExaminer({
-        mode: isFreeTalk
-          ? "Sprechen Freies Erzählen (Cerita Bebas / Podcast)"
-          : isTeil1
-          ? "Sprechen Teil 1 (Gemeinsam planen)"
-          : "Sprechen Teil 2 (Präsentation 5 Slide)",
-        taskTitle: isFreeTalk ? "Cerita Bebas / Podcast Jerman" : item.title,
-        taskSituation: isFreeTalk
-          ? "Peserta menceritakan kembali topik podcast Jerman atau pengalaman sehari-hari secara bebas."
-          : isTeil1
-          ? item.situation
-          : item.prompt,
-        taskPoints: pts,
+        ...meta,
         studentText: text
       });
       state.scores.sprechen = res.totalScore;
@@ -3110,6 +3231,41 @@
     renderFlashcards();
   });
 
+  function renderGiStrategies() {
+    const container = document.getElementById("giStrategyContainer");
+    if (!container || !Array.isArray(DATA.giStrategyGuide)) return;
+    container.textContent = "";
+
+    DATA.giStrategyGuide.forEach((sec) => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const tag = document.createElement("span");
+      tag.className = "task-tag";
+      tag.textContent = sec.badge;
+
+      const title = document.createElement("h3");
+      title.className = "section-title";
+      title.style.marginTop = "4px";
+      title.textContent = sec.title;
+
+      const ul = document.createElement("ul");
+      ul.className = "guide-points";
+      ul.style.marginTop = "8px";
+      sec.items.forEach((pt) => {
+        const li = document.createElement("li");
+        li.style.marginBottom = "7px";
+        li.textContent = pt;
+        ul.appendChild(li);
+      });
+
+      card.appendChild(tag);
+      card.appendChild(title);
+      card.appendChild(ul);
+      container.appendChild(card);
+    });
+  }
+
   document.querySelectorAll("[data-toolkit-sub]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const sub = btn.getAttribute("data-toolkit-sub");
@@ -3118,6 +3274,8 @@
       );
       document.getElementById("toolkitGlossaryPanel").style.display =
         sub === "glossary" ? "block" : "none";
+      const stPanel = document.getElementById("toolkitStrategyPanel");
+      if (stPanel) stPanel.style.display = sub === "strategy" ? "block" : "none";
       document.getElementById("toolkitRedemittelPanel").style.display =
         sub === "redemittel" ? "block" : "none";
       document.getElementById("toolkitTryoutPanel").style.display =
@@ -3248,8 +3406,10 @@
   renderRoadmap();
   renderSprechen1();
   renderSprechen2();
+  renderSprechen3();
   renderSchreiben();
   renderGlossary();
+  renderGiStrategies();
   renderFlashcards();
   populateTryoutInputs();
 })();
